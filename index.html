@@ -3,2214 +3,516 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vivo Rías Baixas — Piloto Vigo v4</title>
-  <style>
-    :root {
-      --navy: #0F2942;
-      --teal: #1A7F8E;
-      --teal-light: #2A8C9E;
-      --sand: #F7F4EE;
-      --coral: #E86F52;
-      --white: #FFFFFF;
-      --moss: #235347;
-      --text-main: #1E293B;
-      --text-muted: #64748B;
-      --border-soft: rgba(15, 41, 66, 0.1);
-    }
+  <title>Vigo · Rías Baixas — Fronda Expansiva</title>
 
-    * {
-      box-sizing: border-box;
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS y JS (Mapa interactivo real gratuito) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #e2e8f0;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #E5E0D5;
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Phone Frame Shell */
-    #app-shell {
+    .app-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: #f8fafc;
       position: relative;
-      width: 100%;
-      height: 100dvh;
-      background: var(--sand);
+      box-shadow: 0 20px 50px rgba(15, 76, 92, 0.18);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      overflow-x: hidden;
     }
-
-    @media (min-width: 640px) {
-      body { padding: 20px 0; }
-      #app-shell {
-        max-width: 430px;
-        height: 856px;
-        border-radius: 40px;
-        border: 8px solid #0B1924;
-        box-shadow: 0 25px 60px rgba(15, 45, 66, 0.25);
-      }
-    }
-
-    #main-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 88px;
-      scrollbar-width: none;
-    }
-    #main-scroll::-webkit-scrollbar { display: none; }
-
-    .screen { display: none; animation: fadeIn 0.22s ease-out; }
-    .screen.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Typography helpers */
-    .serif { font-family: Georgia, "Times New Roman", serif; }
-    .hand { font-family: "Brush Script MT", "Segoe Print", cursive, sans-serif; }
-
-    /* Header */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--navy);
-      color: var(--white);
-      padding: 18px 20px 16px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      box-shadow: 0 4px 16px rgba(15, 45, 66, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .header-kicker {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #99D5E0;
-      font-weight: 700;
-    }
-    .header-title {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .btn-pill {
-      border: none;
-      cursor: pointer;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 9px 14px;
-      transition: transform 0.15s, background 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-pill:active { transform: scale(0.95); }
-    .btn-tides {
-      background: var(--teal);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    /* Map Container */
-    .section-pad { padding: 16px 16px 0; }
-    .map-card {
-      position: relative;
-      background: var(--navy);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(15, 45, 66, 0.16);
-      border: 1px solid var(--border-soft);
-    }
-    .map-hint {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 5;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    @keyframes pinPulse {
-      0% { transform: scale(1); opacity: 0.8; }
-      75% { transform: scale(2.1); opacity: 0; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-    .pin-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pinPulse 2.2s infinite ease-out;
-    }
-    .map-pin { cursor: pointer; }
-
-    /* Carousel */
-    .carousel-header {
-      padding: 18px 20px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .carousel-header h2 { font-size: 18px; color: var(--navy); }
-    .carousel-header span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-
-    .carousel-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 0 20px 12px;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .carousel-track::-webkit-scrollbar { display: none; }
-
-    .stop-card {
-      flex: 0 0 215px;
-      background: var(--white);
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      box-shadow: 0 4px 12px rgba(15, 45, 66, 0.06);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .stop-card.active {
-      border-color: var(--teal);
-      box-shadow: 0 8px 20px rgba(30, 107, 123, 0.16);
-    }
-    .stop-card-img {
-      height: 96px;
-      position: relative;
-      background: var(--navy);
-    }
-    .stop-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .stop-num-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(15, 45, 66, 0.9);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .stop-card-body { padding: 12px; }
-    .stop-tag {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--teal);
-    }
-    .stop-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 2px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .stop-card-acc {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .btn-primary {
+    #map {
+      height: 56vh;
       width: 100%;
-      margin-top: 10px;
-      background: var(--navy);
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:active { transform: scale(0.97); }
-
-    /* Quick CTA Card */
-    .quick-cta {
-      margin: 8px 16px 16px;
-      background: var(--white);
-      border-radius: 22px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 12px rgba(15, 45, 66, 0.05);
-      border: 1px solid var(--border-soft);
-      cursor: pointer;
-    }
-    .quick-cta-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: rgba(30, 107, 123, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    /* Screen 2: Parada */
-    .pill-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 16px 16px 8px;
-      scrollbar-width: none;
-    }
-    .pill-scroll::-webkit-scrollbar { display: none; }
-    .stop-pill {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border-soft);
-      background: var(--white);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .stop-pill.active {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-    }
-
-    .hero-photo-card {
-      position: relative;
-      height: 224px;
-      border-radius: 24px;
-      overflow: hidden;
-      background: var(--navy);
-      box-shadow: 0 10px 24px rgba(15, 45, 66, 0.16);
-    }
-    .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15, 45, 66, 0.88) 5%, rgba(15, 45, 66, 0.15) 60%, transparent 100%);
-      pointer-events: none;
-    }
-    .hero-top-actions {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .compression-badge {
-      background: rgba(15, 45, 66, 0.78);
-      backdrop-filter: blur(6px);
-      color: #E2F1F4;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .upload-photo-btn {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    .hero-bottom-info {
-      position: absolute;
-      bottom: 14px;
-      left: 16px;
-      right: 16px;
-      pointer-events: none;
-    }
-    .acc-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      background: #E0F2FE;
-      color: #0369A1;
-    }
-    .hero-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.15;
-    }
-
-    .info-card {
-      background: var(--white);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(15, 45, 66, 0.05);
-      border: 1px solid var(--border-soft);
-    }
-
-    /* Audio Player */
-    .audio-card {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(15, 45, 66, 0.2);
-    }
-    .audio-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .audio-kicker {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #99D5E0;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .wave-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
-    .wave-bar {
-      width: 3px;
-      height: 25%;
-      background: #99D5E0;
-      border-radius: 99px;
-      transition: height 0.2s;
-    }
-    .playing .wave-bar { animation: waveBounce 0.8s infinite ease-in-out; }
-    @keyframes waveBounce {
-      0%, 100% { height: 25%; }
-      50% { height: 95%; }
-    }
-
-    .audio-controls { display: flex; align-items: center; gap: 14px; }
-    .play-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: var(--teal);
-      color: var(--white);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .play-btn:active { transform: scale(0.94); }
-    .progress-bg {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 99px;
-      overflow: hidden;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #99D5E0;
-      border-radius: 99px;
-      transition: width 0.1s linear;
-    }
-    .audio-times {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.75);
-      margin-top: 4px;
-    }
-    .audio-footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-    }
-    .sound-layers {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .sound-chip {
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, transform 0.12s;
-    }
-    .sound-chip:active { transform: scale(0.94); }
-    .sound-chip.active {
-      background: var(--teal);
-      color: var(--white);
-      border-color: #99D5E0;
-    }
-
-    /* Screen 3: Planificador */
-    .filter-group { margin-bottom: 16px; }
-    .filter-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--white);
-      color: var(--text-muted);
-      border: 1px solid var(--border-soft);
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--teal);
-      color: var(--white);
-      border-color: var(--teal);
-    }
-
-    .route-card {
-      background: var(--white);
-      border-radius: 22px;
-      padding: 16px;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 4px 12px rgba(15, 45, 66, 0.05);
-      margin-bottom: 14px;
-    }
-    .route-meta {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--teal);
-      background: rgba(30, 107, 123, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .route-stops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .route-stop-tag {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--sand);
-      color: var(--navy);
-      padding: 4px 10px;
-      border-radius: 10px;
-    }
-
-    /* Screen 4: Bitácora */
-    .toggle-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border-soft);
-      background: var(--white);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .toggle-chip.active {
-      background: var(--coral);
-      color: var(--white);
-      border-color: var(--coral);
-    }
-
-    .btn-upload-multi {
-      width: 100%;
-      background: var(--teal);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 13px 16px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(30, 107, 123, 0.25);
-    }
-
-    .poster-box {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 3px solid var(--white);
-      box-shadow: 0 12px 30px rgba(15, 45, 66, 0.16);
-      background: #E8EFEA;
-      min-height: 470px;
-    }
-    .poster-content {
-      position: relative;
-      z-index: 2;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 470px;
-    }
-    .poster-title-bar {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(4px);
-      border-radius: 14px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .poster-title-input {
-      border: none;
-      background: transparent;
-      outline: none;
-      width: 100%;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 16px 0;
+      z-index: 1;
     }
     .polaroid {
-      background: var(--white);
-      padding: 8px 8px 12px;
-      border-radius: 10px;
-      box-shadow: 0 6px 16px rgba(15, 45, 66, 0.14);
-      cursor: pointer;
-      transition: transform 0.2s;
+      background: #ffffff;
+      padding: 10px 10px 26px 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      transition: transform 0.2s ease;
     }
-    .polaroid:hover { transform: rotate(0deg) scale(1.02) !important; }
-    .polaroid-img-wrap {
-      aspect-ratio: 1 / 1;
-      background: var(--sand);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .polaroid:hover {
+      transform: scale(1.02);
     }
-    .polaroid-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .polaroid-caption {
-      font-size: 13px;
-      color: var(--navy);
-      text-align: center;
-      margin-top: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 600;
-    }
-    .poster-stamp {
-      background: rgba(15, 45, 66, 0.92);
-      color: var(--white);
-      border-radius: 14px;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .fronda-card {
-      background: var(--moss);
-      color: var(--white);
-      border-radius: 24px;
-      padding: 20px;
-      margin: 20px 16px 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(35, 83, 71, 0.25);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 12px;
-      border-radius: 14px;
-      color: #94A3B8;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .nav-btn.active {
-      color: var(--teal);
-      background: rgba(30, 107, 123, 0.1);
-    }
-
-    /* Modals & Toast */
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      z-index: 40;
-      background: rgba(15, 45, 66, 0.65);
-      backdrop-filter: blur(4px);
+    .tab-content {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      padding-bottom: 84px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--white);
-      width: 100%;
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-      animation: fadeIn 0.2s ease-out;
+    .tab-content.active {
+      display: block;
     }
-    .toast {
-      position: absolute;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      background: #0F172A;
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      display: none;
-      white-space: nowrap;
-    }
-
     @media print {
-      body { background: #FFF !important; }
       .no-print { display: none !important; }
-      #app-shell { max-width: 100% !important; height: auto !important; border: none !important; box-shadow: none !important; }
-      #main-scroll { overflow: visible !important; padding-bottom: 0 !important; }
+      .app-shell { box-shadow: none; max-width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div id="app-shell">
-    <main id="main-scroll">
 
-      <!-- PANTALLA 1: MAPA DE VIGO -->
-      <section id="screen-mapa" class="screen active">
-        <header class="app-header">
-          <div>
-            <p class="header-kicker">Guía Costera · Vigo</p>
-            <h1 class="header-title serif">Vivo Rías Baixas</h1>
-          </div>
-          <button class="btn-pill btn-tides" onclick="openModal('modal-tides')">🌊 Ver Mareas hoy</button>
-        </header>
+<div class="app-shell">
 
-        <div class="section-pad">
-          <div class="map-card">
-            <div class="map-hint">🧭 Carta de aventura · Tocá un pin</div>
-            <svg viewBox="0 0 380 270" width="100%" style="display:block;" aria-label="Carta ilustrada de la Ría de Vigo">
-              <defs>
-                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1E6B7B" />
-                  <stop offset="55%" stop-color="#144A5C" />
-                  <stop offset="100%" stop-color="#0D273B" />
-                </linearGradient>
-                <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#F7F1E3" />
-                  <stop offset="100%" stop-color="#E5DAC3" />
-                </linearGradient>
-                <linearGradient id="sandArc" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#F1D592" />
-                  <stop offset="100%" stop-color="#E4B869" />
-                </linearGradient>
-              </defs>
+  <!-- ENCABEZADO SUPERIOR CON FOTO REAL -->
+  <header class="bg-[#0F4C5C] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow no-print"
+          style="background-image: linear-gradient(180deg, rgba(15, 76, 92, 0.65) 0%, rgba(15, 76, 92, 0.88) 100%), url('fotos/header.jpg'); background-size: cover; background-position: center;">
+    <div>
+      <h1 class="text-base font-bold tracking-tight leading-tight">Vigo · Rías Baixas</h1>
+      <p class="text-[11px] text-teal-200">Guía viva &amp; Bitácora · Fronda Expansiva</p>
+    </div>
+    <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
+       class="bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm transition backdrop-blur-sm">
+      🌊 Mareas hoy
+    </a>
+  </header>
 
-              <!-- Mar profundo y grilla náutica -->
-              <rect width="380" height="270" fill="url(#seaGrad)" />
-              <g stroke="#99D5E0" stroke-opacity="0.1" stroke-width="0.8">
-                <line x1="0" y1="90" x2="380" y2="90" stroke-dasharray="3 4" />
-                <line x1="0" y1="150" x2="380" y2="150" stroke-dasharray="3 4" />
-                <line x1="110" y1="0" x2="110" y2="270" stroke-dasharray="3 4" />
-                <line x1="240" y1="0" x2="240" y2="270" stroke-dasharray="3 4" />
-              </g>
+  <!-- PANTALLA 1: MAPA INTERACTIVO DE VIGO -->
+  <section id="tab-mapa" class="tab-content active">
+    <div id="map"></div>
 
-              <!-- Batimetría / corrientes de la Ría -->
-              <path d="M18 110 Q105 90 190 108 T365 92" fill="none" stroke="#99D5E0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="5 5" />
-              <path d="M55 142 Q145 126 235 138 T370 112" fill="none" stroke="#FFF" stroke-opacity="0.14" stroke-width="1.1" stroke-dasharray="2 5" />
+    <div class="p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-sm font-bold text-slate-800">Paradas iniciales en la Ría</h2>
+        <span class="text-[11px] text-slate-500">Tocá un pin o tarjeta</span>
+      </div>
+      <div id="lista-paradas" class="space-y-2.5"></div>
+    </div>
+  </section>
 
-              <!-- Península do Morrazo (Costa Norte) -->
-              <path d="M0 0 L380 0 L380 66 Q320 79 262 63 Q196 49 142 74 Q84 91 44 56 L0 48 Z" fill="#B5C9C3" opacity="0.45" transform="translate(0,4)" />
-              <path d="M0 0 L380 0 L380 65 Q320 77 262 61 Q196 47 142 72 Q84 89 44 54 L0 46 Z" fill="url(#landGrad)" stroke="#CBBFA6" stroke-width="1.2" />
-              <!-- Bosquecillos del Morrazo -->
-              <g fill="#3B6E52" opacity="0.72">
-                <circle cx="88" cy="40" r="5" /><circle cx="96" cy="43" r="4" /><circle cx="82" cy="45" r="3.5" />
-                <circle cx="215" cy="36" r="5.5" /><circle cx="224" cy="40" r="4" /><circle cx="207" cy="41" r="4" />
-                <circle cx="305" cy="44" r="5" /><circle cx="314" cy="46" r="4" />
-              </g>
-              <text x="172" y="26" fill="#0F2D42" opacity="0.48" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="1.6">PENÍNSULA DO MORRAZO</text>
+  <!-- PANTALLA 2 (MODAL): DETALLE + AUDIOGUÍA -->
+  <div id="modal-parada" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[430px] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[90dvh] flex flex-col shadow-2xl">
+      <div class="relative h-56 bg-slate-800 shrink-0">
+        <img id="modal-img" src="" alt="Foto de la parada" class="w-full h-full object-cover" />
+        <button onclick="cerrarModal()"
+                class="absolute top-3 right-3 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold backdrop-blur-sm">
+          ✕
+        </button>
+        <span id="modal-acc"
+              class="absolute bottom-3 left-3 bg-white/90 text-[#0F4C5C] text-xs font-semibold px-2.5 py-1 rounded-full shadow">
+        </span>
+      </div>
 
-              <!-- Puente de Rande al fondo de la Ría -->
-              <g stroke="#F7F4EE" stroke-width="1.4" opacity="0.82">
-                <line x1="340" y1="68" x2="365" y2="118" stroke-width="2" />
-                <path d="M343 56 L348 80 M355 78 L360 102" stroke-width="1.8" />
-                <line x1="345" y1="58" x2="334" y2="75" stroke-width="0.7" />
-                <line x1="345" y1="58" x2="352" y2="85" stroke-width="0.7" />
-                <line x1="357" y1="80" x2="349" y2="100" stroke-width="0.7" />
-                <line x1="357" y1="80" x2="366" y2="112" stroke-width="0.7" />
-              </g>
-
-              <!-- Costa Sur: Vigo -->
-              <path d="M0 270 L380 270 L380 116 Q330 132 280 146 Q230 160 180 168 Q130 178 95 208 Q65 232 35 252 L0 262 Z" fill="#9BB5B0" opacity="0.45" transform="translate(0,-3)" />
-              <path d="M0 270 L380 270 L380 118 Q330 134 280 148 Q230 162 180 170 Q130 180 95 210 Q65 234 35 254 L0 264 Z" fill="url(#landGrad)" stroke="#CBBFA6" stroke-width="1.2" />
-
-              <!-- Arenal dorado de Samil -->
-              <path d="M98 206 Q124 182 156 174 L160 182 Q128 190 104 212 Z" fill="url(#sandArc)" />
-              <!-- Muelle tradicional de Bouzas y Puerto -->
-              <path d="M188 168 L188 156 L204 156 L204 166" fill="none" stroke="#8C7A5B" stroke-width="2" />
-              <path d="M260 153 L260 143 L282 140 L282 149" fill="none" stroke="#8C7A5B" stroke-width="2" />
-              <!-- Relieve verde del Monte do Castro -->
-              <ellipse cx="295" cy="202" rx="22" ry="13" fill="#D4DFC7" stroke="#A7B996" stroke-width="1" stroke-dasharray="2 2" />
-              <g fill="#235347" opacity="0.75">
-                <circle cx="277" cy="198" r="4" /><circle cx="310" cy="206" r="4.5" /><circle cx="302" cy="193" r="3.5" />
-              </g>
-
-              <!-- Islas Cíes + Playa de Rodas + Faro -->
-              <g transform="translate(22, 92)">
-                <path d="M16 7 Q26 3 30 15 Q32 29 22 39 Q14 43 10 31 Q6 17 16 7 Z" fill="url(#landGrad)" stroke="#CBBFA6" stroke-width="1" />
-                <path d="M18 37 Q23 42 20 48 L15 47 Q17 42 15 37 Z" fill="url(#sandArc)" />
-                <path d="M12 47 Q22 45 24 57 Q22 69 14 71 Q6 67 8 55 Z" fill="url(#landGrad)" stroke="#CBBFA6" stroke-width="1" />
-                <circle cx="19" cy="18" r="4" fill="#3B6E52" opacity="0.7" />
-                <circle cx="15" cy="56" r="3.5" fill="#3B6E52" opacity="0.7" />
-                <!-- Mini Faro de Cíes -->
-                <rect x="12" y="54" width="3" height="7" fill="#0F2D42" />
-                <circle cx="13.5" cy="53" r="2" fill="#FDE047" />
-              </g>
-
-              <!-- Velero navegando en la Ría -->
-              <g transform="translate(132, 118)">
-                <path d="M0 10 L18 10 L15 14 L3 14 Z" fill="#F7F4EE" />
-                <path d="M8 9 L8 0 L16 8 Z" fill="#FFFFFF" />
-                <path d="M7 9 L7 2 L2 8 Z" fill="#99D5E0" />
-              </g>
-
-              <!-- Rosa de los Vientos (esquina inferior izquierda) -->
-              <g transform="translate(34, 232)" opacity="0.82">
-                <circle cx="0" cy="0" r="16" fill="#0F2D42" fill-opacity="0.55" stroke="#F7F4EE" stroke-width="0.9" />
-                <polygon points="0,-13 3,-3 0,-5 -3,-3" fill="#E86F52" />
-                <polygon points="0,13 3,3 0,5 -3,3" fill="#F7F4EE" />
-                <polygon points="-13,0 -3,-3 -5,0 -3,3" fill="#F7F4EE" />
-                <polygon points="13,0 3,-3 5,0 3,3" fill="#F7F4EE" />
-                <text x="0" y="-17" text-anchor="middle" fill="#FFF" font-size="6.5" font-weight="800">N</text>
-              </g>
-
-              <!-- Ruta náutica de aventura conectando los 5 puntos -->
-              <path d="M44 128 Q88 174 122 196 Q158 184 192 168 Q230 160 268 154 Q286 176 292 204" fill="none" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="4 4" stroke-opacity="0.65" />
-              <text x="172" y="108" fill="#FFF" opacity="0.45" font-size="9.5" font-weight="800" text-anchor="middle" letter-spacing="2.8">RÍA DE VIGO</text>
-
-              <!-- 5 PINES INTERACTIVOS -->
-              <!-- 1. Monte do Castro (Fortaleza) -->
-              <g class="map-pin" onclick="selectMapStop('castro')">
-                <circle cx="292" cy="204" r="10" fill="#235347" class="pin-pulse" />
-                <circle cx="292" cy="204" r="9" fill="#235347" stroke="#FFF" stroke-width="2" />
-                <text x="292" y="207.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">1</text>
-                <rect x="242" y="218" width="100" height="17" rx="8.5" fill="#0F2D42" />
-                <text x="292" y="229.5" text-anchor="middle" fill="#FFF" font-size="8" font-weight="700">🏰 Monte do Castro</text>
-              </g>
-
-              <!-- 2. Islas Cíes -->
-              <g class="map-pin" onclick="selectMapStop('cies')">
-                <circle cx="44" cy="128" r="10" fill="#1E6B7B" class="pin-pulse" />
-                <circle cx="44" cy="128" r="9" fill="#1E6B7B" stroke="#FFF" stroke-width="2" />
-                <text x="44" y="131.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">2</text>
-                <rect x="10" y="142" width="68" height="17" rx="8.5" fill="#0F2D42" />
-                <text x="44" y="153.5" text-anchor="middle" fill="#FFF" font-size="8" font-weight="700">🏝️ Islas Cíes</text>
-              </g>
-
-              <!-- 3. Casco Vello y Puerto -->
-              <g class="map-pin" onclick="selectMapStop('casco')">
-                <circle cx="268" cy="154" r="10" fill="#1E6B7B" class="pin-pulse" />
-                <circle cx="268" cy="154" r="9" fill="#0F2D42" stroke="#FFF" stroke-width="2" />
-                <text x="268" y="157.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">3</text>
-                <rect x="228" y="126" width="80" height="17" rx="8.5" fill="#0F2D42" />
-                <text x="268" y="137.5" text-anchor="middle" fill="#FFF" font-size="8" font-weight="700">⚓ Casco Vello</text>
-              </g>
-
-              <!-- 4. Playa de Samil -->
-              <g class="map-pin" onclick="selectMapStop('samil')">
-                <circle cx="122" cy="196" r="10" fill="#D96B43" class="pin-pulse" />
-                <circle cx="122" cy="196" r="9" fill="#D96B43" stroke="#FFF" stroke-width="2" />
-                <text x="122" y="199.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">4</text>
-                <rect x="78" y="210" width="88" height="17" rx="8.5" fill="#0F2D42" />
-                <text x="122" y="221.5" text-anchor="middle" fill="#FFF" font-size="8" font-weight="700">🏖️ Playa de Samil</text>
-              </g>
-
-              <!-- 5. Barrio de Bouzas -->
-              <g class="map-pin" onclick="selectMapStop('bouzas')">
-                <circle cx="192" cy="168" r="10" fill="#1E6B7B" class="pin-pulse" />
-                <circle cx="192" cy="168" r="9" fill="#1E6B7B" stroke="#FFF" stroke-width="2" />
-                <text x="192" y="171.5" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">5</text>
-                <rect x="160" y="182" width="64" height="17" rx="8.5" fill="#0F2D42" />
-                <text x="192" y="193.5" text-anchor="middle" fill="#FFF" font-size="8" font-weight="700">⛵ Bouzas</text>
-              </g>
-            </svg>
-          </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div>
+          <h3 id="modal-titulo" class="text-xl font-bold text-slate-900"></h3>
+          <p id="modal-zona" class="text-xs text-teal-700 font-medium mt-0.5"></p>
         </div>
 
-        <div class="carousel-header">
-          <h2 class="serif">5 Paradas esenciales</h2>
-          <span>Deslizá →</span>
-        </div>
-        <div id="map-cards-container" class="carousel-track"></div>
+        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
 
-        <div class="quick-cta" onclick="switchTab('plan')">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="quick-cta-icon">🧭</div>
-            <div>
-              <h3 style="font-size:14px;color:var(--navy);">¿No sabés por dónde empezar?</h3>
-              <p style="font-size:12px;color:var(--text-muted);">Armá tu experiencia según tu tiempo y ritmo.</p>
-            </div>
+        <div class="bg-teal-50 border border-teal-100 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-[#0F4C5C]">🎧 Audioguía del paisaje</span>
+            <span id="audio-timer" class="text-[11px] font-mono text-teal-700">0:00 / 2:30</span>
           </div>
-          <span style="color:var(--teal);font-weight:800;font-size:18px;">›</span>
-        </div>
-      </section>
-
-      <!-- PANTALLA 2: PARADA + AUDIOGUÍA -->
-      <section id="screen-parada" class="screen">
-        <div id="stop-pill-selector" class="pill-scroll"></div>
-
-        <div class="section-pad" style="padding-top:4px;">
-          <div class="hero-photo-card">
-            <div id="stop-hero-visual" style="width:100%;height:100%;"></div>
-            <div class="hero-gradient"></div>
-            <div class="hero-top-actions">
-              <span id="stop-compression-badge" class="compression-badge">📷 Vista ilustrada</span>
-              <label class="upload-photo-btn">
-                📷 Cargar tu foto real (autocomprime)
-                <input type="file" accept="image/*" style="display:none;" onchange="handleStopPhotoUpload(event)" />
-              </label>
-            </div>
-            <div class="hero-bottom-info">
-              <span id="stop-acc-badge" class="acc-badge"></span>
-              <h2 id="stop-title" class="hero-title serif"></h2>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-pad">
-          <div class="info-card">
-            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;color:var(--teal);margin-bottom:4px;">Sin spoilers · Para descubrir</p>
-            <p id="stop-teaser" style="font-size:13.5px;line-height:1.5;color:var(--text-main);"></p>
-          </div>
-        </div>
-
-        <div class="section-pad" style="padding-bottom:16px;">
-          <div id="audio-card" class="audio-card">
-            <div class="audio-top">
-              <span class="audio-kicker">● Audioguía inmersiva</span>
-              <div class="wave-bars">
-                <span class="wave-bar" style="animation-delay:0s"></span>
-                <span class="wave-bar" style="animation-delay:0.2s"></span>
-                <span class="wave-bar" style="animation-delay:0.4s"></span>
-                <span class="wave-bar" style="animation-delay:0.1s"></span>
-              </div>
-            </div>
-            <div class="audio-controls">
-              <button class="play-btn" onclick="toggleAudio()" aria-label="Reproducir audioguía">
-                <span id="play-icon" style="font-size:18px;">▶</span>
-              </button>
-              <div style="flex:1;min-width:0;">
-                <p id="audio-title" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></p>
-                <div class="progress-bg" onclick="seekAudio(event)">
-                  <div id="audio-progress" class="progress-fill"></div>
-                </div>
-                <div class="audio-times">
-                  <span id="audio-cur">0:00</span>
-                  <span id="audio-dur">2:30</span>
-                </div>
-              </div>
-            </div>
-            <div id="sound-layers" class="sound-layers">
-              <button class="sound-chip active" id="layer-mar" onclick="toggleSoundLayer('mar')">🌊 Mar</button>
-              <button class="sound-chip active" id="layer-gaviotas" onclick="toggleSoundLayer('gaviotas')">🕊️ Gaviotas</button>
-              <button class="sound-chip active" id="layer-bocina" onclick="toggleSoundLayer('bocina')">🚢 Bocina</button>
-            </div>
-            <div class="audio-footer">
-              <span id="audio-source-label" style="color:rgba(255,255,255,0.78);">Paisaje sonoro de la Ría · Prueba piloto</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PANTALLA 3: ARMA TU EXPERIENCIA -->
-      <section id="screen-plan" class="screen">
-        <header class="app-header" style="display:block;">
-          <p class="header-kicker">Planificador a medida</p>
-          <h2 class="header-title serif" style="font-size:22px;margin-top:2px;">Arma tu experiencia</h2>
-          <p style="font-size:12px;color:rgba(255,255,255,0.85);margin-top:4px;">Elegí tu tiempo, movilidad e interés y te armamos la ruta ideal.</p>
-        </header>
-
-        <div class="section-pad">
-          <div class="filter-group">
-            <span class="filter-label">1. Tiempo disponible</span>
-            <div id="filter-tiempo" class="chip-wrap"></div>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">2. Movilidad y ritmo</span>
-            <div id="filter-movilidad" class="chip-wrap"></div>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">3. Interés principal</span>
-            <div id="filter-interes" class="chip-wrap"></div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;">
-            <h3 class="serif" style="font-size:18px;color:var(--navy);">Rutas recomendadas</h3>
-            <span id="routes-count" style="font-size:11px;font-weight:700;color:var(--teal);background:rgba(30,107,123,0.12);padding:3px 10px;border-radius:999px;"></span>
-          </div>
-          <div id="routes-results"></div>
-        </div>
-      </section>
-
-      <!-- PANTALLA 4: BITÁCORA + FRONDA EXPANSIVA -->
-      <section id="screen-bitacora" class="screen">
-        <div class="section-pad" style="padding-top:18px;">
-          <p class="header-kicker" style="color:var(--teal);">Diario de viaje · Ría de Vigo</p>
-          <h2 class="serif" style="font-size:24px;color:var(--navy);margin-top:2px;">Tu Bitácora Costera</h2>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.45;">
-            Viví el recorrido sin distracciones. Al terminar, armá tu recuerdo con fotos de tu galería.
-          </p>
-
-          <div class="no-print" style="margin-top:14px;">
-            <span class="filter-label">¿Qué paradas visitaste?</span>
-            <div id="bitacora-toggles" class="chip-wrap" style="gap:6px;"></div>
-          </div>
-
-          <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-            <input id="traveler-name-input" type="text" value="Equipo Vigo" placeholder="Tu nombre..." style="padding:9px 12px;border-radius:12px;border:1px solid var(--border-soft);background:var(--white);font-size:12px;font-weight:600;color:var(--navy);outline:none;" />
-            <input id="traveler-date-input" type="text" value="Hoy en la Ría" placeholder="Fecha..." style="padding:9px 12px;border-radius:12px;border:1px solid var(--border-soft);background:var(--white);font-size:12px;font-weight:600;color:var(--navy);outline:none;" />
-          </div>
-
-          <div class="no-print" style="margin-top:12px;">
-            <label class="btn-upload-multi">
-              📸 Subir fotos de tu galería (múltiple)
-              <input type="file" multiple accept="image/*" style="display:none;" onchange="handleGalleryUpload(event)" />
-            </label>
-            <div id="gallery-compression-pill" style="display:none;margin-top:8px;font-size:11px;font-weight:700;color:var(--moss);background:#D1FAE5;padding:6px 12px;border-radius:999px;text-align:center;"></div>
-          </div>
-
-          <!-- PÓSTER DE BITÁCORA CON MAPA DE LA RÍA -->
-          <div id="bitacora-poster" class="poster-box" style="margin-top:14px;">
-            <svg viewBox="0 0 380 540" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" preserveAspectRatio="xMidYMid slice">
-              <rect width="380" height="540" fill="#CBE3DF" />
-              <g stroke="#1A7F8E" stroke-opacity="0.12" stroke-width="1">
-                <line x1="0" y1="180" x2="380" y2="180" stroke-dasharray="4 5" />
-                <line x1="0" y1="360" x2="380" y2="360" stroke-dasharray="4 5" />
-                <line x1="190" y1="0" x2="190" y2="540" stroke-dasharray="4 5" />
-              </g>
-              <path d="M0 0 L380 0 L380 135 Q310 148 250 132 Q180 118 125 142 Q70 162 35 125 L0 110 Z" fill="#EFE8D8" stroke="#D1C6AE" stroke-width="1.2" />
-              <path d="M0 540 L380 540 L380 235 Q325 252 265 268 Q200 285 145 305 Q90 330 45 375 L0 410 Z" fill="#EFE8D8" stroke="#D1C6AE" stroke-width="1.2" />
-              <path d="M26 175 Q38 168 42 185 Q44 205 32 218 Q22 222 18 205 Q15 188 26 175 Z" fill="#EFE8D8" stroke="#D1C6AE" stroke-width="1.2" />
-              <!-- Rosa de los vientos vintage en el póster -->
-              <g transform="translate(334, 468)" opacity="0.28">
-                <circle cx="0" cy="0" r="22" fill="none" stroke="#0F2D42" stroke-width="1.2" />
-                <polygon points="0,-18 4,-4 0,-7 -4,-4" fill="#D96B43" />
-                <polygon points="0,18 4,4 0,7 -4,4" fill="#0F2D42" />
-                <polygon points="-18,0 -4,-4 -7,0 -4,4" fill="#0F2D42" />
-                <polygon points="18,0 4,-4 7,0 4,4" fill="#0F2D42" />
-              </g>
-              <text x="190" y="215" text-anchor="middle" fill="#0F2D42" opacity="0.24" font-size="11" font-weight="800" letter-spacing="3">RÍA DE VIGO</text>
-              <path id="poster-route-path" d="" fill="none" stroke="#D96B43" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" />
-              <g id="poster-route-pins"></g>
-            </svg>
-
-            <div class="poster-content">
-              <div class="poster-title-bar">
-                <input id="bitacora-title-input" type="text" value="Nuestro paso por la Ría de Vigo" class="poster-title-input serif" />
-                <span class="no-print" style="font-size:12px;">✏️</span>
-              </div>
-
-              <div id="polaroid-grid" class="polaroid-grid"></div>
-
-              <div class="poster-stamp">
-                <span>Vivo Rías Baixas</span>
-                <span style="color:#99D5E0;">Fronda Expansiva · Vigo</span>
+          <div class="flex items-center gap-3">
+            <button id="btn-play" onclick="toggleAudio()"
+                    class="bg-[#0F4C5C] text-white w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow hover:bg-teal-800 transition">
+              ▶
+            </button>
+            <div class="flex-1">
+              <p id="modal-audio-titulo" class="text-xs font-semibold text-slate-800 mb-1.5"></p>
+              <div class="w-full bg-teal-200 h-1.5 rounded-full overflow-hidden">
+                <div id="audio-bar" class="bg-[#0F4C5C] h-full w-0 transition-all duration-300"></div>
               </div>
             </div>
           </div>
-
-          <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-            <button class="btn-primary" style="margin-top:0;padding:12px;" onclick="downloadBitacoraPNG()">💾 Guardar / Descargar recuerdo (PNG)</button>
-            <button class="btn-primary" style="margin-top:0;padding:12px;background:var(--white);color:var(--navy);border:1px solid var(--border-soft);" onclick="window.print()">🖨️ Imprimir</button>
-          </div>
         </div>
 
-        <!-- FRONDA EXPANSIVA -->
-        <div class="fronda-card">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;background:rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;">Comunidad Regenerativa</span>
-          <h3 class="serif" style="font-size:21px;margin-top:8px;">Fronda Expansiva</h3>
-          <p style="font-size:12px;font-weight:700;color:#A7F3D0;margin-top:2px;">Crear · Conectar · Expandir</p>
-          <p style="font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92);margin-top:8px;">
-            Experiencias regenerativas, cuidado del fondo marino, snorkel consciente y conexión local en la Ría de Vigo.
-          </p>
-          <button class="btn-primary no-print" style="background:var(--white);color:var(--moss);margin-top:14px;padding:11px;" onclick="openModal('modal-fronda')">Sumarme a Fronda</button>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- NAVEGACIÓN INFERIOR -->
-    <nav class="bottom-nav no-print">
-      <button class="nav-btn active" id="nav-mapa" onclick="switchTab('mapa')"><span>📍</span><span>Mapa</span></button>
-      <button class="nav-btn" id="nav-parada" onclick="switchTab('parada')"><span>🎧</span><span>Parada</span></button>
-      <button class="nav-btn" id="nav-plan" onclick="switchTab('plan')"><span>🧭</span><span>Arma tu plan</span></button>
-      <button class="nav-btn" id="nav-bitacora" onclick="switchTab('bitacora')"><span>📸</span><span>Bitácora</span></button>
-    </nav>
-
-    <!-- MODAL MAREAS -->
-    <div id="modal-tides" class="modal-backdrop">
-      <div class="modal-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div>
-            <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--teal);">Puerto de Vigo</span>
-            <h3 class="serif" style="font-size:20px;color:var(--navy);">Mareas de hoy</h3>
-          </div>
-          <button onclick="closeModal('modal-tides')" style="border:none;background:#F1F5F9;width:30px;height:30px;border-radius:50%;font-weight:700;cursor:pointer;">✕</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;padding:10px;border-radius:12px;background:#E0F2FE;">
-            <strong>🌊 Pleamar (Alta)</strong><span style="font-weight:800;color:var(--teal);">05:42 h · 3.4 m</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding:10px;border-radius:12px;background:#FEF3C7;">
-            <strong>🏖️ Bajamar (Baja)</strong><span style="font-weight:800;color:#B45309;">11:58 h · 0.8 m</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;padding:10px;border-radius:12px;background:#E0F2FE;">
-            <strong>🌊 Pleamar (Alta)</strong><span style="font-weight:800;color:var(--teal);">18:10 h · 3.5 m</span>
-          </div>
-        </div>
-        <div style="background:var(--sand);padding:12px;border-radius:14px;font-size:12px;line-height:1.45;">
-          <p><strong>Estado del mar:</strong> Mar en calma (0.4 m).</p>
-          <p style="margin-top:4px;"><strong>🤿 Tip snorkel / costa:</strong> Mejor ventana entre 17:00 y 19:00 h con pleamar.</p>
-        </div>
+        <a id="modal-gmaps" href="#" target="_blank" rel="noopener"
+           class="block w-full text-center bg-slate-900 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-slate-800 transition">
+          📍 Cómo llegar en Google Maps
+        </a>
       </div>
     </div>
-
-    <!-- MODAL EDITAR POLAROID -->
-    <div id="modal-polaroid" class="modal-backdrop">
-      <div class="modal-box">
-        <div id="modal-pol-preview" style="height:200px;border-radius:16px;overflow:hidden;background:var(--sand);display:flex;align-items:center;justify-content:center;"></div>
-        <label style="display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-top:12px;">Nota del recuerdo:</label>
-        <input id="modal-pol-input" type="text" style="width:100%;border:none;border-bottom:2px solid var(--teal);padding:6px 0;font-size:16px;outline:none;color:var(--navy);font-weight:600;" />
-        <div style="display:flex;gap:8px;margin-top:16px;">
-          <button class="btn-primary" style="background:#F1F5F9;color:var(--text-main);" onclick="closeModal('modal-polaroid')">Cancelar</button>
-          <button class="btn-primary" style="background:var(--teal);" onclick="savePolaroidCaption()">Guardar nota</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MODAL FRONDA EXPANSIVA -->
-    <div id="modal-fronda" class="modal-backdrop">
-      <div class="modal-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <div>
-            <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--moss);">Comunidad Vigo</span>
-            <h3 class="serif" style="font-size:20px;color:var(--navy);">Sumate a Fronda</h3>
-          </div>
-          <button onclick="closeModal('modal-fronda')" style="border:none;background:#F1F5F9;width:30px;height:30px;border-radius:50%;font-weight:700;cursor:pointer;">✕</button>
-        </div>
-        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;margin-bottom:12px;">
-          Dejanos tu nombre para recibir invitaciones a caminatas costeras, snorkel consciente y encuentros en la Ría.
-        </p>
-        <input id="fronda-name" type="text" placeholder="Tu nombre o @usuario..." style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border-soft);background:var(--sand);font-size:14px;outline:none;color:var(--navy);font-weight:600;" />
-        <div style="display:flex;gap:8px;margin-top:14px;">
-          <button class="btn-primary" style="background:#F1F5F9;color:var(--text-main);" onclick="closeModal('modal-fronda')">Cerrar</button>
-          <button class="btn-primary" style="background:var(--moss);" onclick="confirmFronda()">Confirmar</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="toast" class="toast"></div>
   </div>
 
-  <script>
-    // Datos base de las 5 paradas esenciales en la Ría de Vigo
-    const STOPS = {
-      castro: {
-        id: 'castro',
-        num: 1,
-        name: 'Monte do Castro (Fortaleza)',
-        shortTag: 'Mirador e historia',
-        acc: 'Sendero / Rampas suaves',
-        teaser: 'Subí entre murallas del siglo XVII para ver toda la Ría de Vigo y las Cíes a tus pies. Cada baluarte guarda una vista distinta al caer la tarde.',
-        audioTitle: 'Murallas y vistas de la Ría — ~2:30 min',
-        photo: null,
-        compLabel: '📷 Vista ilustrada',
-        coords: { x: 295, y: 328 },
-        colors: ['#1E4D5C', '#E08E6D']
-      },
-      cies: {
-        id: 'cies',
-        num: 2,
-        name: 'Islas Cíes',
-        shortTag: 'Parque Nacional',
-        acc: 'Sendero tierra · Barco adaptado',
-        teaser: 'Aguas turquesas, bosques de pinos y el arenal curvo de Rodas protegiendo la entrada de la Ría. Ideal para explorar sin apuro ni spoilers.',
-        audioTitle: 'Paraíso atlántico y faros — ~2:30 min',
-        photo: null,
-        compLabel: '📷 Vista ilustrada',
-        coords: { x: 34, y: 196 },
-        colors: ['#0F2D42', '#2A8C9E']
-      },
-      casco: {
-        id: 'casco',
-        num: 3,
-        name: 'Casco Vello y Puerto',
-        shortTag: 'Casco histórico',
-        acc: 'Apto silla de ruedas',
-        teaser: 'Calles de piedra, soportales marineros y olor a sal junto a los muelles donde nació la ciudad. Descubrí sus rincones entre plazas y barcos.',
-        audioTitle: 'Raíces marineras de Vigo — ~2:30 min',
-        photo: null,
-        compLabel: '📷 Vista ilustrada',
-        coords: { x: 265, y: 268 },
-        colors: ['#132A42', '#3E6B89']
-      },
-      samil: {
-        id: 'samil',
-        num: 4,
-        name: 'Playa de Samil',
-        shortTag: 'Costa y paseo',
-        acc: 'Apto silla de ruedas',
-        teaser: 'Paseo llano frente al Atlántico con las Islas Cíes recortadas en el horizonte. El punto perfecto para caminar junto al mar y ver el atardecer.',
-        audioTitle: 'Brisa atlántica en Samil — ~2:30 min',
-        photo: null,
-        compLabel: '📷 Vista ilustrada',
-        coords: { x: 115, y: 320 },
-        colors: ['#D96B43', '#F29E6D']
-      },
-      bouzas: {
-        id: 'bouzas',
-        num: 5,
-        name: 'Barrio de Bouzas',
-        shortTag: 'Villa marinera',
-        acc: 'Apto silla de ruedas',
-        teaser: 'Antigua villa pesquera con paseo sobre el agua, carpintería de ribera y dornas tradicionales. Un ritmo calmo a minutos del centro.',
-        audioTitle: 'Alma marinera en Bouzas — ~2:30 min',
-        photo: null,
-        compLabel: '📷 Vista ilustrada',
-        coords: { x: 185, y: 292 },
-        colors: ['#1A6576', '#60A8B8']
-      }
-    };
+  <!-- PANTALLA 3: ARMA TU EXPERIENCIA -->
+  <section id="tab-experiencia" class="tab-content p-4 space-y-4">
+    <div>
+      <h2 class="text-lg font-bold text-slate-900">Arma tu experiencia</h2>
+      <p class="text-xs text-slate-500">Elegí tu tiempo, movilidad e interés para ver rutas curadas en la Ría.</p>
+    </div>
 
-    const STOP_SOUND_DEFAULTS = {
-      castro: { mar: true, gaviotas: true, bocina: true },
-      cies: { mar: true, gaviotas: true, bocina: false },
-      casco: { mar: true, gaviotas: false, bocina: true },
-      samil: { mar: true, gaviotas: true, bocina: false },
-      bouzas: { mar: true, gaviotas: true, bocina: true }
-    };
+    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">⏱️ Tiempo disponible</label>
+        <select id="filtro-tiempo" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
+          <option value="todos">Cualquier duración</option>
+          <option value="2hs">2 horas</option>
+          <option value="medio">Medio día</option>
+          <option value="completo">Día completo</option>
+        </select>
+      </div>
 
-    const FILTER_OPTS = {
-      tiempo: ['2 hs', 'Medio día', 'Día completo'],
-      movilidad: ['Accesible', 'Caminata suave', 'Aventura'],
-      interes: ['Mar y costa', 'Historia y cultura', 'Naturaleza y voluntariado']
-    };
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">♿ Movilidad / Accesibilidad</label>
+        <select id="filtro-movilidad" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
+          <option value="todos">Todas las opciones</option>
+          <option value="accesible">Apto silla de ruedas / plano</option>
+          <option value="suave">Caminata suave</option>
+          <option value="aventura">Sendero / Aventura</option>
+        </select>
+      </div>
 
-    const ROUTES = [
-      {
-        title: 'Paseo costero accesible: Samil & Bouzas',
-        desc: 'Recorrido llano bordeando la Ría con brisa marina, bancos frente al mar y esencia pesquera tradicional.',
-        tiempo: '2 hs',
-        movilidad: 'Accesible',
-        interes: 'Mar y costa',
-        stops: ['bouzas', 'samil']
-      },
-      {
-        title: 'Vigo histórico: Puerto, Casco Vello y Castro',
-        desc: 'Desde los muelles empedrados hasta lo alto de la fortaleza del siglo XVII para cerrar con la mejor panorámica.',
-        tiempo: 'Medio día',
-        movilidad: 'Caminata suave',
-        interes: 'Historia y cultura',
-        stops: ['casco', 'castro']
-      },
-      {
-        title: 'Travesía Ría Abierta y Cíes',
-        desc: 'Jornada completa conectando la costa de Vigo con el Parque Nacional, senderos naturales y observación marina.',
-        tiempo: 'Día completo',
-        movilidad: 'Aventura',
-        interes: 'Naturaleza y voluntariado',
-        stops: ['casco', 'cies', 'samil']
-      },
-      {
-        title: 'Ruta accesible por el corazón marinero',
-        desc: 'Tarde tranquila recorriendo plazas históricas y el paseo peatonal sobre el agua en Bouzas.',
-        tiempo: 'Medio día',
-        movilidad: 'Accesible',
-        interes: 'Historia y cultura',
-        stops: ['casco', 'bouzas']
-      },
-      {
-        title: 'Atardecer atlántico y voluntariado costero',
-        desc: 'Observación de fauna litoral, caminata por los pinos de Samil y cierre dorado frente a las Cíes.',
-        tiempo: '2 hs',
-        movilidad: 'Caminata suave',
-        interes: 'Naturaleza y voluntariado',
-        stops: ['samil', 'cies']
-      }
-    ];
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">🌿 Interés principal</label>
+        <select id="filtro-interes" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
+          <option value="todos">Todos los intereses</option>
+          <option value="mar">Mar y costa</option>
+          <option value="historia">Historia y cultura</option>
+          <option value="naturaleza">Naturaleza y comunidad</option>
+        </select>
+      </div>
+    </div>
 
-    let filters = {
-      tiempo: 'Medio día',
-      movilidad: 'Accesible',
-      interes: 'Mar y costa'
-    };
+    <div id="resultados-rutas" class="space-y-3"></div>
+  </section>
 
-    let activeMapStop = 'castro';
-    let currentStopId = 'castro';
-    let visitedStops = ['castro', 'casco', 'bouzas'];
-    let editingPolaroidIdx = null;
+  <!-- PANTALLA 4: BITÁCORA POLAROID -->
+  <section id="tab-bitacora" class="tab-content p-4 space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Mi Bitácora de Vigo</h2>
+        <p class="text-xs text-slate-500">Sumá tus fotos del recorrido y guardá tu recuerdo.</p>
+      </div>
+      <button onclick="window.print()"
+              class="no-print bg-[#0F4C5C] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow hover:bg-teal-800">
+        🖨️ Imprimir
+      </button>
+    </div>
 
-    let polaroids = [
-      { stopId: 'castro', photo: null, caption: 'Vistas desde O Castro' },
-      { stopId: 'cies', photo: null, caption: 'Horizonte en Cíes' },
-      { stopId: 'casco', photo: null, caption: 'Puerto y Casco Vello' },
-      { stopId: 'bouzas', photo: null, caption: 'Tarde en Bouzas' }
-    ];
+    <label class="no-print flex items-center justify-center gap-2 w-full border-2 border-dashed border-teal-300 bg-teal-50/60 text-[#0F4C5C] text-xs font-bold py-3 rounded-xl cursor-pointer hover:bg-teal-50 transition">
+      📷 Agregar foto desde mi celular
+      <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
+    </label>
 
-    const SYNTH_DURATION = 150;
-    let synthPlaying = false;
-    let synthElapsed = 0;
-    let synthTimer = null;
-    let seagullLoop = null;
-    let foghornLoop = null;
-    let audioCtx = null;
-    let oceanSource = null;
-    let oceanGain = null;
-    let soundLayers = { mar: true, gaviotas: true, bocina: true };
+    <div id="grid-bitacora" class="grid grid-cols-2 gap-3.5"></div>
+  </section>
 
-    // Genera una ilustración única estilo bitácora de aventura para cada parada
-    function getStopIllustrationSVG(stop) {
-      if (stop.id === 'castro') {
-        return `
-          <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
-            <defs>
-              <linearGradient id="g-castro-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1E4D5C" />
-                <stop offset="65%" stop-color="#E08E6D" />
-                <stop offset="100%" stop-color="#F4C78D" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="240" fill="url(#g-castro-sky)" />
-            <circle cx="95" cy="96" r="24" fill="#FFF4D2" opacity="0.85" />
-            <!-- Ría e Islas Cíes al fondo -->
-            <path d="M0 132 L400 132 L400 240 L0 240 Z" fill="#1A5366" />
-            <path d="M40 132 Q72 118 108 132 Z" fill="#2A4459" opacity="0.7" />
-            <path d="M120 132 Q145 123 172 132 Z" fill="#2A4459" opacity="0.6" />
-            <!-- Muralla y almenas de la Fortaleza del siglo XVII -->
-            <path d="M0 185 L125 162 L235 168 L235 152 L252 152 L252 162 L268 162 L268 152 L286 152 L286 162 L304 162 L304 152 L322 152 L322 166 L400 176 L400 240 L0 240 Z" fill="#5E5347" />
-            <path d="M125 162 L235 168 L235 240 L108 240 Z" fill="#463D34" />
-            <path d="M235 168 L332 166 L346 240 L235 240 Z" fill="#706456" />
-            <!-- Garita mirador -->
-            <rect x="226" y="138" width="16" height="26" rx="2" fill="#7A6D5E" />
-            <polygon points="224,138 234,126 244,138" fill="#B55941" />
-            <!-- Pinos y vegetación del monte -->
-            <circle cx="52" cy="196" r="26" fill="#235347" />
-            <circle cx="88" cy="204" r="22" fill="#2C6657" />
-            <circle cx="366" cy="198" r="28" fill="#235347" />
-            <text x="20" y="224" fill="#F7F4EE" opacity="0.75" font-size="10.5" font-weight="800" letter-spacing="1.4">FORTALEZA · SIGLO XVII</text>
-          </svg>
-        `;
-      }
+  <!-- PANTALLA 5: FRONDA EXPANSIVA -->
+  <section id="tab-fronda" class="tab-content p-4 space-y-4">
+    <div class="bg-gradient-to-br from-[#0F4C5C] to-teal-700 text-white p-5 rounded-2xl shadow-md">
+      <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Comunidad &amp; Propósito</span>
+      <h2 class="text-xl font-bold mt-1">Fronda Expansiva</h2>
+      <p class="text-xs text-teal-50 mt-2 leading-relaxed">
+        Somos una comunidad abierta que conecta personas, naturaleza e iniciativas a través de experiencias, encuentros y actividades. Creemos que cuidar la vida empieza por conocerla, experimentarla y sentirnos parte de ella.
+      </p>
+    </div>
 
-      if (stop.id === 'cies') {
-        return `
-          <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
-            <defs>
-              <linearGradient id="g-cies-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0F2D42" />
-                <stop offset="100%" stop-color="#2A8C9E" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="240" fill="url(#g-cies-sky)" />
-            <circle cx="318" cy="54" r="22" fill="#FEF08A" opacity="0.9" />
-            <!-- Siluetas verdes de las Islas Cíes -->
-            <path d="M0 156 Q55 96 128 118 Q168 130 198 156 Z" fill="#235347" />
-            <path d="M235 156 Q282 104 345 124 Q376 135 400 156 Z" fill="#1C463B" />
-            <!-- Faro de Monte Faro -->
-            <rect x="314" y="102" width="6" height="18" fill="#FFF" />
-            <circle cx="317" cy="100" r="3" fill="#FDE047" />
-            <!-- Lago y arco de arena blanca de Playa de Rodas -->
-            <rect x="0" y="156" width="400" height="84" fill="#18788A" />
-            <path d="M130 162 Q215 178 295 160 L302 169 Q215 190 124 170 Z" fill="#F5EBD6" />
-            <path d="M40 194 Q130 184 220 198 T380 192" fill="none" stroke="#99D5E0" stroke-width="1.5" opacity="0.55" />
-            <!-- Velero y gaviotas -->
-            <g transform="translate(82, 166)">
-              <path d="M0 12 L24 12 L20 16 L4 16 Z" fill="#FFF" />
-              <path d="M11 11 L11 0 L21 10 Z" fill="#F7F4EE" />
-            </g>
-            <path d="M180 62 Q186 56 192 62 Q198 56 204 62" fill="none" stroke="#FFF" stroke-width="1.8" opacity="0.8" />
-            <path d="M212 48 Q216 44 220 48 Q224 44 228 48" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.7" />
-            <text x="20" y="224" fill="#FFF" opacity="0.78" font-size="10.5" font-weight="800" letter-spacing="1.4">PARQUE NACIONAL · RODAS</text>
-          </svg>
-        `;
-      }
+    <div class="space-y-2.5">
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+        <h3 class="text-sm font-bold text-[#0F4C5C]">🌱 1. Crear</h3>
+        <p class="text-xs text-slate-600 mt-1">Diseñamos y organizamos experiencias propias: exploraciones en la naturaleza, salidas al mar, talleres y acciones de voluntariado.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+        <h3 class="text-sm font-bold text-[#0F4C5C]">🤝 2. Conectar</h3>
+        <p class="text-xs text-slate-600 mt-1">Reunimos personas, residentes, viajeros, profesionales y organizaciones que promueven una cultura del cuidado y la salud integral.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+        <h3 class="text-sm font-bold text-[#0F4C5C]">🌊 3. Expandir</h3>
+        <p class="text-xs text-slate-600 mt-1">Damos visibilidad a iniciativas locales de conservación y economía azul para que una primera salida se convierta en comunidad.</p>
+      </div>
+    </div>
 
-      if (stop.id === 'casco') {
-        return `
-          <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
-            <defs>
-              <linearGradient id="g-casco-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#132A42" />
-                <stop offset="100%" stop-color="#3E6B89" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="240" fill="url(#g-casco-sky)" />
-            <!-- Fachadas de piedra y tejados de teja del Casco Vello -->
-            <g>
-              <rect x="24" y="96" width="66" height="86" fill="#D7CFC0" />
-              <polygon points="18,96 57,68 96,96" fill="#B85D43" />
-              <rect x="86" y="80" width="76" height="102" fill="#C4B9A5" />
-              <polygon points="82,80 124,54 166,80" fill="#A04B35" />
-              <rect x="160" y="92" width="70" height="90" fill="#E3DAC9" />
-              <polygon points="156,92 195,66 234,92" fill="#C4664B" />
-              <rect x="228" y="74" width="84" height="108" fill="#BFB39D" />
-              <polygon points="222,74 270,48 318,74" fill="#9E4731" />
-              <rect x="308" y="98" width="72" height="84" fill="#D5CCB9" />
-              <polygon points="304,98 344,72 384,98" fill="#B85D43" />
-            </g>
-            <!-- Ventanas cálidas iluminadas y arcos de piedra -->
-            <g fill="#FDE68A">
-              <rect x="44" y="114" width="12" height="18" rx="2" /><rect x="64" y="114" width="12" height="18" rx="2" />
-              <rect x="104" y="98" width="14" height="20" rx="2" /><rect x="130" y="98" width="14" height="20" rx="2" />
-              <rect x="180" y="112" width="12" height="18" rx="2" /><rect x="202" y="112" width="12" height="18" rx="2" />
-              <rect x="248" y="96" width="14" height="20" rx="2" /><rect x="276" y="96" width="14" height="20" rx="2" />
-            </g>
-            <!-- Muelle empedrado y aguas del puerto -->
-            <rect x="0" y="172" width="400" height="14" fill="#645D53" />
-            <rect x="0" y="186" width="400" height="54" fill="#0F354C" />
-            <!-- Barcos amarrados -->
-            <g transform="translate(94, 184)">
-              <path d="M0 10 L36 10 L30 18 L6 18 Z" fill="#F7F4EE" />
-              <rect x="12" y="3" width="12" height="7" fill="#E86F52" />
-            </g>
-            <g transform="translate(262, 187)">
-              <path d="M0 9 L32 9 L27 16 L5 16 Z" fill="#F7F4EE" />
-              <line x1="16" y1="9" x2="16" y2="-10" stroke="#FFF" stroke-width="1.5" />
-            </g>
-            <text x="20" y="224" fill="#FFF" opacity="0.78" font-size="10.5" font-weight="800" letter-spacing="1.4">CASCO VELLO Y PUERTO</text>
-          </svg>
-        `;
-      }
+    <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-xs text-amber-900">
+      <strong>🚧 Próxima etapa (En el agua):</strong> Salidas de snorkel, limpieza del lecho marino y exploración costera en la Ría de Vigo.
+    </div>
+  </section>
 
-      if (stop.id === 'samil') {
-        return `
-          <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
-            <defs>
-              <linearGradient id="g-samil-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#D96B43" />
-                <stop offset="65%" stop-color="#F29E6D" />
-                <stop offset="100%" stop-color="#FCE3B4" />
-              </linearGradient>
-            </defs>
-            <rect width="400" height="240" fill="url(#g-samil-sky)" />
-            <circle cx="200" cy="116" r="30" fill="#FFF7D6" opacity="0.92" />
-            <!-- Cíes en el horizonte -->
-            <path d="M110 132 Q152 114 195 132 Z" fill="#4A4E69" opacity="0.55" />
-            <path d="M210 132 Q245 119 282 132 Z" fill="#4A4E69" opacity="0.48" />
-            <!-- Mar atlántico y espuma -->
-            <rect x="0" y="132" width="400" height="50" fill="#1E6B7B" />
-            <path d="M0 174 Q100 162 200 176 T400 170 L400 186 L0 186 Z" fill="#E0F2FE" opacity="0.85" />
-            <!-- Playa dorada y paseo costero -->
-            <path d="M0 178 Q120 168 240 182 T400 176 L400 240 L0 240 Z" fill="#E9C789" />
-            <path d="M0 206 L400 198 L400 240 L0 240 Z" fill="#C49A6C" opacity="0.4" />
-            <!-- Pinos del paseo de Samil -->
-            <g fill="#235347">
-              <circle cx="42" cy="198" r="18" /><circle cx="72" cy="205" r="14" />
-              <circle cx="356" cy="196" r="20" />
-            </g>
-            <text x="20" y="224" fill="#0F2942" opacity="0.72" font-size="10.5" font-weight="800" letter-spacing="1.4">ATARDECER EN SAMIL</text>
-          </svg>
-        `;
-      }
+  <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 flex justify-around py-2 z-40 no-print">
+    <button onclick="cambiarTab('mapa', this)" class="nav-btn flex flex-col items-center text-[#0F4C5C] font-bold text-[11px] gap-0.5">
+      <span class="text-lg">🗺️</span> Mapa
+    </button>
+    <button onclick="cambiarTab('experiencia', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
+      <span class="text-lg">🧭</span> Experiencia
+    </button>
+    <button onclick="cambiarTab('bitacora', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
+      <span class="text-lg">📸</span> Bitácora
+    </button>
+    <button onclick="cambiarTab('fronda', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
+      <span class="text-lg">🌿</span> Fronda
+    </button>
+  </nav>
 
-      // Bouzas (Villa marinera)
-      return `
-        <svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
-          <defs>
-            <linearGradient id="g-bouzas-sky" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1A6576" />
-              <stop offset="100%" stop-color="#60A8B8" />
-            </linearGradient>
-          </defs>
-          <rect width="400" height="240" fill="url(#g-bouzas-sky)" />
-          <circle cx="76" cy="58" r="22" fill="#FFF7D6" opacity="0.85" />
-          <!-- Casas tradicionales y muelle de Bouzas -->
-          <rect x="0" y="148" width="400" height="92" fill="#134C5E" />
-          <path d="M0 148 L220 148 L244 164 L0 164 Z" fill="#D5CCB9" />
-          <rect x="18" y="108" width="54" height="40" fill="#EFE8D8" />
-          <polygon points="14,108 45,86 76,108" fill="#C25E44" />
-          <rect x="74" y="116" width="52" height="32" fill="#DFD5C3" />
-          <polygon points="70,116 100,96 130,116" fill="#A64D36" />
-          <!-- Baliza del espigón -->
-          <rect x="218" y="122" width="10" height="28" fill="#FFF" />
-          <rect x="218" y="122" width="10" height="8" fill="#E86F52" />
-          <circle cx="223" cy="118" r="3.5" fill="#FDE047" />
-          <!-- Dorna / barca tradicional -->
-          <g transform="translate(274, 166)">
-            <path d="M0 14 L52 14 L42 24 L10 24 Z" fill="#8C5332" stroke="#F7F4EE" stroke-width="1.5" />
-            <line x1="26" y1="14" x2="26" y2="-18" stroke="#F7F4EE" stroke-width="2" />
-            <path d="M27 -15 L46 10 L27 10 Z" fill="#F7F4EE" />
-          </g>
-          <path d="M40 202 Q160 192 280 204 T390 198" fill="none" stroke="#99D5E0" stroke-width="1.4" opacity="0.5" />
-          <text x="20" y="224" fill="#FFF" opacity="0.8" font-size="10.5" font-weight="800" letter-spacing="1.4">VILLA MARINERA · BOUZAS</text>
-        </svg>
-      `;
+</div>
+
+<script>
+  const PARADAS = [
+    {
+      id: "castro",
+      titulo: "Monte do Castro",
+      zona: "Mirador histórico · Centro de Vigo",
+      lat: 42.2314,
+      lng: -8.7267,
+      foto: "fotos/castro.jpeg",
+      accesibilidad: "♿ Acceso parcial (miradores asfaltados)",
+      desc: "El origen de Vigo entre murallas antiguas y pinos. Subí al atardecer para descubrir cómo la luz cae justo detrás de las Islas Cíes.",
+      audioTitulo: "Historia del Castro y la formación de la Ría"
+    },
+    {
+      id: "cies",
+      titulo: "Islas Cíes",
+      zona: "Parque Nacional Islas Atlánticas",
+      lat: 42.2239,
+      lng: -8.9041,
+      foto: "fotos/cies.jpg",
+      accesibilidad: "🥾 Sendero natural (acceso en barco)",
+      desc: "Un santuario atlántico de aguas cristalinas y bosques costeros. Escuchá la audioguía antes de caminar hacia el faro para leer el paisaje.",
+      audioTitulo: "Ecosistemas marinos y aves de Cíes"
+    },
+    {
+      id: "casco",
+      titulo: "Casco Vello",
+      zona: "Barrio histórico y ribera",
+      lat: 42.2385,
+      lng: -8.7261,
+      foto: "fotos/casco.jpg",
+      accesibilidad: "🚶 Calles empedradas con pendientes",
+      desc: "Callejones de granito que bajan hacia el mar, plazas escondidas y memoria marinera. Ideal para perderse sin apuro.",
+      audioTitulo: "La vida pesquera del antiguo Vigo"
+    },
+    {
+      id: "samil",
+      titulo: "Playa de Samil",
+      zona: "Costa sur · Paseo marítimo",
+      lat: 42.2089,
+      lng: -8.7768,
+      foto: "fotos/samil.jpeg",
+      accesibilidad: "♿ 100% Apto silla de ruedas",
+      desc: "Paseo plano frente al Atlántico y pozas intermareales cuando baja la marea. Revisá el botón de mareas antes de bajar a las rocas.",
+      audioTitulo: "Vida oculta en la bajamar gallega"
+    },
+    {
+      id: "bouzas",
+      titulo: "Paseo de Bouzas",
+      zona: "Villa marinera tradicional",
+      lat: 42.2266,
+      lng: -8.7536,
+      foto: "fotos/pasarela.jpeg",
+      accesibilidad: "♿ 100% Apto silla de ruedas",
+      desc: "Barcas tradicionales de madera, calma de pueblo pesquero y uno de los paseos costeros más lindos para caminar junto al agua.",
+      audioTitulo: "Carpintería de ribera y tradición marinera"
     }
+  ];
 
-    // Cambio de pestaña inferior
-    function switchTab(tab) {
-      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-
-      const screenEl = document.getElementById('screen-' + tab);
-      const navEl = document.getElementById('nav-' + tab);
-      if (screenEl) screenEl.classList.add('active');
-      if (navEl) navEl.classList.add('active');
-
-      document.getElementById('main-scroll').scrollTop = 0;
-      if (tab !== 'parada') {
-        stopSynth();
-      } else {
-        renderStopView(currentStopId);
-      }
-      if (tab === 'bitacora') {
-        renderPosterRoute();
-      }
+  const RUTAS = [
+    {
+      titulo: "Atardecer accesible por la costa",
+      tiempo: "2hs",
+      movilidad: "accesible",
+      interes: "mar",
+      paradas: "Bouzas ➔ Playa de Samil",
+      detalle: "Recorrido 100% plano junto al mar, ideal en bajamar para observar fauna costera y ver caer el sol sobre Cíes."
+    },
+    {
+      titulo: "Vigo desde arriba y sus raíces",
+      tiempo: "medio",
+      movilidad: "suave",
+      interes: "historia",
+      paradas: "Monte do Castro ➔ Casco Vello",
+      detalle: "Bajada pausada desde los miradores históricos hasta las plazas de piedra, acompañada por dos capítulos de la audioguía."
+    },
+    {
+      titulo: "Inmersión Atlántica & Comunidad",
+      tiempo: "completo",
+      movilidad: "aventura",
+      interes: "naturaleza",
+      paradas: "Puerto de Vigo ➔ Islas Cíes",
+      detalle: "Jornada completa de naturaleza consciente, observación de aves, respeto al Parque Nacional y registro en bitácora."
     }
+  ];
 
-    // Pantalla 1: Carrusel y selección de pines en el mapa
-    function renderMapCards() {
-      const container = document.getElementById('map-cards-container');
-      if (!container) return;
-      container.innerHTML = Object.values(STOPS).map(s => {
-        const isActive = s.id === activeMapStop;
-        const visual = s.photo
-          ? `<img src="${s.photo}" alt="${s.name}" />`
-          : getStopIllustrationSVG(s);
-        return `
-          <div class="stop-card ${isActive ? 'active' : ''}" id="card-${s.id}" onclick="selectMapStop('${s.id}', false)">
-            <div class="stop-card-img">
-              ${visual}
-              <span class="stop-num-badge">${s.num}</span>
-            </div>
-            <div class="stop-card-body">
-              <div class="stop-tag">${s.shortTag}</div>
-              <div class="stop-card-title">${s.name}</div>
-              <div class="stop-card-acc">${s.acc}</div>
-              <button class="btn-primary" onclick="event.stopPropagation(); openStop('${s.id}')">Explorar parada →</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+  // Las 5 fotos de la Bitácora
+  const FOTOS_BITACORA = [
+    { src: "fotos/bitacora-fronda.jpeg", texto: "Fronda en la costa · Cíes" },
+    { src: "fotos/bitacora-barco.jpg", texto: "Rumbo a la Ría en barco" },
+    { src: "fotos/bitacora-mate.jpeg", texto: "Mate frente al Atlántico" },
+    { src: "fotos/bitacora-lluvia.jpeg", texto: "Lluvia en Vigo" },
+    { src: "fotos/cies1.jpg", texto: "Faro y cielo de Galicia" }
+  ];
 
-    function selectMapStop(id, shouldScroll = true) {
-      activeMapStop = id;
-      renderMapCards();
-      if (shouldScroll) {
-        const card = document.getElementById('card-' + id);
-        if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-    }
+  const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0F4C5C"/><stop offset="100%" stop-color="#1B7F79"/>
+      </linearGradient></defs>
+      <rect width="600" height="400" fill="url(#g)"/>
+      <text x="50%" y="50%" fill="#ffffff" font-family="sans-serif" font-size="22" text-anchor="middle">Subí tu foto a /fotos</text>
+    </svg>`
+  );
 
-    // Pantalla 2: Detalle de Parada + Audioguía
-    function renderStopPills() {
-      const container = document.getElementById('stop-pill-selector');
-      if (!container) return;
-      container.innerHTML = Object.values(STOPS).map(s => `
-        <button class="stop-pill ${s.id === currentStopId ? 'active' : ''}" onclick="openStop('${s.id}')">
-          ${s.num}. ${s.name.split(' (')[0]}
-        </button>
-      `).join('');
-    }
+  // 1. INICIALIZAR MAPA
+  const map = L.map("map", { zoomControl: false }).setView([42.229, -8.785], 12);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(map);
 
-    function renderStopView(id) {
-      const s = STOPS[id] || STOPS.castro;
-      currentStopId = s.id;
-      renderStopPills();
+  const listaParadasEl = document.getElementById("lista-paradas");
 
-      const heroEl = document.getElementById('stop-hero-visual');
-      heroEl.innerHTML = s.photo
-        ? `<img src="${s.photo}" alt="${s.name}" />`
-        : getStopIllustrationSVG(s);
+  PARADAS.forEach(p => {
+    const marker = L.marker([p.lat, p.lng]).addTo(map);
+    marker.on("click", () => abrirModal(p));
 
-      document.getElementById('stop-compression-badge').textContent = s.compLabel;
-      document.getElementById('stop-acc-badge').textContent = s.acc;
-      document.getElementById('stop-title').textContent = s.name;
-      document.getElementById('stop-teaser').textContent = s.teaser;
-      document.getElementById('audio-title').textContent = s.audioTitle;
-      document.getElementById('audio-source-label').textContent = 'Paisaje sonoro de la Ría · Prueba piloto';
-    }
+    const card = document.createElement("div");
+    card.className = "bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3 cursor-pointer hover:border-teal-300 transition";
+    card.onclick = () => abrirModal(p);
+    card.innerHTML = `
+      <img src="${p.foto}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-slate-200" />
+      <div class="flex-1 min-w-0">
+        <h3 class="text-sm font-bold text-slate-800 truncate">${p.titulo}</h3>
+        <p class="text-[11px] text-slate-500 truncate">${p.zona}</p>
+        <span class="inline-block text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full mt-1">${p.accesibilidad}</span>
+      </div>
+      <span class="text-slate-400 text-sm pr-1">›</span>
+    `;
+    listaParadasEl.appendChild(card);
+  });
 
-    function openStop(id) {
-      currentStopId = id;
-      activeMapStop = id;
-      renderStopView(id);
+  // 2. MODAL DE PARADA + AUDIOGUÍA
+  let audioInterval = null;
+  let audioSegundos = 0;
+  const AUDIO_TOTAL = 150;
 
-      stopSynth();
-      synthElapsed = 0;
-      soundLayers = { ...(STOP_SOUND_DEFAULTS[id] || { mar: true, gaviotas: true, bocina: true }) };
-      updateSoundLayerChips();
-      updateAudioUI(0, SYNTH_DURATION);
-      switchTab('parada');
-    }
+  function abrirModal(p) {
+    detenerAudio();
+    const imgEl = document.getElementById("modal-img");
+    imgEl.src = p.foto;
+    imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
 
-    // Compresión automática en el navegador usando Canvas
-    function compressImage(file, maxDim = 1200, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        try {
-          const origKB = Math.max(1, Math.round(file.size / 1024));
-          const url = URL.createObjectURL(file);
-          const img = new Image();
-          img.onload = () => {
-            try {
-              let w = img.width;
-              let h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w >= h) {
-                  h = Math.round((h * maxDim) / w);
-                  w = maxDim;
-                } else {
-                  w = Math.round((w * maxDim) / h);
-                  h = maxDim;
-                }
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL('image/jpeg', quality);
-              const compKB = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
-              URL.revokeObjectURL(url);
-              resolve({ dataUrl, origKB, compKB });
-            } catch (err) {
-              URL.revokeObjectURL(url);
-              reject(err);
-            }
-          };
-          img.onerror = () => {
-            URL.revokeObjectURL(url);
-            reject(new Error('No se pudo leer la imagen'));
-          };
-          img.src = url;
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
+    document.getElementById("modal-titulo").textContent = p.titulo;
+    document.getElementById("modal-zona").textContent = p.zona;
+    document.getElementById("modal-acc").textContent = p.accesibilidad;
+    document.getElementById("modal-desc").textContent = p.desc;
+    document.getElementById("modal-audio-titulo").textContent = p.audioTitulo;
+    document.getElementById("modal-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
 
-    async function handleStopPhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        showToast('Optimizando foto...');
-        const { dataUrl, origKB, compKB } = await compressImage(file, 1200, 0.82);
-        const s = STOPS[currentStopId];
-        s.photo = dataUrl;
-        s.compLabel = `✅ ${origKB} KB → ${compKB} KB`;
-        renderStopView(currentStopId);
-        renderMapCards();
-        showToast(`Foto optimizada (${origKB} KB → ${compKB} KB)`);
-      } catch (err) {
-        showToast('No se pudo procesar la foto.');
-      } finally {
-        event.target.value = '';
-      }
-    }
+    const modal = document.getElementById("modal-parada");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
 
-    // Motor de paisaje sonoro marítimo (Web Audio API)
-    function ensureAudioCtx() {
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        return audioCtx;
-      } catch (e) {
-        return null;
-      }
-    }
+  function cerrarModal() {
+    detenerAudio();
+    const modal = document.getElementById("modal-parada");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
 
-    function startOceanNoise() {
-      const ctx = ensureAudioCtx();
-      if (!ctx || oceanSource) return;
-      try {
-        const bufferSize = ctx.sampleRate * 3;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          data[i] = (lastOut + 0.03 * white) / 1.03;
-          lastOut = data[i];
-          data[i] *= 2.4;
-        }
-        oceanSource = ctx.createBufferSource();
-        oceanSource.buffer = buffer;
-        oceanSource.loop = true;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 380;
-
-        const lfo = ctx.createOscillator();
-        lfo.frequency.value = 0.14;
-        const lfoGain = ctx.createGain();
-        lfoGain.gain.value = 180;
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
-        lfo.start();
-
-        oceanGain = ctx.createGain();
-        oceanGain.gain.value = soundLayers.mar ? 0.38 : 0;
-
-        oceanSource.connect(filter);
-        filter.connect(oceanGain);
-        oceanGain.connect(ctx.destination);
-        oceanSource.start();
-      } catch (e) {
-        // Ignorar si el navegador bloquea AudioContext
-      }
-    }
-
-    function triggerSeagull() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(1450, now);
-        osc.frequency.exponentialRampToValueAtTime(1950, now + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(1150, now + 0.34);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.38);
-      } catch (e) {}
-    }
-
-    function triggerFoghorn() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 420;
-        const gain = ctx.createGain();
-
-        [98, 146.8].forEach(freq => {
-          const osc = ctx.createOscillator();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.connect(filter);
-          osc.start(now);
-          osc.stop(now + 1.55);
-        });
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.08, now + 0.2);
-        gain.gain.setValueAtTime(0.07, now + 1.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
-
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-      } catch (e) {}
-    }
-
-    function startSynth() {
-      ensureAudioCtx();
-      startOceanNoise();
-      synthPlaying = true;
-      document.getElementById('play-icon').textContent = '⏸';
-      document.getElementById('audio-card').classList.add('playing');
-
-      if (oceanGain && audioCtx) {
-        oceanGain.gain.setTargetAtTime(soundLayers.mar ? 0.38 : 0, audioCtx.currentTime, 0.15);
-      }
-
-      if (soundLayers.gaviotas) triggerSeagull();
-      if (soundLayers.bocina) triggerFoghorn();
-
-      clearInterval(synthTimer);
-      synthTimer = setInterval(() => {
-        synthElapsed += 1;
-        if (synthElapsed >= SYNTH_DURATION) {
-          synthElapsed = 0;
-          stopSynth();
+  function toggleAudio() {
+    const btn = document.getElementById("btn-play");
+    if (audioInterval) {
+      clearInterval(audioInterval);
+      audioInterval = null;
+      btn.textContent = "▶";
+    } else {
+      btn.textContent = "⏸";
+      audioInterval = setInterval(() => {
+        audioSegundos++;
+        if (audioSegundos >= AUDIO_TOTAL) {
+          detenerAudio();
           return;
         }
-        updateAudioUI(synthElapsed, SYNTH_DURATION);
+        actualizarUIaudio();
       }, 1000);
+    }
+  }
 
-      clearInterval(seagullLoop);
-      seagullLoop = setInterval(() => {
-        if (synthPlaying && soundLayers.gaviotas) triggerSeagull();
-      }, 5200);
+  function detenerAudio() {
+    if (audioInterval) clearInterval(audioInterval);
+    audioInterval = null;
+    audioSegundos = 0;
+    document.getElementById("btn-play").textContent = "▶";
+    actualizarUIaudio();
+  }
 
-      clearInterval(foghornLoop);
-      foghornLoop = setInterval(() => {
-        if (synthPlaying && soundLayers.bocina) triggerFoghorn();
-      }, 9500);
+  function actualizarUIaudio() {
+    const mins = Math.floor(audioSegundos / 60);
+    const secs = String(audioSegundos % 60).padStart(2, "0");
+    document.getElementById("audio-timer").textContent = `${mins}:${secs} / 2:30`;
+    document.getElementById("audio-bar").style.width = `${(audioSegundos / AUDIO_TOTAL) * 100}%`;
+  }
+
+  // 3. FILTRO "ARMA TU EXPERIENCIA"
+  function filtrarRutas() {
+    const t = document.getElementById("filtro-tiempo").value;
+    const m = document.getElementById("filtro-movilidad").value;
+    const i = document.getElementById("filtro-interes").value;
+
+    const filtradas = RUTAS.filter(r =>
+      (t === "todos" || r.tiempo === t) &&
+      (m === "todos" || r.movilidad === m) &&
+      (i === "todos" || r.interes === i)
+    );
+
+    const cont = document.getElementById("resultados-rutas");
+    if (filtradas.length === 0) {
+      cont.innerHTML = `<div class="bg-white p-4 rounded-xl text-center text-xs text-slate-500 border border-slate-100">No hay una ruta exacta con esa combinación. Probá ampliando uno de los filtros.</div>`;
+      return;
     }
 
-    function stopSynth() {
-      synthPlaying = false;
-      clearInterval(synthTimer);
-      clearInterval(seagullLoop);
-      clearInterval(foghornLoop);
-      const playIcon = document.getElementById('play-icon');
-      const audioCard = document.getElementById('audio-card');
-      if (playIcon) playIcon.textContent = '▶';
-      if (audioCard) audioCard.classList.remove('playing');
-      if (oceanGain && audioCtx) {
-        try {
-          oceanGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-        } catch (e) {}
-      }
-    }
+    cont.innerHTML = filtradas.map(r => `
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+        <span class="text-[10px] font-bold uppercase tracking-wide text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">${r.paradas}</span>
+        <h3 class="text-sm font-bold text-slate-900 mt-2">${r.titulo}</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.detalle}</p>
+      </div>
+    `).join("");
+  }
 
-    function updateSoundLayerChips() {
-      ['mar', 'gaviotas', 'bocina'].forEach(layer => {
-        const el = document.getElementById('layer-' + layer);
-        if (el) el.classList.toggle('active', !!soundLayers[layer]);
-      });
-    }
+  // 4. BITÁCORA POLAROID
+  function renderBitacora() {
+    const grid = document.getElementById("grid-bitacora");
+    grid.innerHTML = FOTOS_BITACORA.map((f, idx) => `
+      <div class="polaroid ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
+        <img src="${f.src}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-32 object-cover rounded-sm bg-slate-100" />
+        <p class="text-[11px] font-medium text-slate-700 text-center mt-2">${f.texto}</p>
+      </div>
+    `).join("");
+  }
 
-    function updateAudioUI(cur, dur) {
-      const fmt = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-      const curEl = document.getElementById('audio-cur');
-      const durEl = document.getElementById('audio-dur');
-      const progEl = document.getElementById('audio-progress');
-      if (curEl) curEl.textContent = fmt(cur);
-      if (durEl) durEl.textContent = fmt(dur);
-      if (progEl) progEl.style.width = `${(cur / dur) * 100}%`;
-    }
-
-    function toggleSoundLayer(layer) {
-      soundLayers[layer] = !soundLayers[layer];
-      updateSoundLayerChips();
-      ensureAudioCtx();
-      if (layer === 'mar' && oceanGain && audioCtx) {
-        oceanGain.gain.setTargetAtTime(soundLayers.mar && synthPlaying ? 0.38 : 0, audioCtx.currentTime, 0.15);
-      }
-      if (soundLayers[layer]) {
-        if (!synthPlaying) startSynth();
-        else if (layer === 'gaviotas') triggerSeagull();
-        else if (layer === 'bocina') triggerFoghorn();
-      }
-    }
-
-    function toggleAudio() {
-      if (synthPlaying) stopSynth();
-      else startSynth();
-    }
-
-    function seekAudio(e) {
-      const r = e.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      synthElapsed = Math.round(ratio * SYNTH_DURATION);
-      updateAudioUI(synthElapsed, SYNTH_DURATION);
-    }
-
-    // Pantalla 3: Arma tu experiencia
-    function renderFilters() {
-      Object.keys(FILTER_OPTS).forEach(key => {
-        const wrap = document.getElementById('filter-' + key);
-        if (!wrap) return;
-        wrap.innerHTML = FILTER_OPTS[key].map(opt => `
-          <button class="chip ${filters[key] === opt ? 'active' : ''}" onclick="setFilter('${key}', '${opt}')">${opt}</button>
-        `).join('');
-      });
-      renderRoutes();
-    }
-
-    function setFilter(key, val) {
-      filters[key] = val;
-      renderFilters();
-    }
-
-    function renderRoutes() {
-      const scored = ROUTES.map(r => {
-        let score = 0;
-        if (r.tiempo === filters.tiempo) score += 2;
-        if (r.movilidad === filters.movilidad) score += 2;
-        if (r.interes === filters.interes) score += 2;
-        return { ...r, score };
-      }).sort((a, b) => b.score - a.score);
-
-      const topRoutes = scored.slice(0, 2);
-      const countEl = document.getElementById('routes-count');
-      if (countEl) countEl.textContent = `${topRoutes.length} rutas sugeridas`;
-
-      const resEl = document.getElementById('routes-results');
-      if (!resEl) return;
-      resEl.innerHTML = topRoutes.map(r => `
-        <div class="route-card">
-          <span class="route-meta">${r.tiempo} · ${r.movilidad}</span>
-          <h4 class="serif" style="font-size:17px;color:var(--navy);">${r.title}</h4>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;line-height:1.45;">${r.desc}</p>
-          <div class="route-stops">
-            ${r.stops.map(sid => `<span class="route-stop-tag">${STOPS[sid].num}. ${STOPS[sid].name.split(' (')[0]}</span>`).join('')}
-          </div>
-          <button class="btn-primary" onclick="openStop('${r.stops[0]}')">Empezar por ${STOPS[r.stops[0]].name.split(' (')[0]} →</button>
-        </div>
-      `).join('');
-    }
-
-    // Pantalla 4: Bitácora + Mapa de la Ría
-    function renderBitacoraToggles() {
-      const wrap = document.getElementById('bitacora-toggles');
-      if (!wrap) return;
-      wrap.innerHTML = Object.values(STOPS).map(s => {
-        const active = visitedStops.includes(s.id);
-        return `
-          <button class="toggle-chip ${active ? 'active' : ''}" onclick="toggleVisitedStop('${s.id}')">
-            ${active ? '✓ ' : ''}${s.name.split(' (')[0]}
-          </button>
-        `;
-      }).join('');
-      renderPosterRoute();
-    }
-
-    function toggleVisitedStop(id) {
-      if (visitedStops.includes(id)) {
-        visitedStops = visitedStops.filter(x => x !== id);
-      } else {
-        visitedStops.push(id);
-      }
-      renderBitacoraToggles();
-    }
-
-    function renderPosterRoute() {
-      const pathEl = document.getElementById('poster-route-path');
-      const pinsEl = document.getElementById('poster-route-pins');
-      if (!pathEl || !pinsEl) return;
-
-      const pts = visitedStops.map(id => STOPS[id]).filter(Boolean);
-      if (pts.length >= 2) {
-        const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.coords.x} ${p.coords.y}`).join(' ');
-        pathEl.setAttribute('d', d);
-      } else {
-        pathEl.setAttribute('d', '');
-      }
-
-      pinsEl.innerHTML = pts.map(p => `
-        <g>
-          <circle cx="${p.coords.x}" cy="${p.coords.y}" r="7" fill="#D96B43" stroke="#FFF" stroke-width="2" />
-          <text x="${p.coords.x}" y="${p.coords.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">${p.num}</text>
-        </g>
-      `).join('');
-    }
-
-    function renderPolaroids() {
-      const grid = document.getElementById('polaroid-grid');
-      if (!grid) return;
-      const tilts = ['-2deg', '2deg', '1.5deg', '-1.5deg'];
-      grid.innerHTML = polaroids.map((pol, idx) => {
-        const stop = STOPS[pol.stopId] || STOPS.castro;
-        const media = pol.photo
-          ? `<img src="${pol.photo}" alt="${pol.caption}" />`
-          : getStopIllustrationSVG(stop);
-        return `
-          <div class="polaroid" style="transform: rotate(${tilts[idx % tilts.length]});" onclick="openPolaroidModal(${idx})">
-            <div class="polaroid-img-wrap">${media}</div>
-            <div class="polaroid-caption hand">${pol.caption}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function handleGalleryUpload(event) {
-      const files = Array.from(event.target.files || []).slice(0, 4);
-      if (!files.length) return;
-      try {
-        showToast(`Comprimiendo ${files.length} foto(s)...`);
-        let totalOrig = 0;
-        let totalComp = 0;
-        for (let i = 0; i < files.length; i++) {
-          const { dataUrl, origKB, compKB } = await compressImage(files[i], 1200, 0.82);
-          totalOrig += origKB;
-          totalComp += compKB;
-          polaroids[i].photo = dataUrl;
-        }
-        renderPolaroids();
-        const pill = document.getElementById('gallery-compression-pill');
-        if (pill) {
-          pill.style.display = 'block';
-          pill.textContent = `✅ ${files.length} foto(s) listas · Peso reducido de ${totalOrig} KB a ${totalComp} KB`;
-        }
-        showToast('Fotos cargadas en tu bitácora');
-      } catch (err) {
-        showToast('Error al procesar fotos de la galería');
-      } finally {
-        event.target.value = '';
-      }
-    }
-
-    function openPolaroidModal(idx) {
-      editingPolaroidIdx = idx;
-      const pol = polaroids[idx];
-      const stop = STOPS[pol.stopId] || STOPS.castro;
-      document.getElementById('modal-pol-preview').innerHTML = pol.photo
-        ? `<img src="${pol.photo}" style="width:100%;height:100%;object-fit:cover;" />`
-        : getStopIllustrationSVG(stop);
-      document.getElementById('modal-pol-input').value = pol.caption;
-      openModal('modal-polaroid');
-    }
-
-    function savePolaroidCaption() {
-      if (editingPolaroidIdx === null) return;
-      const val = document.getElementById('modal-pol-input').value.trim();
-      if (val) polaroids[editingPolaroidIdx].caption = val;
-      renderPolaroids();
-      closeModal('modal-polaroid');
-      showToast('Recuerdo actualizado');
-    }
-
-    // Exportar póster de Bitácora en PNG
-    async function downloadBitacoraPNG() {
-      try {
-        showToast('Generando póster PNG...');
-        const canvas = document.createElement('canvas');
-        canvas.width = 760;
-        canvas.height = 1080;
-        const ctx = canvas.getContext('2d');
-
-        // Fondo mar y tierra de la Ría
-        ctx.fillStyle = '#D4E8E4';
-        ctx.fillRect(0, 0, 760, 1080);
-
-        ctx.fillStyle = '#EFE8D8';
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(760, 0); ctx.lineTo(760, 270);
-        ctx.quadraticCurveTo(620, 296, 500, 264);
-        ctx.quadraticCurveTo(360, 236, 250, 284);
-        ctx.quadraticCurveTo(140, 324, 70, 250);
-        ctx.lineTo(0, 220); ctx.closePath(); ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(0, 1080); ctx.lineTo(760, 1080); ctx.lineTo(760, 470);
-        ctx.quadraticCurveTo(650, 504, 530, 536);
-        ctx.quadraticCurveTo(400, 570, 290, 610);
-        ctx.quadraticCurveTo(180, 660, 90, 750);
-        ctx.lineTo(0, 820); ctx.closePath(); ctx.fill();
-
-        // Ruta marcada
-        const pts = visitedStops.map(id => STOPS[id]).filter(Boolean);
-        if (pts.length >= 2) {
-          ctx.save();
-          ctx.strokeStyle = '#D96B43';
-          ctx.lineWidth = 5;
-          ctx.setLineDash([12, 10]);
-          ctx.beginPath();
-          pts.forEach((p, i) => {
-            const x = p.coords.x * 2;
-            const y = p.coords.y * 2;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Encabezado del póster
-        const title = document.getElementById('bitacora-title-input').value || 'Nuestro paso por la Ría de Vigo';
-        const traveler = document.getElementById('traveler-name-input').value || 'Equipo Vigo';
-        const dateStr = document.getElementById('traveler-date-input').value || 'Hoy en la Ría';
-
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx.fillRect(40, 36, 680, 84);
-        ctx.fillStyle = '#0F2942';
-        ctx.font = 'bold 28px Georgia, serif';
-        ctx.fillText(title, 60, 76);
-        ctx.fillStyle = '#1A7F8E';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText(`${traveler} · ${dateStr}`, 60, 104);
-
-        // 4 Polaroids
-        const positions = [
-          { x: 56, y: 160 }, { x: 400, y: 160 },
-          { x: 56, y: 550 }, { x: 400, y: 550 }
-        ];
-
-        for (let i = 0; i < 4; i++) {
-          const pol = polaroids[i];
-          const pos = positions[i];
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(pos.x, pos.y, 304, 355);
-
-          const stop = STOPS[pol.stopId] || STOPS.castro;
-          if (pol.photo) {
-            await new Promise(res => {
-              const im = new Image();
-              im.onload = () => {
-                ctx.drawImage(im, pos.x + 16, pos.y + 16, 272, 272);
-                res();
-              };
-              im.onerror = res;
-              im.src = pol.photo;
-            });
-          } else {
-            const grad = ctx.createLinearGradient(pos.x + 16, pos.y + 16, pos.x + 288, pos.y + 288);
-            grad.addColorStop(0, stop.colors[0]);
-            grad.addColorStop(1, stop.colors[1]);
-            ctx.fillStyle = grad;
-            ctx.fillRect(pos.x + 16, pos.y + 16, 272, 272);
-          }
-
-          ctx.fillStyle = '#0F2942';
-          ctx.font = 'bold 20px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(pol.caption.slice(0, 26), pos.x + 152, pos.y + 328);
-          ctx.textAlign = 'left';
-        }
-
-        // Sello inferior
-        ctx.fillStyle = '#0F2942';
-        ctx.fillRect(40, 968, 680, 72);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 22px sans-serif';
-        ctx.fillText('Vivo Rías Baixas', 64, 1012);
-        ctx.fillStyle = '#99D5E0';
-        ctx.textAlign = 'right';
-        ctx.fillText('Fronda Expansiva · Vigo', 696, 1012);
-
-        const link = document.createElement('a');
-        link.download = 'bitacora-rias-baixas.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('Recuerdo descargado en PNG');
-      } catch (err) {
-        showToast('No se pudo exportar la imagen');
-      }
-    }
-
-    // Modales y notificaciones Toast
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('open');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
-    }
-
-    function confirmFronda() {
-      const name = document.getElementById('fronda-name').value.trim();
-      if (!name) {
-        showToast('Escribí tu nombre para sumarte');
-        return;
-      }
-      document.getElementById('fronda-name').value = '';
-      closeModal('modal-fronda');
-      showToast(`¡Gracias ${name}! Te sumamos a Fronda 🌿`);
-    }
-
-    let toastTimeout = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      if (!t) return;
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        t.style.display = 'none';
-      }, 2600);
-    }
-
-    window.onload = function () {
-      renderMapCards();
-      renderStopPills();
-      renderFilters();
-      renderBitacoraToggles();
-      renderPolaroids();
-      updateAudioUI(0, SYNTH_DURATION);
+  function agregarFotoBitacora(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      FOTOS_BITACORA.unshift({ src: e.target.result, texto: "Nuevo recuerdo en Vigo" });
+      renderBitacora();
     };
-  </script>
+    reader.readAsDataURL(file);
+  }
+
+  // 5. NAVEGACIÓN INFERIOR
+  function cambiarTab(tabId, btnEl) {
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.classList.remove("text-[#0F4C5C]", "font-bold");
+      b.classList.add("text-slate-400", "font-medium");
+    });
+    btnEl.classList.remove("text-slate-400", "font-medium");
+    btnEl.classList.add("text-[#0F4C5C]", "font-bold");
+
+    if (tabId === "mapa") {
+      setTimeout(() => map.invalidateSize(), 150);
+    }
+  }
+
+  filtrarRutas();
+  renderBitacora();
+</script>
+
 </body>
 </html>

@@ -353,9 +353,9 @@
     </svg>`
   );
 
-  // 1. INICIALIZAR MAPA
+  // 1. INICIALIZAR MAPA (OpenStreetMap gratuito sin API Key)
   const map = L.map("map", { zoomControl: false }).setView([42.229, -8.785], 12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap"
   }).addTo(map);
 
@@ -512,6 +512,10 @@
 
   filtrarRutas();
   renderBitacora();
+
+  window.addEventListener("load", () => {
+    setTimeout(() => map.invalidateSize(), 300);
+  });
 </script>
 
 </body>

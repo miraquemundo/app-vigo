@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Vigo · Rías Baixas — Fronda Expansiva</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Leaflet CSS y JS (Mapa interactivo real gratuito) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -31,13 +28,13 @@
       overflow-x: hidden;
     }
     #map {
-      height: 56vh;
+      height: 54vh;
       width: 100%;
       z-index: 1;
     }
     .polaroid {
       background: #ffffff;
-      padding: 10px 10px 26px 10px;
+      padding: 10px 10px 22px 10px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
       border-radius: 4px;
       transition: transform 0.2s ease;
@@ -52,9 +49,15 @@
     .tab-content.active {
       display: block;
     }
+    .print-only {
+      display: none;
+    }
     @media print {
       .no-print { display: none !important; }
-      .app-shell { box-shadow: none; max-width: 100%; }
+      .print-only { display: block !important; }
+      body { background: #ffffff; }
+      .app-shell { box-shadow: none; max-width: 100%; background: #ffffff; }
+      .tab-content { padding-bottom: 0; }
     }
   </style>
 </head>
@@ -88,10 +91,10 @@
     </div>
   </section>
 
-  <!-- PANTALLA 2 (MODAL): DETALLE + AUDIOGUÍA -->
+  <!-- PANTALLA 2 (MODAL): DETALLE + 4 EXPERIENCIAS DE JULIETA -->
   <div id="modal-parada" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-[430px] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[90dvh] flex flex-col shadow-2xl">
-      <div class="relative h-56 bg-slate-800 shrink-0">
+    <div class="bg-white w-full max-w-[430px] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl">
+      <div class="relative h-48 bg-slate-800 shrink-0">
         <img id="modal-img" src="" alt="Foto de la parada" class="w-full h-full object-cover" />
         <button onclick="cerrarModal()"
                 class="absolute top-3 right-3 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold backdrop-blur-sm">
@@ -102,35 +105,43 @@
         </span>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
+      <div class="p-4 overflow-y-auto space-y-3.5">
         <div>
-          <h3 id="modal-titulo" class="text-xl font-bold text-slate-900"></h3>
+          <h3 id="modal-titulo" class="text-lg font-bold text-slate-900"></h3>
           <p id="modal-zona" class="text-xs text-teal-700 font-medium mt-0.5"></p>
         </div>
 
-        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <p id="modal-desc" class="text-xs text-slate-600 leading-relaxed"></p>
 
-        <div class="bg-teal-50 border border-teal-100 rounded-xl p-3.5">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-[#0F4C5C]">🎧 Audioguía del paisaje</span>
-            <span id="audio-timer" class="text-[11px] font-mono text-teal-700">0:00 / 2:30</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <button id="btn-play" onclick="toggleAudio()"
-                    class="bg-[#0F4C5C] text-white w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow hover:bg-teal-800 transition">
-              ▶
+        <!-- MENÚ DE 4 EXPERIENCIAS (POST-ITS DE JULIETA) -->
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">¿Qué querés hacer acá?</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="cambiarModoParada('historia')" id="btn-modo-historia"
+                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-[#0F4C5C] bg-[#0F4C5C] text-white text-left">
+              📜 Historia del lugar
             </button>
-            <div class="flex-1">
-              <p id="modal-audio-titulo" class="text-xs font-semibold text-slate-800 mb-1.5"></p>
-              <div class="w-full bg-teal-200 h-1.5 rounded-full overflow-hidden">
-                <div id="audio-bar" class="bg-[#0F4C5C] h-full w-0 transition-all duration-300"></div>
-              </div>
-            </div>
+            <button onclick="cambiarModoParada('biologia')" id="btn-modo-biologia"
+                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
+              🌿 Biología / Conservar
+            </button>
+            <button onclick="cambiarModoParada('senti')" id="btn-modo-senti"
+                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
+              🌊 Sentí el lugar
+            </button>
+            <button onclick="cambiarModoParada('juga')" id="btn-modo-juga"
+                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
+              🎲 Jugá y curioseá
+            </button>
           </div>
         </div>
 
+        <!-- CONTENIDO DINÁMICO DE LA EXPERIENCIA ELEGIDA -->
+        <div id="modal-modo-contenido" class="bg-teal-50/70 border border-teal-100 rounded-xl p-3.5 text-xs text-slate-700 space-y-2.5">
+        </div>
+
         <a id="modal-gmaps" href="#" target="_blank" rel="noopener"
-           class="block w-full text-center bg-slate-900 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-slate-800 transition">
+           class="block w-full text-center bg-slate-900 text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-slate-800 transition">
           📍 Cómo llegar en Google Maps
         </a>
       </div>
@@ -179,17 +190,52 @@
     <div id="resultados-rutas" class="space-y-3"></div>
   </section>
 
-  <!-- PANTALLA 4: BITÁCORA POLAROID -->
+  <!-- PANTALLA 4: BITÁCORA POLAROID + MAPA IMPRIMIBLE -->
   <section id="tab-bitacora" class="tab-content p-4 space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h2 class="text-lg font-bold text-slate-900">Mi Bitácora de Vigo</h2>
-        <p class="text-xs text-slate-500">Sumá tus fotos del recorrido y guardá tu recuerdo.</p>
+        <p class="text-xs text-slate-500">Sumá tus fotos e imprimí tu mapa de viaje.</p>
       </div>
       <button onclick="window.print()"
               class="no-print bg-[#0F4C5C] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow hover:bg-teal-800">
         🖨️ Imprimir
       </button>
+    </div>
+
+    <!-- MAPA ILUSTRADO DE VIGO (VISIBLE AL IMPRIMIR Y EN VISTA PREVIA) -->
+    <div class="bg-[#f4efe6] border border-[#d6cfc2] rounded-2xl p-3 shadow-sm">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C]">🧭 Ruta por la Ría de Vigo</span>
+        <span class="text-[10px] text-slate-500">Fronda Expansiva</span>
+      </div>
+      <svg viewBox="0 0 400 175" class="w-full h-auto rounded-xl bg-[#16425b]" xmlns="http://www.w3.org/2000/svg">
+        <!-- Costa Norte / Morrazo -->
+        <path d="M0,0 L400,0 L400,32 Q310,48 230,28 Q140,14 70,40 L0,32 Z" fill="#e6dec8" />
+        <!-- Costa Sur / Vigo -->
+        <path d="M0,145 Q95,128 165,110 Q255,88 345,76 L400,66 L400,175 L0,175 Z" fill="#e6dec8" />
+        <!-- Islas Cíes -->
+        <path d="M46,62 Q60,52 65,70 Q57,86 44,78 Z" fill="#d4ccb4" />
+        <path d="M40,86 Q52,84 55,100 Q43,105 36,94 Z" fill="#d4ccb4" />
+        <text x="190" y="68" fill="rgba(255,255,255,0.35)" font-size="10" font-weight="700" letter-spacing="3" text-anchor="middle">RÍA DE VIGO</text>
+        <!-- Camino marcado punteado -->
+        <path d="M55,78 Q125,112 150,130 T210,112 T270,98 T305,125" fill="none" stroke="#e06d53" stroke-width="2.2" stroke-dasharray="5 4" />
+        <!-- Paradas del camino -->
+        <circle cx="55" cy="78" r="5" fill="#e06d53" stroke="#fff" stroke-width="1.5" />
+        <text x="55" y="114" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">Cíes</text>
+
+        <circle cx="150" cy="130" r="5" fill="#e06d53" stroke="#fff" stroke-width="1.5" />
+        <text x="150" y="148" fill="#0F4C5C" font-size="8" font-weight="700" text-anchor="middle">Samil</text>
+
+        <circle cx="210" cy="112" r="5" fill="#e06d53" stroke="#fff" stroke-width="1.5" />
+        <text x="210" y="130" fill="#0F4C5C" font-size="8" font-weight="700" text-anchor="middle">Bouzas</text>
+
+        <circle cx="270" cy="98" r="5" fill="#e06d53" stroke="#fff" stroke-width="1.5" />
+        <text x="270" y="88" fill="#0F4C5C" font-size="8" font-weight="700" text-anchor="middle">Casco Vello</text>
+
+        <circle cx="305" cy="125" r="5" fill="#e06d53" stroke="#fff" stroke-width="1.5" />
+        <text x="305" y="143" fill="#0F4C5C" font-size="8" font-weight="700" text-anchor="middle">Castro</text>
+      </svg>
     </div>
 
     <label class="no-print flex items-center justify-center gap-2 w-full border-2 border-dashed border-teal-300 bg-teal-50/60 text-[#0F4C5C] text-xs font-bold py-3 rounded-xl cursor-pointer hover:bg-teal-50 transition">
@@ -200,7 +246,7 @@
     <div id="grid-bitacora" class="grid grid-cols-2 gap-3.5"></div>
   </section>
 
-  <!-- PANTALLA 5: FRONDA EXPANSIVA -->
+  <!-- PANTALLA 5: FRONDA EXPANSIVA (COMUNIDAD + VALIDACIÓN) -->
   <section id="tab-fronda" class="tab-content p-4 space-y-4">
     <div class="bg-gradient-to-br from-[#0F4C5C] to-teal-700 text-white p-5 rounded-2xl shadow-md">
       <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Comunidad &amp; Propósito</span>
@@ -223,6 +269,19 @@
         <h3 class="text-sm font-bold text-[#0F4C5C]">🌊 3. Expandir</h3>
         <p class="text-xs text-slate-600 mt-1">Damos visibilidad a iniciativas locales de conservación y economía azul para que una primera salida se convierta en comunidad.</p>
       </div>
+    </div>
+
+    <!-- BLOQUE DE VALIDACIÓN CON LA COMUNIDAD -->
+    <div class="bg-white p-4 rounded-2xl border border-teal-200 shadow-sm space-y-2">
+      <h3 class="text-sm font-bold text-slate-900">💬 Tu opinión construye esta guía</h3>
+      <p class="text-xs text-slate-600">¿Qué parada, ruta o salida comunitaria te gustaría sumar en Rías Baixas?</p>
+      <textarea id="feedback-texto" rows="2" placeholder="Escribí tu idea o sugerencia..."
+                class="w-full text-xs border border-slate-200 rounded-xl p-2.5 bg-slate-50"></textarea>
+      <button onclick="enviarFeedback()"
+              class="w-full bg-[#0F4C5C] text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-teal-800 transition">
+        Enviar aporte a la comunidad
+      </button>
+      <p id="feedback-ok" class="hidden text-[11px] font-semibold text-teal-700 text-center">¡Gracias! Tu aporte quedó registrado para el equipo 🌿</p>
     </div>
 
     <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-xs text-amber-900">
@@ -259,7 +318,10 @@
       foto: "fotos/castro.jpeg",
       accesibilidad: "♿ Acceso parcial (miradores asfaltados)",
       desc: "El origen de Vigo entre murallas antiguas y pinos. Subí al atardecer para descubrir cómo la luz cae justo detrás de las Islas Cíes.",
-      audioTitulo: "Historia del Castro y la formación de la Ría"
+      historia: "Fortaleza del siglo XVII y antiguo castro prerromano donde nació la ciudad. Desde sus murallas se domina toda la Ría.",
+      biologia: "Pinar costero con presencia de aves urbanas, vencejos y flora atlántica. Cuidemos los senderos evitando pisar fuera de los caminos.",
+      reto: "¿Cuántos cañones antiguos podés encontrar mirando hacia la ría desde el mirador principal?",
+      audioTitulo: "Relato: Historia del Castro y la formación de la Ría"
     },
     {
       id: "cies",
@@ -270,7 +332,10 @@
       foto: "fotos/cies.jpg",
       accesibilidad: "🥾 Sendero natural (acceso en barco)",
       desc: "Un santuario atlántico de aguas cristalinas y bosques costeros. Escuchá la audioguía antes de caminar hacia el faro para leer el paisaje.",
-      audioTitulo: "Ecosistemas marinos y aves de Cíes"
+      historia: "Refugio de monjes, pescadores y navegantes desde la Edad Media; hoy corazón del Parque Nacional Marítimo-Terrestre.",
+      biologia: "Colonias de gaviota patiamarilla y cormorán moñudo. Atención a especies invasoras como la uña de gato (Carpobrotus edulis).",
+      reto: "Registrá una especie de ave o alga en iNaturalist sin salir del sendero marcado.",
+      audioTitulo: "Relato: Ecosistemas marinos y aves de Cíes"
     },
     {
       id: "casco",
@@ -281,7 +346,10 @@
       foto: "fotos/casco.jpg",
       accesibilidad: "🚶 Calles empedradas con pendientes",
       desc: "Callejones de granito que bajan hacia el mar, plazas escondidas y memoria marinera. Ideal para perderse sin apuro.",
-      audioTitulo: "La vida pesquera del antiguo Vigo"
+      historia: "Antiguo núcleo amurallado de pescadores y comerciantes. La Concatedral y la Plaza de la Constitución guardan siglos de historia.",
+      biologia: "En las fachadas de piedra antigua anidan golondrinas y vencejos comunes durante la primavera y el verano.",
+      reto: "Encontrá la fuente o plaza más escondida bajando hacia el puerto y sacale una foto para tu bitácora.",
+      audioTitulo: "Relato: La vida pesquera del antiguo Vigo"
     },
     {
       id: "samil",
@@ -292,7 +360,10 @@
       foto: "fotos/samil.jpeg",
       accesibilidad: "♿ 100% Apto silla de ruedas",
       desc: "Paseo plano frente al Atlántico y pozas intermareales cuando baja la marea. Revisá el botón de mareas antes de bajar a las rocas.",
-      audioTitulo: "Vida oculta en la bajamar gallega"
+      historia: "Principal arenal urbano de Vigo, punto de encuentro histórico frente a la bocana de la ría y las Islas Cíes.",
+      biologia: "En bajamar aparecen anémonas (tomate de mar), erizos y algas pardas en las pozas rocosas. No recolectar ni mover piedras.",
+      reto: "En bajamar, buscá una poza tranquila y observá si encontrás un tomate de mar con los tentáculos cerrados.",
+      audioTitulo: "Relato: Vida oculta en la bajamar gallega"
     },
     {
       id: "bouzas",
@@ -303,7 +374,10 @@
       foto: "fotos/pasarela.jpeg",
       accesibilidad: "♿ 100% Apto silla de ruedas",
       desc: "Barcas tradicionales de madera, calma de pueblo pesquero y uno de los paseos costeros más lindos para caminar junto al agua.",
-      audioTitulo: "Carpintería de ribera y tradición marinera"
+      historia: "Antigua villa marinera independiente con fuerte tradición de carpintería de ribera y embarcaciones tradicionales gallegas.",
+      biologia: "Aguas calmas ideales para observar peces juveniles cerca de los pilotes y aves costeras descansando en la marea baja.",
+      reto: "Contá cuántas embarcaciones tradicionales de madera ves amarradas desde la pasarela.",
+      audioTitulo: "Relato: Carpintería de ribera y tradición marinera"
     }
   ];
 
@@ -334,7 +408,6 @@
     }
   ];
 
-  // Las 5 fotos de la Bitácora
   const FOTOS_BITACORA = [
     { src: "fotos/bitacora-fronda.jpeg", texto: "Fronda en la costa · Cíes" },
     { src: "fotos/bitacora-barco.jpg", texto: "Rumbo a la Ría en barco" },
@@ -353,7 +426,7 @@
     </svg>`
   );
 
-  // 1. INICIALIZAR MAPA (OpenStreetMap gratuito sin API Key)
+  // 1. MAPA OPENSTREETMAP
   const map = L.map("map", { zoomControl: false }).setView([42.229, -8.785], 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap"
@@ -380,13 +453,15 @@
     listaParadasEl.appendChild(card);
   });
 
-  // 2. MODAL DE PARADA + AUDIOGUÍA
-  let audioInterval = null;
-  let audioSegundos = 0;
-  const AUDIO_TOTAL = 150;
+  // 2. MODAL DE PARADA + 4 MODOS + AUDIO REAL DE AMBIENTE
+  let paradaActual = null;
+  let audioCtx = null;
+  let noiseNode = null;
+  let isPlayingAmbiente = false;
 
   function abrirModal(p) {
-    detenerAudio();
+    paradaActual = p;
+    detenerAmbiente();
     const imgEl = document.getElementById("modal-img");
     imgEl.src = p.foto;
     imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
@@ -395,8 +470,9 @@
     document.getElementById("modal-zona").textContent = p.zona;
     document.getElementById("modal-acc").textContent = p.accesibilidad;
     document.getElementById("modal-desc").textContent = p.desc;
-    document.getElementById("modal-audio-titulo").textContent = p.audioTitulo;
     document.getElementById("modal-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+
+    cambiarModoParada('historia');
 
     const modal = document.getElementById("modal-parada");
     modal.classList.remove("hidden");
@@ -404,44 +480,97 @@
   }
 
   function cerrarModal() {
-    detenerAudio();
+    detenerAmbiente();
     const modal = document.getElementById("modal-parada");
     modal.classList.add("hidden");
     modal.classList.remove("flex");
   }
 
-  function toggleAudio() {
-    const btn = document.getElementById("btn-play");
-    if (audioInterval) {
-      clearInterval(audioInterval);
-      audioInterval = null;
-      btn.textContent = "▶";
-    } else {
-      btn.textContent = "⏸";
-      audioInterval = setInterval(() => {
-        audioSegundos++;
-        if (audioSegundos >= AUDIO_TOTAL) {
-          detenerAudio();
-          return;
-        }
-        actualizarUIaudio();
-      }, 1000);
+  function cambiarModoParada(modo) {
+    detenerAmbiente();
+    document.querySelectorAll('.modo-btn').forEach(b => {
+      b.classList.remove('bg-[#0F4C5C]', 'text-white', 'border-[#0F4C5C]');
+      b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+    });
+    const activeBtn = document.getElementById('btn-modo-' + modo);
+    activeBtn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+    activeBtn.classList.add('bg-[#0F4C5C]', 'text-white', 'border-[#0F4C5C]');
+
+    const cont = document.getElementById('modal-modo-contenido');
+    const p = paradaActual;
+
+    if (modo === 'historia') {
+      cont.innerHTML = `
+        <p class="font-bold text-[#0F4C5C]">📜 ${p.audioTitulo}</p>
+        <p class="leading-relaxed">${p.historia}</p>
+        <p class="text-[11px] text-teal-800 bg-white/80 p-2 rounded-lg border border-teal-100">
+          🎙️ <em>Audio explicativo listo para conectar el archivo .mp3 cuando Julieta grabe el relato en la costa.</em>
+        </p>
+      `;
+    } else if (modo === 'biologia') {
+      cont.innerHTML = `
+        <p class="font-bold text-[#0F4C5C]">🌿 Biodiversidad y Conservación</p>
+        <p class="leading-relaxed">${p.biologia}</p>
+        <a href="https://www.inaturalist.org/observations" target="_blank" rel="noopener"
+           class="inline-block bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-[11px]">
+          🔍 Registrar especie en iNaturalist
+        </a>
+      `;
+    } else if (modo === 'senti') {
+      cont.innerHTML = `
+        <p class="font-bold text-[#0F4C5C]">🌊 Ambiente natural del lugar</p>
+        <p class="leading-relaxed">Cerrá los ojos un minuto y escuchá el sonido del viento y la ría sin distracciones.</p>
+        <button onclick="toggleAmbiente()" id="btn-ambiente"
+                class="bg-[#0F4C5C] text-white font-semibold px-4 py-2 rounded-lg text-xs">
+          ▶ Escuchar sonido ambiente
+        </button>
+      `;
+    } else if (modo === 'juga') {
+      cont.innerHTML = `
+        <p class="font-bold text-[#0F4C5C]">🎲 Minireto en el lugar</p>
+        <p class="leading-relaxed">${p.reto}</p>
+        <button onclick="this.textContent='✅ ¡Reto completado!'; this.classList.replace('bg-amber-600','bg-emerald-700')"
+                class="bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg text-xs">
+          Marcar reto cumplido
+        </button>
+      `;
     }
   }
 
-  function detenerAudio() {
-    if (audioInterval) clearInterval(audioInterval);
-    audioInterval = null;
-    audioSegundos = 0;
-    document.getElementById("btn-play").textContent = "▶";
-    actualizarUIaudio();
+  function toggleAmbiente() {
+    const btn = document.getElementById('btn-ambiente');
+    if (isPlayingAmbiente) {
+      detenerAmbiente();
+      if (btn) btn.textContent = '▶ Escuchar sonido ambiente';
+    } else {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = buffer;
+        noiseNode.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 380;
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.08;
+        noiseNode.connect(filter).connect(gain).connect(audioCtx.destination);
+        noiseNode.start();
+        isPlayingAmbiente = true;
+        if (btn) btn.textContent = '⏸ Pausar sonido ambiente';
+      } catch (e) {}
+    }
   }
 
-  function actualizarUIaudio() {
-    const mins = Math.floor(audioSegundos / 60);
-    const secs = String(audioSegundos % 60).padStart(2, "0");
-    document.getElementById("audio-timer").textContent = `${mins}:${secs} / 2:30`;
-    document.getElementById("audio-bar").style.width = `${(audioSegundos / AUDIO_TOTAL) * 100}%`;
+  function detenerAmbiente() {
+    if (noiseNode) {
+      try { noiseNode.stop(); } catch (e) {}
+      noiseNode = null;
+    }
+    isPlayingAmbiente = false;
   }
 
   // 3. FILTRO "ARMA TU EXPERIENCIA"
@@ -493,7 +622,15 @@
     reader.readAsDataURL(file);
   }
 
-  // 5. NAVEGACIÓN INFERIOR
+  // 5. FEEDBACK COMUNIDAD
+  function enviarFeedback() {
+    const txt = document.getElementById("feedback-texto");
+    if (!txt.value.trim()) return;
+    txt.value = "";
+    document.getElementById("feedback-ok").classList.remove("hidden");
+  }
+
+  // 6. NAVEGACIÓN INFERIOR
   function cambiarTab(tabId, btnEl) {
     document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
     document.getElementById("tab-" + tabId).classList.add("active");

@@ -573,12 +573,12 @@
     `).join("");
   }
 
-  // 4. BITÁCORA POLAROID (ENCUADRE SUPERIOR PARA NO CORTAR CABEZAS)
+  // 4. BITÁCORA POLAROID (ENCUADRE CENTRADO)
   function renderBitacora() {
     const grid = document.getElementById("grid-bitacora");
     grid.innerHTML = FOTOS_BITACORA.map((f, idx) => `
       <div class="polaroid ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
-        <img src="${f.src}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-36 object-cover object-top rounded-sm bg-slate-100" />
+        <img src="${f.src}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-36 object-cover object-center rounded-sm bg-slate-100" />
         <p class="text-[11px] font-medium text-slate-700 text-center mt-2">${f.texto}</p>
       </div>
     `).join("");

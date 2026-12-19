@@ -86,9 +86,15 @@
     <div id="map"></div>
 
     <div class="p-4">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-sm font-bold text-slate-800">Paradas iniciales en la Ría</h2>
-        <span class="text-[11px] text-slate-500">Tocá un pin o tarjeta</span>
+      <div class="flex items-center justify-between mb-2.5">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Paradas iniciales en la Ría</h2>
+          <span class="text-[11px] text-slate-500">Tocá un pin o tarjeta</span>
+        </div>
+        <button onclick="sorprendeme()"
+                class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition flex items-center gap-1">
+          🎲 Sorpréndeme
+        </button>
       </div>
       <div id="lista-paradas" class="space-y-2.5"></div>
     </div>
@@ -140,6 +146,18 @@
         </div>
 
         <div id="modal-modo-contenido" class="bg-teal-50/70 border border-teal-100 rounded-xl p-3.5 text-xs text-slate-700 space-y-2.5">
+        </div>
+
+        <!-- BLOQUE: CÓMO SUMARTE ACÁ -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">🤝 Cómo sumarte acá</p>
+            <p id="modal-accion-texto" class="text-xs font-semibold text-emerald-950 mt-0.5"></p>
+          </div>
+          <a id="modal-accion-link" href="#" target="_blank" rel="noopener"
+             class="shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
+            Sumarme
+          </a>
         </div>
 
         <a id="modal-gmaps" href="#" target="_blank" rel="noopener"
@@ -292,11 +310,14 @@
       lng: -8.7267,
       foto: "fotos/castro.jpeg",
       accesibilidad: "♿ Acceso parcial (miradores asfaltados)",
+      temporada: "Todo el año",
       desc: "El origen de Vigo entre murallas antiguas y pinos. Subí al atardecer para descubrir cómo la luz cae justo detrás de las Islas Cíes.",
       historia: "Fortaleza del siglo XVII y antiguo castro prerromano donde nació la ciudad. Desde sus murallas se domina toda la Ría.",
       biologia: "Pinar costero con presencia de aves urbanas, vencejos y flora atlántica. Cuidemos los senderos evitando pisar fuera de los caminos.",
       reto: "¿Cuántos cañones antiguos podés encontrar mirando hacia la ría desde el mirador principal?",
-      audioTitulo: "Relato: Historia del Castro y la formación de la Ría"
+      audioTitulo: "Relato: Historia del Castro y la formación de la Ría",
+      accionTitulo: "Ver rutas guiadas y agenda de Vigo",
+      accionUrl: "https://www.adega.gal/"
     },
     {
       id: "cies",
@@ -306,11 +327,14 @@
       lng: -8.9041,
       foto: "fotos/cies.jpeg",
       accesibilidad: "🥾 Sendero natural (acceso en barco)",
+      temporada: "Primavera / Verano",
       desc: "Un santuario atlántico de aguas cristalinas y bosques costeros. Escuchá la audioguía antes de caminar hacia el faro para leer el paisaje.",
       historia: "Refugio de monjes, pescadores y navegantes desde la Edad Media; hoy corazón del Parque Nacional Marítimo-Terrestre.",
       biologia: "Colonias de gaviota patiamarilla y cormorán moñudo. Atención a especies invasoras como la uña de gato (Carpobrotus edulis).",
       reto: "Registrá una especie de ave o alga en iNaturalist sin salir del sendero marcado.",
-      audioTitulo: "Relato: Ecosistemas marinos y aves de Cíes"
+      audioTitulo: "Relato: Ecosistemas marinos y aves de Cíes",
+      accionTitulo: "Visitas guiadas gratuitas del Parque Nacional",
+      accionUrl: "https://illasatlanticas.gal/"
     },
     {
       id: "casco",
@@ -320,11 +344,14 @@
       lng: -8.7261,
       foto: "fotos/casco.jpeg",
       accesibilidad: "🚶 Calles empedradas con pendientes",
+      temporada: "Todo el año",
       desc: "Callejones de granito que bajan hacia el mar, plazas escondidas y memoria marinera. Ideal para perderse sin apuro.",
       historia: "Antiguo núcleo amurallado de pescadores y comerciantes. La Concatedral y la Plaza de la Constitución guardan siglos de historia.",
       biologia: "En las fachadas de piedra antigua anidan golondrinas y vencejos comunes durante la primavera y el verano.",
       reto: "Encontrá la fuente o plaza más escondida bajando hacia el puerto y sacale una foto para tu bitácora.",
-      audioTitulo: "Relato: La vida pesquera del antiguo Vigo"
+      audioTitulo: "Relato: La vida pesquera del antiguo Vigo",
+      accionTitulo: "Sumarte a actividades locales en Vigo",
+      accionUrl: "https://www.adega.gal/"
     },
     {
       id: "samil",
@@ -334,11 +361,14 @@
       lng: -8.7768,
       foto: "fotos/samil.jpeg",
       accesibilidad: "♿ 100% Apto silla de ruedas",
+      temporada: "Otoño / Invierno",
       desc: "Paseo plano frente al Atlántico y pozas intermareales cuando baja la marea. Revisá el botón de mareas antes de bajar a las rocas.",
       historia: "Principal arenal urbano de Vigo, punto de encuentro histórico frente a la bocana de la ría y las Islas Cíes.",
       biologia: "En bajamar aparecen anémonas (tomate de mar), erizos y algas pardas en las pozas rocosas. No recolectar ni mover piedras.",
       reto: "En bajamar, buscá una poza tranquila y observá si encontrás un tomate de mar con los tentáculos cerrados.",
-      audioTitulo: "Relato: Vida oculta en la bajamar gallega"
+      audioTitulo: "Relato: Vida oculta en la bajamar gallega",
+      accionTitulo: "Próximas limpiezas de costa (Ocean Initiatives)",
+      accionUrl: "https://www.initiativesoceanes.org/es/"
     },
     {
       id: "bouzas",
@@ -348,11 +378,14 @@
       lng: -8.7536,
       foto: "fotos/pasarela.jpeg",
       accesibilidad: "♿ 100% Apto silla de ruedas",
+      temporada: "Todo el año",
       desc: "Barcas tradicionales de madera, calma de pueblo pesquero y uno de los paseos costeros más lindos para caminar junto al agua.",
       historia: "Antigua villa marinera independiente con fuerte tradición de carpintería de ribera y embarcaciones tradicionales gallegas.",
       biologia: "Aguas calmas ideales para observar peces juveniles cerca de los pilotes y aves costeras descansando en la marea baja.",
       reto: "Contá cuántas embarcaciones tradicionales de madera ves amarradas desde la pasarela.",
-      audioTitulo: "Relato: Carpintería de ribera y tradición marinera"
+      audioTitulo: "Relato: Carpintería de ribera y tradición marinera",
+      accionTitulo: "Ver próximas limpiezas en la Ría",
+      accionUrl: "https://www.initiativesoceanes.org/es/"
     }
   ];
 
@@ -421,12 +454,20 @@
       <div class="flex-1 min-w-0">
         <h3 class="text-sm font-bold text-slate-800 truncate">${p.titulo}</h3>
         <p class="text-[11px] text-slate-500 truncate">${p.zona}</p>
-        <span class="inline-block text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full mt-1">${p.accesibilidad}</span>
+        <div class="flex flex-wrap gap-1 mt-1">
+          <span class="inline-block text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">${p.accesibilidad}</span>
+          <span class="inline-block text-[10px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">📅 ${p.temporada}</span>
+        </div>
       </div>
       <span class="text-slate-400 text-sm pr-1">›</span>
     `;
     listaParadasEl.appendChild(card);
   });
+
+  function sorprendeme() {
+    const idx = Math.floor(Math.random() * PARADAS.length);
+    abrirModal(PARADAS[idx]);
+  }
 
   // 2. MODAL DE PARADA + 4 MODOS + AUDIO REAL DE AMBIENTE
   let paradaActual = null;
@@ -446,6 +487,8 @@
     document.getElementById("modal-acc").textContent = p.accesibilidad;
     document.getElementById("modal-desc").textContent = p.desc;
     document.getElementById("modal-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+    document.getElementById("modal-accion-texto").textContent = p.accionTitulo;
+    document.getElementById("modal-accion-link").href = p.accionUrl;
 
     cambiarModoParada('historia');
 

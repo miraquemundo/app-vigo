@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fronda · Rías Baixas</title>
-  <link rel="apple-touch-icon" href="Gemini_Generated_Image_91f9f82124d16bc0_2.png" />
-  <link rel="icon" type="image/png" href="Gemini_Generated_Image_91f9f82124d16bc0_2.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
 
   <!-- Google Fonts: Bricolage Grotesque + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -163,7 +163,7 @@
     }
     .nav-btn {
       color: rgba(255, 255, 255, 0.72);
-      padding: 6px 10px;
+      padding: 6px 14px;
       border-radius: 14px;
       transition: all 0.15s ease;
     }
@@ -192,11 +192,11 @@
        1. INICIO (Hero con foto real de Baiona + Logo PNG)
   ========================================== -->
   <section id="tab-inicio" class="tab-content active relative min-h-[100dvh]"
-           style="background: linear-gradient(180deg, rgba(63,2,87,0.78) 0%, rgba(0,107,112,0.58) 45%, rgba(63,2,87,0.90) 100%), url('praia cristales Baiona-01 de tamaño mediano.jpeg') center/cover no-repeat;">
+           style="background: linear-gradient(180deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.52) 45%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
     <div class="p-5 pt-6 flex flex-col justify-between min-h-[90dvh]">
-      <!-- Top bar con Logo PNG de Fronda Expansiva -->
+      <!-- Top bar con Logo PNG -->
       <div class="flex items-start justify-between text-white">
-        <img src="Gemini_Generated_Image_91f9f82124d16bc0_2.png" alt="Fronda Expansiva"
+        <img src="logo.png" alt="Fronda Expansiva"
              class="w-24 h-auto object-contain drop-shadow-lg" />
         <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
            class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/20 border border-white/30 backdrop-blur-sm mt-1">
@@ -220,7 +220,7 @@
         </div>
       </div>
 
-      <!-- Botones principales de flujo -->
+      <!-- Botones principales -->
       <div class="space-y-2.5">
         <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-4 py-3.5 flex items-center justify-between text-sm">
           <span class="flex items-center gap-2.5"><span>📅</span> Calendario de actividades</span>
@@ -231,11 +231,7 @@
           <span>→</span>
         </button>
         <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-4 py-3 flex items-center justify-between text-sm">
-          <span class="flex items-center gap-2.5"><span>📸</span> Mi Bitácora</span>
-          <span>→</span>
-        </button>
-        <button onclick="irATab('fronda')" class="btn-home-nav w-full px-4 py-3 flex items-center justify-between text-sm">
-          <span class="flex items-center gap-2.5"><span>🌿</span> Sobre Fronda</span>
+          <span class="flex items-center gap-2.5"><span>📸</span> Bitácora</span>
           <span>→</span>
         </button>
       </div>
@@ -334,14 +330,14 @@
   </section>
 
   <!-- ==========================================
-       4. BITÁCORA POLAROID (Se mantiene fija y gratuita)
+       4. BITÁCORA POLAROID (Libre y gratuita)
   ========================================== -->
   <section id="tab-bitacora" class="tab-content">
     <header class="px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
         <button onclick="irATab('inicio')" class="text-white/90 font-bold text-lg pr-1">←</button>
-        <h2 class="text-xl font-extrabold">Mi Bitácora</h2>
+        <h2 class="text-xl font-extrabold">Bitácora</h2>
       </div>
       <button onclick="window.print()" class="text-[11px] font-extrabold px-3 py-1 rounded-full"
               style="background:var(--fronda-lime); color:var(--fronda-purple);">Imprimir</button>
@@ -357,12 +353,6 @@
 
       <div id="grid-bitacora" class="grid grid-cols-2 gap-3.5"></div>
 
-      <!-- Ilustración original de Julieta en la Bitácora -->
-      <div class="bg-white rounded-2xl overflow-hidden border border-black/10 shadow-sm">
-        <img src="ilustracion juli 1-14.jpg" alt="Ilustración original de Fronda" class="w-full h-40 object-cover" />
-        <p class="text-[10px] font-bold text-center py-1.5 opacity-70" style="color:var(--fronda-purple);">Ilustración original · Fronda Expansiva</p>
-      </div>
-
       <div class="no-print bg-white rounded-2xl p-4 border border-black/10 shadow-sm space-y-2">
         <h3 class="text-sm font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
         <p class="text-xs opacity-75">Descargá tu constancia de participación de la salida o limpieza marina.</p>
@@ -371,37 +361,6 @@
           Descargar diploma
         </button>
       </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       5. FRONDA (Principios + Logo + Ilustración + No negociables)
-  ========================================== -->
-  <section id="tab-fronda" class="tab-content p-4 space-y-4">
-    <div class="text-white p-5 rounded-3xl shadow-md flex items-center gap-4" style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
-      <img src="Gemini_Generated_Image_91f9f82124d16bc0_2.png" alt="Fronda Expansiva" class="w-20 h-auto object-contain shrink-0 drop-shadow-md" />
-      <div>
-        <span class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--fronda-lime);">Cultura del cuidado</span>
-        <h2 class="text-xl font-extrabold mt-0.5 leading-tight">Fronda Expansiva</h2>
-        <p class="text-[11px] opacity-95 mt-1.5 leading-relaxed">
-          El lugar donde descubrir, con curiosidad y alegría, qué se está haciendo en las rías y cómo sumarse.
-        </p>
-      </div>
-    </div>
-
-    <div class="bg-white p-4 rounded-2xl border border-black/10 space-y-1.5 text-xs">
-      <h3 class="text-sm font-extrabold mb-1" style="color:var(--fronda-purple);">Nuestros 7 no negociables</h3>
-      <p>1. Nunca vender datos de las personas usuarias.</p>
-      <p>2. La información básica es libre.</p>
-      <p>3. Calendario y bitácora libres y gratuitas.</p>
-      <p>4. No se cobra a asociaciones sin fines de lucro.</p>
-      <p>5. No se visibiliza a quienes no cuidan el entorno.</p>
-      <p>6. Cero greenwashing: compromiso real con el mar.</p>
-      <p>7. Tono positivo, curioso y esperanzador.</p>
-    </div>
-
-    <div class="bg-white rounded-2xl overflow-hidden border border-black/10 shadow-sm">
-      <img src="ilustracion juli 1-14.jpg" alt="Arte original de Fronda" class="w-full h-44 object-cover" />
     </div>
   </section>
 
@@ -458,7 +417,7 @@
   </div>
 
   <!-- ==========================================
-       FOOTER MÓVIL FIJO (Púrpura Velvet + Pastilla Lima)
+       FOOTER MÓVIL FIJO (Inicio · Calendario · Ecoguía · Bitácora)
   ========================================== -->
   <nav class="footer-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] flex justify-around items-center py-2 px-2 z-40 no-print">
     <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[10px] gap-0.5">
@@ -473,15 +432,12 @@
     <button onclick="irATab('bitacora')" id="nav-bitacora" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
       <span class="text-base">📸</span> Bitácora
     </button>
-    <button onclick="irATab('fronda')" id="nav-fronda" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
-      <span class="text-base">🌿</span> Fronda
-    </button>
   </nav>
 
 </div>
 
 <script>
-  // EVENTOS DEL CALENDARIO (rutas directas en raíz)
+  // EVENTOS DEL CALENDARIO (rutas directas exactas)
   const EVENTOS = [
     {
       id: 1, dia: 15, fecha: "Domingo 15 de marzo", hora: "10:00 – 13:00",
@@ -492,7 +448,7 @@
       bgSemana: "#BFF5EA",
       lugar: "Praia dos Cristales · Baiona",
       acceso: "Acceso al paseo; rocas en bajamar con calzado adecuado",
-      foto: "praia cristales Baiona-22 de tamaño mediano.jpeg",
+      foto: "Baiona-22.jpeg",
       desc: "Exploraremos la zona intermareal para descubrir la increíble biodiversidad que se esconde entre las rocas: erizos, algas, lapas y microfauna."
     },
     {
@@ -504,7 +460,7 @@
       bgSemana: "#FFD6EC",
       lugar: "Costa atlántica · Vigo / Baiona",
       acceso: "Punto de encuentro accesible en paseo",
-      foto: "praia cristales Baiona-04 de tamaño mediano.jpeg",
+      foto: "Baiona-04.jpeg",
       desc: "Jornada abierta y gratuita. Incluye charla previa de 10 minutos sobre fauna marina, cierre grupal y diploma en tu Bitácora."
     },
     {
@@ -516,51 +472,51 @@
       bgSemana: "#EEFF9E",
       lugar: "O Facho de Donón · Cangas",
       acceso: "Sendero natural con desnivel",
-      foto: "Facho donon-30 de tamaño mediano.jpeg",
+      foto: "Facho-30.jpeg",
       desc: "Recorrido entre antiguos castros circulares de piedra y miradores sobre el Atlántico para leer el paisaje de las Rías Baixas."
     }
   ];
 
-  // PARADAS DE ECOGUÍA (rutas directas en raíz)
+  // PARADAS DE ECOGUÍA (rutas directas exactas)
   const PARADAS = [
     {
       titulo: "Facho de Donón",
       zona: "Cangas · Castro y mirador",
       lat: 42.2750, lng: -8.8675,
-      foto: "Facho donon-30 de tamaño mediano.jpeg",
+      foto: "Facho-30.jpeg",
       detalle: "Estructuras circulares de piedra y vistas panorámicas a toda la ría."
     },
     {
       titulo: "Praia dos Cristales / Cabo",
       zona: "Baiona · Costa atlántica",
       lat: 42.1155, lng: -8.8878,
-      foto: "praia cristales Baiona-01 de tamaño mediano.jpeg",
+      foto: "Baiona-01.jpeg",
       detalle: "Zona rocosa, faro en el horizonte y pozas intermareales en bajamar."
     },
     {
       titulo: "Poza rocosa e intermareal",
       zona: "Baiona · Oleaje y biodiversidad",
       lat: 42.1200, lng: -8.8600,
-      foto: "praia cristales Baiona-04 de tamaño mediano.jpeg",
+      foto: "Baiona-04.jpeg",
       detalle: "Revisá el botón de mareas antes de acercarte a las rocas."
     }
   ];
 
-  // FLORA Y FAUNA REAL (rutas directas en raíz)
+  // FLORA Y FAUNA REAL (rutas directas exactas)
   const FAUNA = [
-    { nombre: "Erizos de mar", tag: "Intermareal", foto: "praia cristales Baiona-22 de tamaño mediano.jpeg" },
-    { nombre: "Algas azules", tag: "Flora marina", foto: "praia cristales Baiona-33 de tamaño mediano.jpeg" },
-    { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "DSC_7374 de tamaño mediano.jpeg" },
-    { nombre: "Lapas en roca", tag: "Moluscos", foto: "praia cristales Baiona-07 de tamaño mediano.jpeg" },
-    { nombre: "Grieta rocosa", tag: "Macro costa", foto: "praia cristales Baiona-24 de tamaño mediano.jpeg" }
+    { nombre: "Erizos de mar", tag: "Intermareal", foto: "Baiona-22.jpeg" },
+    { nombre: "Algas azules", tag: "Flora marina", foto: "Baiona-33.jpeg" },
+    { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "camaron-.jpeg" },
+    { nombre: "Lapas en roca", tag: "Moluscos", foto: "Baiona-07.jpeg" },
+    { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
   ];
 
-  // BITÁCORA (rutas directas en raíz)
+  // BITÁCORA (rutas directas exactas)
   const BITACORA = [
-    { src: "Facho donon-30 de tamaño mediano.jpeg", texto: "Castro en Facho de Donón" },
-    { src: "Facho donon-13 de tamaño mediano.jpeg", texto: "Piedra y musgo" },
-    { src: "Facho donon-20 de tamaño mediano.jpeg", texto: "Cazoletas en la roca" },
-    { src: "praia cristales Baiona-04 de tamaño mediano.jpeg", texto: "Fuerza del Atlántico" }
+    { src: "Facho-30.jpeg", texto: "Castro en Facho de Donón" },
+    { src: "facho-13.jpeg", texto: "Piedra y musgo" },
+    { src: "Facho-20.jpeg", texto: "Cazoletas en la roca" },
+    { src: "Baiona-04.jpeg", texto: "Fuerza del Atlántico" }
   ];
 
   let diaSeleccionado = 15;

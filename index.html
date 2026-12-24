@@ -28,71 +28,100 @@
 
       --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
       --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
-      --glow-magenta: 0 6px 20px rgba(229, 0, 127, 0.36);
-      --card-shadow: 0 6px 20px rgba(63, 2, 87, 0.08);
+      --glow-magenta: 0 8px 22px rgba(229, 0, 127, 0.34);
+      --card-shadow: 0 8px 24px rgba(63, 2, 87, 0.08);
     }
 
     * { box-sizing: border-box; }
     body {
       font-family: var(--font-body);
-      background-color: #E2DAC9;
+      background-color: var(--fronda-paper);
       color: var(--fronda-ink);
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, .font-display {
       font-family: var(--font-display);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .app-shell {
-      max-width: 430px;
-      margin: 0 auto;
+      width: 100%;
       min-height: 100dvh;
       background: var(--fronda-paper);
       position: relative;
-      box-shadow: 0 20px 50px rgba(63, 2, 87, 0.18);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
     }
 
+    /* Pincelada Lima ácido */
     .brush-lime {
       background: var(--fronda-lime);
       color: var(--fronda-purple);
-      border-radius: 10px 18px 8px 16px;
+      border-radius: 10px 22px 9px 18px;
       display: inline-block;
-      transform: rotate(-1.2deg);
+      transform: rotate(-1.3deg);
+      box-shadow: 0 4px 12px rgba(63, 2, 87, 0.14);
+    }
+    .brush-lime.alt {
+      transform: rotate(0.8deg);
+      border-radius: 18px 10px 16px 8px;
     }
 
+    /* Botón principal Magenta pincelada */
     .btn-magenta {
       background: var(--fronda-magenta);
       color: var(--fronda-white);
       font-weight: 800;
-      border-radius: 16px 22px 14px 20px;
+      border-radius: 18px 26px 14px 22px;
       box-shadow: var(--glow-magenta);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
     .btn-magenta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
+    /* Botones orgánicos del Inicio */
     .btn-home-nav {
-      background: rgba(243, 239, 230, 0.94);
+      background: rgba(243, 239, 230, 0.96);
       color: var(--fronda-purple);
       font-weight: 800;
-      border-radius: 18px 22px 16px 20px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-      transition: transform 0.15s ease;
+      border-radius: 22px 26px 18px 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(63, 2, 87, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-home-nav:hover { transform: translateY(-1px); }
+    .btn-home-nav:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.26); }
     .btn-home-nav.primary-lime {
       background: var(--fronda-lime);
       color: var(--fronda-purple);
+      border-color: rgba(63, 2, 87, 0.12);
     }
 
-    .view-pill {
-      padding: 6px 14px;
+    /* Pills de navegación escritorio */
+    .desk-nav-btn {
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.86);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .desk-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .desk-nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
+
+    /* Selector Mes / Semana / Lista */
+    .view-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--fronda-purple);
       background: #fff;
@@ -113,58 +142,63 @@
       align-items: center;
       justify-content: center;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      position: relative;
+      transition: background 0.15s ease;
     }
+    .cal-day:hover { background: rgba(63, 2, 87, 0.06); }
     .cal-day.selected {
       background: var(--fronda-lime);
       color: var(--fronda-purple);
       font-weight: 800;
+      box-shadow: 0 3px 10px rgba(63, 2, 87, 0.14);
     }
-    .cal-dots {
-      display: flex;
-      gap: 2px;
-      margin-top: 1px;
-    }
-    .cal-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
 
     .tab-content {
       display: none;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
-    .tab-content.active {
-      display: block;
+    .tab-content.active { display: block; }
+    @media (min-width: 1024px) {
+      .tab-content { padding-bottom: 48px; }
     }
 
     #map {
-      height: 42vh;
+      height: 44vh;
       width: 100%;
       z-index: 1;
+    }
+    @media (min-width: 1024px) {
+      #map {
+        height: calc(100dvh - 110px);
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+      }
     }
 
     .polaroid {
       background: #fff;
-      padding: 8px 8px 20px 8px;
-      border-radius: 4px;
-      box-shadow: 0 6px 16px rgba(63, 2, 87, 0.12);
+      padding: 10px 10px 22px 10px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(63, 2, 87, 0.14);
       break-inside: avoid;
+      transition: transform 0.2s ease;
     }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
 
+    /* Footer móvil */
     .footer-nav {
       background: var(--fronda-purple);
-      border-radius: 22px 22px 0 0;
-      box-shadow: 0 -8px 26px rgba(63, 2, 87, 0.22);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 28px rgba(63, 2, 87, 0.24);
     }
     .nav-btn {
-      color: rgba(255, 255, 255, 0.72);
-      padding: 6px 14px;
-      border-radius: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 7px 14px;
+      border-radius: 16px;
       transition: all 0.15s ease;
     }
     .nav-btn.active {
@@ -173,13 +207,19 @@
       font-weight: 800;
     }
 
+    .bitacora-hero {
+      background:
+        linear-gradient(135deg, rgba(63, 2, 87, 0.78) 0%, rgba(0, 107, 112, 0.62) 100%),
+        url('diario-vigo.jpeg') center/cover no-repeat;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .no-print { display: none !important; }
-      body, .app-shell { background: var(--fronda-paper); box-shadow: none; max-width: 100%; }
+      body, .app-shell { background: var(--fronda-paper); }
       .tab-content { padding-bottom: 0; }
     }
   </style>
@@ -189,174 +229,271 @@
 <div class="app-shell">
 
   <!-- ==========================================
-       1. INICIO (Hero con foto real de Baiona + Logo PNG)
+       CABECERA DE ESCRITORIO (solo visible en compu)
   ========================================== -->
-  <section id="tab-inicio" class="tab-content active relative min-h-[100dvh]"
-           style="background: linear-gradient(180deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.52) 45%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
-    <div class="p-5 pt-6 flex flex-col justify-between min-h-[90dvh]">
-      <!-- Top bar con Logo PNG -->
-      <div class="flex items-start justify-between text-white">
-        <img src="logo.png" alt="Fronda Expansiva"
-             class="w-24 h-auto object-contain drop-shadow-lg" />
-        <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
-           class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-white/20 border border-white/30 backdrop-blur-sm mt-1">
-          Mareas hoy
-        </a>
+  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30 no-print"
+          style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
+    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left">
+      <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0">
+        <img src="logo.png" alt="Fronda" class="w-12 h-12 object-contain object-top" />
+      </div>
+      <div class="leading-none">
+        <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
+        <span class="font-display font-semibold text-xs tracking-widest text-white/80 block">EXPANSIVA</span>
+      </div>
+    </button>
+
+    <nav class="flex items-center gap-2">
+      <button onclick="irATab('inicio')" id="dnav-inicio" class="desk-nav-btn active">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button onclick="irATab('calendario')" id="dnav-calendario" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendario
+      </button>
+      <button onclick="irATab('ecoguia')" id="dnav-ecoguia" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Ecoguía
+      </button>
+      <button onclick="irATab('bitacora')" id="dnav-bitacora" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        Bitácora
+      </button>
+      <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
+         class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition">
+        Mareas hoy ↗
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==========================================
+       1. INICIO (Hero adaptable: 1 col en celu, split ancho en compu)
+  ========================================== -->
+  <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
+           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
+
+      <!-- Columna izquierda: Logo móvil + Titular + Clima -->
+      <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+        <!-- Top bar solo móvil con logo horizontal -->
+        <div class="flex items-center justify-between lg:hidden">
+          <div class="flex items-center gap-2.5">
+            <img src="logo.png" alt="Fronda Expansiva" class="w-14 h-14 object-contain drop-shadow-lg" />
+            <div class="leading-none text-white">
+              <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
+              <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
+            </div>
+          </div>
+          <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
+             class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm">
+            Mareas hoy
+          </a>
+        </div>
+
+        <!-- Mensaje principal -->
+        <div class="space-y-2.5 my-4 lg:my-0">
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            EXPLORA, PARTICIPA
+          </div><br/>
+          <div class="brush-lime alt px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            Y CONECTA CON LA
+          </div><br/>
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            RÍA DE VIGO
+          </div>
+          <div class="pt-3 flex flex-wrap items-center gap-2.5">
+            <div id="clima-home" class="inline-flex items-center gap-2 text-xs lg:text-sm font-bold text-white bg-black/35 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
+              Cargando clima en Vigo...
+            </div>
+            <span class="hidden lg:inline-flex items-center text-xs font-bold px-3 py-1.5 rounded-full text-[#3F0257]" style="background:var(--fronda-lime);">
+              Libre y gratis
+            </span>
+          </div>
+        </div>
       </div>
 
-      <!-- Mensaje principal -->
-      <div class="my-5 space-y-2">
-        <div class="brush-lime px-3 py-1 text-2xl font-display font-extrabold leading-tight">
-          EXPLORA, PARTICIPA
-        </div><br/>
-        <div class="brush-lime px-3 py-1 text-2xl font-display font-extrabold leading-tight">
-          Y CONECTA CON LA
-        </div><br/>
-        <div class="brush-lime px-3 py-1 text-2xl font-display font-extrabold leading-tight">
-          RÍA DE VIGO
-        </div>
-        <div id="clima-home" class="mt-3 inline-block text-xs font-semibold text-white bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
-          Cargando clima en Vigo...
-        </div>
-      </div>
+      <!-- Columna derecha: Accesos principales con íconos de línea -->
+      <div class="lg:col-span-5 space-y-3 w-full max-w-md lg:ml-auto">
+        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Calendario de actividades
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
 
-      <!-- Botones principales -->
-      <div class="space-y-2.5">
-        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-4 py-3.5 flex items-center justify-between text-sm">
-          <span class="flex items-center gap-2.5"><span>📅</span> Calendario de actividades</span>
-          <span>→</span>
+        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Ecoguía y fauna
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
-        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-4 py-3 flex items-center justify-between text-sm">
-          <span class="flex items-center gap-2.5"><span>🔭</span> Ecoguía y fauna</span>
-          <span>→</span>
-        </button>
-        <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-4 py-3 flex items-center justify-between text-sm">
-          <span class="flex items-center gap-2.5"><span>📸</span> Bitácora</span>
-          <span>→</span>
+
+        <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Bitácora
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
     </div>
   </section>
 
   <!-- ==========================================
-       2. CALENDARIO (Mes / Semana / Lista)
+       2. CALENDARIO (1 col en celu, 2 cols en compu)
   ========================================== -->
   <section id="tab-calendario" class="tab-content">
-    <header class="px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="text-white/90 font-bold text-lg pr-1">←</button>
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <h2 class="text-xl font-extrabold">Calendario</h2>
       </div>
-      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Libre y gratis</span>
+      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Libre y gratis</span>
     </header>
 
-    <div class="p-4 space-y-3.5">
-      <!-- Selector de vista -->
-      <div class="flex gap-2">
-        <button class="view-pill active" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
-        <button class="view-pill" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
-        <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario de actividades</h2>
+          <p class="hidden lg:block text-sm opacity-75">Salidas guiadas, limpiezas costeras y rutas por la Ría de Vigo.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="view-pill active" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
+          <button class="view-pill" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
+          <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
+        </div>
       </div>
 
       <!-- Filtros -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button onclick="filtrarCal('todos', this)" class="cal-filter text-[11px] font-bold px-3 py-1.5 rounded-full shrink-0"
+        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0"
                 style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
-        <button onclick="filtrarCal('salida', this)" class="cal-filter text-[11px] font-bold px-3 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Salida guiada</button>
-        <button onclick="filtrarCal('limpieza', this)" class="cal-filter text-[11px] font-bold px-3 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Limpieza</button>
-        <button onclick="filtrarCal('naturaleza', this)" class="cal-filter text-[11px] font-bold px-3 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Historia y flora</button>
+        <button onclick="filtrarCal('salida', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Salida guiada</button>
+        <button onclick="filtrarCal('limpieza', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Limpieza</button>
+        <button onclick="filtrarCal('naturaleza', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Historia y flora</button>
       </div>
 
       <!-- VISTA MES -->
-      <div id="vista-cal-mes" class="space-y-3">
-        <div class="bg-white rounded-2xl p-3.5 border border-black/10 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Marzo 2026</span>
-            <span class="text-[11px] font-semibold opacity-60">Rías Baixas</span>
+      <div id="vista-cal-mes" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-black/10" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);">Marzo 2026</span>
+            <span class="text-xs font-semibold opacity-60">Rías Baixas</span>
           </div>
-          <div class="grid grid-cols-7 text-center text-[10px] font-bold opacity-55 mb-1">
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold opacity-55 mb-2">
             <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
           </div>
           <div class="grid grid-cols-7 gap-y-1 text-center" id="cal-grid"></div>
         </div>
-        <div>
-          <h3 class="text-sm font-extrabold mb-2" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 15 de marzo</h3>
-          <div id="cal-eventos-dia" class="space-y-2.5"></div>
+        <div class="lg:col-span-6">
+          <h3 class="text-base font-extrabold mb-3" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 15 de marzo</h3>
+          <div id="cal-eventos-dia" class="space-y-3"></div>
         </div>
       </div>
 
       <!-- VISTA SEMANA -->
-      <div id="vista-cal-semana" class="hidden space-y-2.5">
-        <p class="font-display font-extrabold text-sm" style="color:var(--fronda-purple);">Semana del 9 al 15 de marzo</p>
-        <div class="bg-white rounded-2xl p-3 border border-black/10 space-y-2.5" id="cal-semana-lista"></div>
+      <div id="vista-cal-semana" class="hidden space-y-3 max-w-3xl">
+        <p class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Semana del 9 al 15 de marzo</p>
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" id="cal-semana-lista" style="box-shadow: var(--card-shadow);"></div>
       </div>
 
       <!-- VISTA LISTA -->
-      <div id="vista-cal-lista" class="hidden space-y-2.5"></div>
+      <div id="vista-cal-lista" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
   <!-- ==========================================
-       3. ECOGUÍA (Mapa + Paradas + Flora y Fauna real)
+       3. ECOGUÍA (Mapa sticky en compu + Paradas + Fauna)
   ========================================== -->
   <section id="tab-ecoguia" class="tab-content">
-    <header class="px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="text-white/90 font-bold text-lg pr-1">←</button>
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <h2 class="text-xl font-extrabold">Ecoguía</h2>
       </div>
       <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
     </header>
 
-    <div id="map"></div>
-
-    <div class="p-4 space-y-4">
-      <div>
-        <h3 class="font-display font-extrabold text-base mb-2" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
-        <div id="lista-paradas" class="space-y-2.5"></div>
+    <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-6 xl:col-span-7 lg:order-2 lg:sticky lg:top-24">
+        <div id="map"></div>
       </div>
 
-      <!-- Flora y fauna probable (fotos reales) -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Flora y fauna probable</h3>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Fotos reales</span>
+      <div class="lg:col-span-6 xl:col-span-5 lg:order-1 p-4 lg:p-0 space-y-6">
+        <div>
+          <h2 class="hidden lg:block text-3xl font-extrabold mb-1" style="color:var(--fronda-purple);">Ecoguía y fauna</h2>
+          <h3 class="font-display font-extrabold text-base mb-3" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
+          <div id="lista-paradas" class="space-y-3"></div>
         </div>
-        <div class="grid grid-cols-2 gap-2.5" id="grid-fauna"></div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Flora y fauna probable</h3>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Fotos reales</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3" id="grid-fauna"></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ==========================================
-       4. BITÁCORA POLAROID (Libre y gratuita)
+       4. BITÁCORA (Fondo diario de viaje + Polaroids)
   ========================================== -->
   <section id="tab-bitacora" class="tab-content">
-    <header class="px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="text-white/90 font-bold text-lg pr-1">←</button>
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <h2 class="text-xl font-extrabold">Bitácora</h2>
       </div>
       <button onclick="window.print()" class="text-[11px] font-extrabold px-3 py-1 rounded-full"
               style="background:var(--fronda-lime); color:var(--fronda-purple);">Imprimir</button>
     </header>
 
-    <div class="p-4 space-y-4">
-      <p class="text-xs opacity-80">Guardá tus fotos del recorrido y llevate tu recuerdo de la Ría de Vigo.</p>
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
+      <!-- Banner con tu foto del diario de viaje de Vigo -->
+      <div class="bitacora-hero rounded-3xl p-6 lg:p-10 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-xl space-y-2">
+          <span class="brush-lime px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider">Mi diario de viaje</span>
+          <h2 class="text-2xl lg:text-4xl font-extrabold leading-tight">Cargá tus fotos e imprimí tu bitácora</h2>
+          <p class="text-xs lg:text-sm text-white/90">Guardá tus recuerdos del recorrido por la Ría de Vigo y llevate tu constancia de participación.</p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2.5 shrink-0">
+          <label class="btn-magenta inline-flex items-center justify-center gap-2 text-xs lg:text-sm px-5 py-3 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Agregar foto
+            <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
+          </label>
+          <button onclick="window.print()" class="hidden lg:inline-flex items-center gap-2 text-xs lg:text-sm font-extrabold px-5 py-3 rounded-full"
+                  style="background:var(--fronda-lime); color:var(--fronda-purple);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir bitácora
+          </button>
+        </div>
+      </div>
 
-      <label class="no-print btn-magenta flex items-center justify-center gap-2 w-full text-xs py-3 cursor-pointer">
-        Agregar foto desde mi celular
-        <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
-      </label>
+      <!-- Grilla de Polaroids -->
+      <div id="grid-bitacora" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"></div>
 
-      <div id="grid-bitacora" class="grid grid-cols-2 gap-3.5"></div>
-
-      <div class="no-print bg-white rounded-2xl p-4 border border-black/10 shadow-sm space-y-2">
-        <h3 class="text-sm font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
-        <p class="text-xs opacity-75">Descargá tu constancia de participación de la salida o limpieza marina.</p>
-        <button onclick="descargarDiploma()" class="w-full py-2.5 rounded-xl text-xs font-extrabold text-white"
+      <!-- Tarjeta Diploma -->
+      <div class="no-print bg-white rounded-3xl p-5 border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--card-shadow);">
+        <div>
+          <h3 class="text-base font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
+          <p class="text-xs opacity-75 mt-0.5">Descargá tu constancia de participación de la salida o limpieza marina.</p>
+        </div>
+        <button onclick="descargarDiploma()" class="px-6 py-3 rounded-2xl text-xs font-extrabold text-white shrink-0"
                 style="background:var(--fronda-teal);">
           Descargar diploma
         </button>
@@ -367,27 +504,30 @@
   <!-- ==========================================
        MODAL: DETALLE DE ACTIVIDAD
   ========================================== -->
-  <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center">
-    <div class="w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
-      <div class="relative h-52 shrink-0">
+  <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="relative h-56 shrink-0">
         <img id="me-img" src="" alt="" class="w-full h-full object-cover" />
         <button onclick="cerrarModalEvento()"
-                class="absolute top-3 left-3 bg-white text-[#3F0257] w-9 h-9 rounded-full font-extrabold shadow">←</button>
+                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3">
+      <div class="p-5 overflow-y-auto space-y-3.5">
         <div>
-          <h3 id="me-titulo" class="text-xl font-extrabold leading-tight" style="color:var(--fronda-purple);"></h3>
-          <div id="me-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
+          <h3 id="me-titulo" class="text-2xl font-extrabold leading-tight" style="color:var(--fronda-purple);"></h3>
+          <div id="me-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
         </div>
-        <div class="bg-white rounded-2xl p-3 border border-black/10 text-xs space-y-1">
-          <p><strong>📅 Fecha:</strong> <span id="me-fecha"></span></p>
-          <p><strong>⏰ Horario:</strong> <span id="me-hora"></span></p>
-          <p><strong>📍 Lugar:</strong> <span id="me-lugar"></span></p>
-          <p><strong>♿ Acceso:</strong> <span id="me-acceso"></span></p>
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p><strong>Fecha:</strong> <span id="me-fecha"></span></p>
+          <p><strong>Horario:</strong> <span id="me-hora"></span></p>
+          <p><strong>Lugar:</strong> <span id="me-lugar"></span></p>
+          <p><strong>Acceso:</strong> <span id="me-acceso"></span></p>
         </div>
         <p id="me-desc" class="text-xs leading-relaxed opacity-85"></p>
-        <button onclick="confirmarInscripcion()" class="btn-magenta w-full py-3 text-sm">
-          Inscribirme →
+        <button onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2">
+          Inscribirme
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
     </div>
@@ -397,47 +537,52 @@
        MODAL: CONFIRMACIÓN «¡TE SUMASTE!»
   ========================================== -->
   <div id="modal-confirmacion" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-    <div class="w-full max-w-[380px] rounded-3xl p-6 text-center space-y-4 shadow-2xl" style="background:var(--fronda-paper);">
-      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl font-extrabold"
-           style="background:var(--fronda-lime); color:var(--fronda-purple);">✓</div>
+    <div class="w-full max-w-[400px] rounded-3xl p-6 text-center space-y-4 shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow"
+           style="background:var(--fronda-lime); color:var(--fronda-purple);">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
       <div>
         <h3 class="text-2xl font-extrabold" style="color:var(--fronda-purple);">¡Te sumaste!</h3>
         <p class="text-xs opacity-75 mt-1">Tu inscripción quedó registrada para:</p>
       </div>
-      <div class="bg-white rounded-2xl p-3 border border-black/10 text-xs text-left space-y-1">
+      <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs text-left space-y-1">
         <p class="font-extrabold text-sm" style="color:var(--fronda-purple);" id="mc-titulo"></p>
         <p id="mc-meta" class="opacity-75"></p>
       </div>
       <div class="space-y-2">
-        <button onclick="cerrarConfirmacion()" class="btn-magenta w-full py-2.5 text-xs">Ver en el calendario</button>
-        <button onclick="cerrarConfirmacion(); irATab('ecoguia')" class="w-full py-2.5 rounded-xl text-xs font-extrabold border-2"
+        <button onclick="cerrarConfirmacion()" class="btn-magenta w-full py-3 text-xs">Ver en el calendario</button>
+        <button onclick="cerrarConfirmacion(); irATab('ecoguia')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2"
                 style="border-color:var(--fronda-purple); color:var(--fronda-purple);">Explorar otras actividades</button>
       </div>
     </div>
   </div>
 
   <!-- ==========================================
-       FOOTER MÓVIL FIJO (Inicio · Calendario · Ecoguía · Bitácora)
+       FOOTER MÓVIL FIJO (solo celular)
   ========================================== -->
-  <nav class="footer-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] flex justify-around items-center py-2 px-2 z-40 no-print">
+  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40 no-print">
     <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[10px] gap-0.5">
-      <span class="text-base">🏠</span> Inicio
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
     </button>
     <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
-      <span class="text-base">📅</span> Calendario
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
     </button>
     <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
-      <span class="text-base">🔭</span> Ecoguía
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      Ecoguía
     </button>
     <button onclick="irATab('bitacora')" id="nav-bitacora" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
-      <span class="text-base">📸</span> Bitácora
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      Bitácora
     </button>
   </nav>
 
 </div>
 
 <script>
-  // EVENTOS DEL CALENDARIO (rutas directas exactas)
   const EVENTOS = [
     {
       id: 1, dia: 15, fecha: "Domingo 15 de marzo", hora: "10:00 – 13:00",
@@ -477,7 +622,6 @@
     }
   ];
 
-  // PARADAS DE ECOGUÍA (rutas directas exactas)
   const PARADAS = [
     {
       titulo: "Facho de Donón",
@@ -502,7 +646,6 @@
     }
   ];
 
-  // FLORA Y FAUNA REAL (rutas directas exactas)
   const FAUNA = [
     { nombre: "Erizos de mar", tag: "Intermareal", foto: "Baiona-22.jpeg" },
     { nombre: "Algas azules", tag: "Flora marina", foto: "Baiona-33.jpeg" },
@@ -511,7 +654,6 @@
     { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
   ];
 
-  // BITÁCORA (rutas directas exactas)
   const BITACORA = [
     { src: "Facho-30.jpeg", texto: "Castro en Facho de Donón" },
     { src: "facho-13.jpeg", texto: "Piedra y musgo" },
@@ -526,11 +668,13 @@
   function irATab(tabId) {
     document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
     document.getElementById("tab-" + tabId).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".nav-btn, .desk-nav-btn").forEach(b => b.classList.remove("active"));
     const navBtn = document.getElementById("nav-" + tabId);
+    const dnavBtn = document.getElementById("dnav-" + tabId);
     if (navBtn) navBtn.classList.add("active");
+    if (dnavBtn) dnavBtn.classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (tabId === "ecoguia") setTimeout(() => map.invalidateSize(), 180);
+    if (tabId === "ecoguia") setTimeout(() => map.invalidateSize(), 200);
   }
 
   function cambiarVistaCal(vista) {
@@ -571,13 +715,13 @@
     document.getElementById("cal-dia-titulo").textContent = `Eventos del ${diaSeleccionado} de marzo (${evsDia.length})`;
     document.getElementById("cal-eventos-dia").innerHTML = evsDia.length
       ? evsDia.map(tarjetaEventoHTML).join("")
-      : `<div class="bg-white rounded-2xl p-4 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 15 o el 18.</div>`;
+      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 15 o el 18.</div>`;
 
     const filtrados = EVENTOS.filter(e => filtroActual === "todos" || e.tipo === filtroActual);
     document.getElementById("cal-semana-lista").innerHTML = filtrados.map(e => `
-      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-3 cursor-pointer border border-black/5" style="background:${e.bgSemana};">
-        <div class="text-[10px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
-        <div class="font-display font-extrabold text-sm mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
+      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-4 cursor-pointer border border-black/5 hover:brightness-95 transition" style="background:${e.bgSemana};">
+        <div class="text-[11px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
+        <div class="font-display font-extrabold text-base mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
       </div>`).join("");
 
     document.getElementById("vista-cal-lista").innerHTML = filtrados.map(tarjetaEventoHTML).join("");
@@ -585,16 +729,16 @@
 
   function tarjetaEventoHTML(e) {
     return `
-      <article onclick="abrirEvento(${e.id})" class="bg-white rounded-2xl p-2.5 flex items-center gap-3 border border-black/10 shadow-sm cursor-pointer">
-        <img src="${e.foto}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+      <article onclick="abrirEvento(${e.id})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+        <img src="${e.foto}" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl object-cover shrink-0" />
         <div class="flex-1 min-w-0">
-          <h4 class="font-display font-extrabold text-sm leading-tight truncate" style="color:var(--fronda-purple);">${e.titulo}</h4>
+          <h4 class="font-display font-extrabold text-sm lg:text-base leading-tight truncate" style="color:var(--fronda-purple);">${e.titulo}</h4>
           <p class="text-[11px] font-semibold mt-0.5" style="color:var(--fronda-teal);">${e.hora}</p>
-          <div class="flex gap-1 mt-1">
-            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">${e.chips[0]}</span>
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">${e.chips[0]}</span>
           </div>
         </div>
-        <span class="text-sm font-bold pr-1" style="color:var(--fronda-magenta);">→</span>
+        <svg class="w-5 h-5 shrink-0 mr-1" style="color:var(--fronda-magenta);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </article>`;
   }
 
@@ -610,7 +754,7 @@
     document.getElementById("me-acceso").textContent = e.acceso;
     document.getElementById("me-desc").textContent = e.desc;
     document.getElementById("me-chips").innerHTML = e.chips.map((c, i) => `
-      <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full"
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full"
             style="background:${i === 0 ? '#FFD6EC' : i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);">${c}</span>`).join("");
     const m = document.getElementById("modal-evento");
     m.classList.remove("hidden");
@@ -646,19 +790,19 @@
   });
 
   document.getElementById("lista-paradas").innerHTML = PARADAS.map(p => `
-    <div class="bg-white rounded-2xl p-2.5 flex items-center gap-3 border border-black/10 shadow-sm">
-      <img src="${p.foto}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+    <div class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${p.foto}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
       <div>
-        <h4 class="font-display font-extrabold text-sm" style="color:var(--fronda-purple);">${p.titulo}</h4>
+        <h4 class="font-display font-extrabold text-sm lg:text-base" style="color:var(--fronda-purple);">${p.titulo}</h4>
         <p class="text-[11px] font-semibold" style="color:var(--fronda-teal);">${p.zona}</p>
-        <p class="text-[11px] opacity-75 leading-snug">${p.detalle}</p>
+        <p class="text-[11px] opacity-75 leading-snug mt-0.5">${p.detalle}</p>
       </div>
     </div>`).join("");
 
   document.getElementById("grid-fauna").innerHTML = FAUNA.map(f => `
-    <div class="bg-white rounded-2xl overflow-hidden border border-black/10 shadow-sm">
-      <img src="${f.foto}" class="w-full h-28 object-cover" />
-      <div class="p-2">
+    <div class="bg-white rounded-2xl overflow-hidden border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${f.foto}" class="w-full h-32 object-cover" />
+      <div class="p-2.5">
         <div class="font-display font-extrabold text-xs" style="color:var(--fronda-purple);">${f.nombre}</div>
         <div class="text-[10px] font-bold opacity-65">${f.tag}</div>
       </div>
@@ -667,8 +811,8 @@
   function renderBitacora() {
     document.getElementById("grid-bitacora").innerHTML = BITACORA.map((f, i) => `
       <div class="polaroid ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
-        <img src="${f.src}" class="w-full h-36 object-cover rounded-sm" />
-        <p class="text-[11px] font-bold text-center mt-2" style="color:var(--fronda-purple);">${f.texto}</p>
+        <img src="${f.src}" class="w-full h-40 object-cover rounded-sm" />
+        <p class="text-[11px] font-bold text-center mt-2.5" style="color:var(--fronda-purple);">${f.texto}</p>
       </div>`).join("");
   }
 

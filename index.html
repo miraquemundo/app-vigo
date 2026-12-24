@@ -407,7 +407,7 @@
   </section>
 
   <!-- ==========================================
-       3. ECOGUÍA (Mapa sticky en compu + Paradas + Fauna)
+       3. ECOGUÍA (Mapa sticky en compu + Paradas + Video Aldán + Fauna)
   ========================================== -->
   <section id="tab-ecoguia" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
@@ -431,6 +431,20 @@
           <h2 class="hidden lg:block text-3xl font-extrabold mb-1" style="color:var(--fronda-purple);">Ecoguía y fauna</h2>
           <h3 class="font-display font-extrabold text-base mb-3" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
           <div id="lista-paradas" class="space-y-3"></div>
+        </div>
+
+        <!-- Video destacado: Limpieza submarina en Puerto de Aldán -->
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase" style="background:#FFD6EC; color:var(--fronda-purple);">Limpieza submarina</span>
+              <h3 class="font-display font-extrabold text-base mt-1" style="color:var(--fronda-purple);">Puerto de Aldán · Cangas</h3>
+            </div>
+          </div>
+          <p class="text-xs opacity-75 leading-relaxed">Resumen de la jornada de limpieza junto a Buceo Rías Baixas: redes, nasas, plásticos y concientización marina.</p>
+          <div class="rounded-2xl overflow-hidden bg-black flex justify-center">
+            <video src="aldan.mp4" controls playsinline preload="metadata" poster="Baiona-04.jpeg" class="w-full max-h-[420px] object-contain"></video>
+          </div>
         </div>
 
         <div>
@@ -523,6 +537,9 @@
           <p><strong>Acceso:</strong> <span id="me-acceso"></span></p>
         </div>
         <p id="me-desc" class="text-xs leading-relaxed opacity-85"></p>
+        <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
+          <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
+        </div>
         <button onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2">
           Inscribirme
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -604,6 +621,7 @@
       lugar: "Costa atlántica · Vigo / Baiona",
       acceso: "Punto de encuentro accesible en paseo",
       foto: "Baiona-04.jpeg",
+      video: "aldan.mp4",
       desc: "Jornada abierta y gratuita. Incluye charla previa de 10 minutos sobre fauna marina, cierre grupal y diploma en tu Bitácora."
     },
     {
@@ -627,6 +645,13 @@
       lat: 42.2750, lng: -8.8675,
       foto: "Facho-30.jpeg",
       detalle: "Estructuras circulares de piedra y vistas panorámicas a toda la ría."
+    },
+    {
+      titulo: "Puerto de Aldán",
+      zona: "Cangas · Limpieza submarina",
+      lat: 42.2818, lng: -8.8178,
+      foto: "Baiona-04.jpeg",
+      detalle: "Jornada de limpieza submarina junto a Buceo Rías Baixas."
     },
     {
       titulo: "Praia dos Cristales / Cabo",
@@ -751,6 +776,18 @@
     document.getElementById("me-lugar").textContent = e.lugar;
     document.getElementById("me-acceso").textContent = e.acceso;
     document.getElementById("me-desc").textContent = e.desc;
+
+    const vWrap = document.getElementById("me-video-wrap");
+    const vEl = document.getElementById("me-video");
+    if (e.video) {
+      vEl.src = e.video;
+      vWrap.classList.remove("hidden");
+    } else {
+      vEl.pause();
+      vEl.src = "";
+      vWrap.classList.add("hidden");
+    }
+
     document.getElementById("me-chips").innerHTML = e.chips.map((c, i) => `
       <span class="text-[10px] font-extrabold px-3 py-1 rounded-full"
             style="background:${i === 0 ? '#FFD6EC' : i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);">${c}</span>`).join("");
@@ -760,6 +797,8 @@
   }
 
   function cerrarModalEvento() {
+    const vEl = document.getElementById("me-video");
+    if (vEl) vEl.pause();
     const m = document.getElementById("modal-evento");
     m.classList.add("hidden");
     m.classList.remove("flex");

@@ -1,896 +1,1006 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fronda Expansiva · Calendario</title>
-<meta name="description" content="Explora, participa y conecta con tu entorno en Galicia.">
-<meta name="theme-color" content="#250033">
-<link rel="icon" type="image/png" href="fotos/icono.png">
-<link rel="apple-touch-icon" href="fotos/icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<style>
-:root {
-  --velvet-950: #250033;
-  --velvet-900: #3F0257;
-  --velvet-800: #571374;
-  --velvet-500: #6B4A78;
-  --velvet-200: #CDB8D6;
-  --magenta-700: #B80066;
-  --magenta-500: #E5007F;
-  --magenta-300: #FF7AC2;
-  --turquesa-700: #006D78;
-  --turquesa-300: #3FD6E2;
-  --lima-400: #CCFF02;
-  --crema-100: #F3EFE6;
-  --crema-50: #FBF9F4;
-  --crema-300: #DDD3DF;
-  --tinta-900: #211827;
-  --blanco: #FFFFFF;
-  --fondo: var(--crema-100);
-  --fondo-oscuro: var(--velvet-950);
-  --superficie: var(--crema-50);
-  --superficie-sobre-oscuro: var(--crema-100);
-  --superficie-nav: var(--velvet-900);
-  --accion: var(--magenta-500);
-  --accion-presionada: var(--magenta-700);
-  --accion-borde: #FFC2E2;
-  --seleccion: var(--lima-400);
-  --sobre-seleccion: var(--velvet-900);
-  --info: var(--turquesa-700);
-  --texto: var(--tinta-900);
-  --texto-titulo: var(--velvet-900);
-  --texto-suave: var(--velvet-500);
-  --texto-inverso: var(--blanco);
-  --texto-inverso-suave: var(--velvet-200);
-  --linea: var(--crema-300);
-  --glow-accion: 0 0 5px rgba(255,122,194,.65), 0 0 20px rgba(229,0,127,.7);
-  --glow-accion-fuerte: 0 0 8px rgba(255,194,226,.95), 0 0 34px rgba(229,0,127,.95);
-  --glow-accion-claro: 0 0 14px rgba(229,0,127,.45);
-  --glow-accion-claro-fuerte: 0 0 24px rgba(229,0,127,.7);
-  --elevacion-panel: 0 -10px 40px rgba(33,24,39,.45);
-  --radio-s: 8px;
-  --radio-m: 14px;
-  --radio-l: 22px;
-  --radio-xl: 30px;
-  --radio-pildora: 999px;
-  --font-titulares: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-interfaz: "Manrope", system-ui, sans-serif;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fronda Expansiva · Rías Baixas</title>
+  <link rel="apple-touch-icon" href="logo fronda 4-02.png" />
+  <link rel="icon" type="image/png" href="logo fronda 4-02.png" />
 
-.fr, .fr * { box-sizing: border-box; }
-.fr {
-  --_texto: var(--texto);
-  --_titulo: var(--texto-titulo);
-  --_suave: var(--texto-suave);
-  --_contorno: var(--velvet-900);
-  --_foco: var(--velvet-900);
-  --_glow: var(--glow-accion-claro);
-  --_glow-fuerte: var(--glow-accion-claro-fuerte);
-  background: var(--fondo);
-  color: var(--_texto);
-  font: 500 16px/26px var(--font-interfaz);
-  -webkit-font-smoothing: antialiased;
-}
-.fr-oscuro {
-  --_texto: var(--texto-inverso);
-  --_titulo: var(--texto-inverso);
-  --_suave: var(--texto-inverso-suave);
-  --_contorno: var(--crema-100);
-  --_foco: var(--lima-400);
-  --_glow: var(--glow-accion);
-  --_glow-fuerte: var(--glow-accion-fuerte);
-  background: var(--fondo-oscuro);
-  color: var(--_texto);
-}
-.fr-claro {
-  --_texto: var(--texto);
-  --_titulo: var(--texto-titulo);
-  --_suave: var(--texto-suave);
-  --_contorno: var(--velvet-900);
-  --_foco: var(--velvet-900);
-  --_glow: var(--glow-accion-claro);
-  --_glow-fuerte: var(--glow-accion-claro-fuerte);
-  color: var(--_texto);
-}
-.fr h1, .fr h2, .fr h3, .fr p, .fr dl, .fr dd { margin: 0; padding: 0; }
-.fr img { display: block; }
-.fr a { color: inherit; text-decoration: none; }
-.fr button { font-family: inherit; }
-.fr :focus-visible { outline: 3px solid var(--_foco); outline-offset: 3px; }
+  <!-- Google Fonts: Bricolage Grotesque + Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-.fr-titulo-1 { font: 800 32px/36px var(--font-titulares); letter-spacing: -.02em; color: var(--_titulo); }
-.fr-titulo-2 { font: 800 26px/30px var(--font-titulares); letter-spacing: -.015em; color: var(--_titulo); }
-.fr-titulo-3 { font: 700 20px/24px var(--font-titulares); color: var(--_titulo); }
-.fr-dato { font: 600 14px/20px var(--font-interfaz); color: var(--_suave); }
-.fr-enlace { font-weight: 700; color: var(--_titulo) !important; text-decoration: underline !important; text-decoration-color: var(--magenta-500) !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; }
-.fr-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-.fr-i { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.fr-i--s { width: 16px; height: 16px; }
-.fr-i--l { width: 24px; height: 24px; }
+  <style>
+    :root {
+      --fronda-purple: #3F0257;
+      --fronda-purple-dark: #250033;
+      --fronda-magenta: #E5007F;
+      --fronda-magenta-dark: #B80066;
+      --fronda-teal: #006B70;
+      --fronda-aqua: #05C2C7;
+      --fronda-lime: #CCFF02;
+      --fronda-paper: #F3EFE6;
+      --fronda-cream: #FBEFE3;
+      --fronda-ink: #211827;
+      --fronda-white: #FFFFFF;
 
-.fr .fr-boton {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 12px 24px;
-  border: 2px solid transparent; border-radius: var(--radio-pildora);
-  background: transparent; color: var(--_titulo);
-  font: 700 16px/20px var(--font-interfaz); text-align: center;
-  cursor: pointer;
-  transition: box-shadow .18s ease, background-color .18s ease, transform .1s ease;
-}
-.fr .fr-boton--ancho { width: 100%; }
-.fr .fr-boton--compacto { min-height: 44px; padding: 10px 16px; font-size: 14px; }
-.fr .fr-boton--principal { background: var(--accion); border-color: var(--accion-borde); color: var(--blanco); box-shadow: var(--_glow); }
-.fr .fr-boton--principal:hover, .fr .fr-boton--principal:focus-visible { box-shadow: var(--_glow-fuerte); }
-.fr .fr-boton--principal:active { background: var(--accion-presionada); border-color: var(--magenta-300); box-shadow: none; transform: scale(.98); }
-.fr .fr-boton--icono { width: 44px; min-height: 44px; padding: 0; border-color: transparent; }
-.fr .fr-boton--icono:hover { background: rgba(255,122,194,.2); }
-.fr .fr-boton:disabled { background: transparent; border: 2px dashed var(--_suave); color: var(--_suave); box-shadow: none; cursor: not-allowed; transform: none; }
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --glow-magenta: 0 8px 22px rgba(229, 0, 127, 0.34);
+      --card-shadow: 0 8px 24px rgba(63, 2, 87, 0.08);
+    }
 
-.fr .fr-filtro {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--_contorno); border-radius: var(--radio-pildora);
-  background: transparent; color: var(--_titulo); font: 700 14px/20px var(--font-interfaz); white-space: nowrap; cursor: pointer;
-  transition: background-color .18s ease;
-}
-.fr .fr-filtro:hover { background: rgba(255,122,194,.18); }
-.fr .fr-filtro[aria-pressed="true"], .fr .fr-filtro.es-activo { background: var(--seleccion); border-color: var(--velvet-900); color: var(--sobre-seleccion); }
-.fr .fr-filtro:disabled { border-style: dashed; border-color: var(--_suave); color: var(--_suave); cursor: not-allowed; }
-.fr .fr-filtro__n { font-weight: 500; opacity: .85; }
-.fr-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--fronda-paper);
+      color: var(--fronda-ink);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
 
-.fr-vista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--radio-pildora); background: var(--crema-300); }
-.fr-oscuro .fr-vista { background: var(--velvet-800); }
-.fr .fr-vista > * { display: grid; place-items: center; min-height: 44px; border: 0; border-radius: var(--radio-pildora); background: transparent; color: var(--_titulo); font: 700 16px/20px var(--font-interfaz); cursor: pointer; }
-.fr .fr-vista > [aria-pressed="true"], .fr .fr-vista > [aria-current="true"] { background: var(--seleccion); color: var(--sobre-seleccion); font-weight: 800; }
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--fronda-paper);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
 
-.fr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.fr-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 5px 12px 5px 9px; border: 1.5px solid transparent; border-radius: var(--radio-pildora); font: 700 13px/16px var(--font-interfaz); color: var(--velvet-900); white-space: nowrap; }
-.fr-chip .fr-i { width: 16px; height: 16px; }
-.fr-chip--estado { border-radius: var(--radio-s); border-color: transparent; background: var(--crema-300); color: var(--velvet-900); }
+    /* Pincelada Lima ácido */
+    .brush-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border-radius: 10px 22px 9px 18px;
+      display: inline-block;
+      transform: rotate(-1.3deg);
+      box-shadow: 0 4px 12px rgba(63, 2, 87, 0.14);
+    }
+    .brush-lime.alt {
+      transform: rotate(0.8deg);
+      border-radius: 18px 10px 16px 8px;
+    }
 
-.fr-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.fr .fr-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 0; border: 2px solid transparent; border-radius: 14px; background: transparent; color: var(--_suave); font: 800 20px/24px var(--font-interfaz); cursor: default; }
-.fr-dia small { font: 600 13px/16px var(--font-interfaz); }
-.fr-dia i { width: 7px; height: 7px; border-radius: 50%; background: transparent; }
-.fr .fr-dia.con-eventos { color: var(--_titulo); cursor: pointer; }
-.fr .fr-dia.con-eventos i { background: var(--magenta-500); box-shadow: 0 0 0 1.5px rgba(255,194,226,.55); }
-.fr .fr-dia[aria-pressed="true"] { border: 0; background: linear-gradient(180deg, #DDFF52, var(--lima-400) 60%); color: var(--sobre-seleccion); box-shadow: 0 6px 14px rgba(24,0,33,.28), inset 0 0 0 1.5px var(--velvet-900); }
-.fr .fr-dia[aria-pressed="true"] i { background: var(--velvet-900); box-shadow: none; }
-.fr-mes .fr-dia { min-height: 52px; gap: 3px; font-size: 16px; line-height: 20px; }
-.fr .fr-mes .fr-dia[aria-pressed="true"] { justify-self: center; width: 46px; }
-.fr-mes__cab { text-align: center; font: 600 13px/24px var(--font-interfaz); color: var(--_suave); }
-.fr-periodo { display: flex; align-items: center; justify-content: space-between; }
+    /* Botón principal Magenta pincelada */
+    .btn-magenta {
+      background: var(--fronda-magenta);
+      color: var(--fronda-white);
+      font-weight: 800;
+      border-radius: 18px 26px 14px 22px;
+      box-shadow: var(--glow-magenta);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-magenta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-.fr-ficha { border-radius: var(--radio-l); overflow: hidden; background: var(--superficie-sobre-oscuro); color: var(--texto); }
-.fr-ficha__cuerpo { display: flex; flex-direction: column; gap: 22px; padding: 24px 20px 28px; }
-.fr-datos { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 22px 16px; padding-top: 24px !important; border-top: 1.5px solid var(--linea); }
-.fr-datos dt { grid-column: 1; color: var(--info); padding-top: 1px; }
-.fr-datos dd { grid-column: 2; font: 600 16px/24px var(--font-interfaz); color: var(--texto); }
-.fr-datos dd span { display: block; margin-bottom: 2px; font: 600 13px/18px var(--font-interfaz); color: var(--texto-suave); }
+    /* Botones orgánicos del Inicio */
+    .btn-home-nav {
+      background: rgba(243, 239, 230, 0.96);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      border-radius: 22px 26px 18px 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(63, 2, 87, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-home-nav:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.26); }
+    .btn-home-nav.primary-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border-color: rgba(63, 2, 87, 0.12);
+    }
 
-.fr-velo { position: absolute; inset: 0; background: rgba(37,0,51,.72); z-index: 20; }
-.fr-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; display: flex; flex-direction: column; gap: 22px; padding: 12px 20px 24px; border-radius: var(--radio-xl) var(--radio-xl) 0 0; background: var(--fondo); box-shadow: var(--elevacion-panel); }
-.fr-panel::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 9px; background: var(--velvet-200); }
-.fr-panel__cab { display: flex; align-items: center; justify-content: space-between; }
+    /* Pills de navegación escritorio */
+    .desk-nav-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.86);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .desk-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .desk-nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
 
-.fr-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 12px 8px 20px; background: var(--superficie-nav); color: var(--blanco); }
-.fr-marca { display: flex; align-items: center; gap: 10px; font: 800 18px/18px var(--font-titulares); color: var(--blanco); }
-.fr-marca img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; }
-.fr-marca span span { display: block; font-weight: 400; }
+    /* Selector Mes / Semana / Lista */
+    .view-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fronda-purple);
+      background: #fff;
+      border: 1.5px solid rgba(63, 2, 87, 0.14);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .view-pill.active {
+      background: var(--fronda-magenta);
+      color: #fff;
+      border-color: var(--fronda-magenta);
+      box-shadow: var(--glow-magenta);
+    }
 
-.fr-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 10px; background: var(--superficie-nav); }
-.fr .fr-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; border-radius: var(--radio-l); color: var(--blanco); font: 600 13px/16px var(--font-interfaz); }
-.fr .fr-nav a[aria-current="page"] { background: var(--seleccion); color: var(--sobre-seleccion); font-weight: 800; }
-.fr .fr-nav :focus-visible { outline-color: var(--lima-400); }
-.fr-oscuro .fr-cabecera, .fr-oscuro .fr-nav { background: var(--fondo-oscuro); }
+    /* Chips de categoría (Design System Fronda) */
+    .chip-aprender { background: #B56BFF; color: #250033; }
+    .chip-explorar { background: #FF7A1A; color: #250033; }
+    .chip-cuidar { background: #05C2C7; color: #250033; }
+    .chip-celebrar { background: #FFC400; color: #250033; }
 
-.fr-portada { position: relative; clip-path: inset(0 0 2px 0); isolation: isolate; overflow: hidden; background: linear-gradient(160deg, var(--velvet-950) 0%, var(--turquesa-700) 100%); color: var(--blanco); }
-.fr-portada__foto { position: absolute; inset: 0; width: 100%; height: calc(100% - 6px); object-fit: cover; z-index: -3; }
-.fr-portada::before { content: ""; position: absolute; inset: 0 0 6px; z-index: -2; background: linear-gradient(180deg, rgba(37,0,51,.8) 0%, rgba(37,0,51,.7) 62px, rgba(37,0,51,.28) 120px, rgba(63,2,87,.1) 220px, rgba(63,2,87,0) 290px); }
-.fr-portada__titular { font: 800 40px/46px var(--font-titulares); letter-spacing: -.02em; color: var(--blanco); text-wrap: balance; }
-.fr-portada__lugar { display: block; margin-top: 8px; font: 700 20px/24px var(--font-titulares); color: var(--lima-400); }
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cal-day:hover { background: rgba(63, 2, 87, 0.06); }
+    .cal-day.selected {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(63, 2, 87, 0.14);
+    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
 
-.fr .v { position: relative; display: flex; width: 100%; padding: 18px; border-radius: var(--radio-l); background: var(--superficie); color: var(--texto); }
-.fr-oscuro .v { background: var(--superficie-sobre-oscuro); }
-.v__cuerpo { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.v__antes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font: 700 14px/20px var(--font-interfaz); color: var(--texto-titulo); }
-.v__lugar { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; font: 600 14px/20px var(--font-interfaz); color: var(--texto); }
-.v__lugar .fr-i { margin-top: 2px; color: var(--texto-suave); }
-.v__lugar small { font: 600 13px/20px var(--font-interfaz); color: var(--texto-suave); }
-.v__antes:not(:has(.fr-chip)) { display: none; }
-.v__titulo { font: 700 20px/24px var(--font-titulares); color: var(--texto-titulo); text-wrap: balance; margin-bottom: 6px; }
-.v__fecha, .v__org { font: 600 14px/20px var(--font-interfaz); color: var(--texto-suave); }
-.v__fecha { margin-bottom: 2px; }
-.v__org { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
-.v__org .fr-i { margin-top: 2px; color: var(--texto-suave); }
-.v__org b { font-weight: 600; color: var(--texto-suave); }
-.fr .v--fecha { padding: 14px; gap: 16px; }
-.v__dia { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 76px; border-radius: var(--radio-m); background: var(--velvet-900); color: var(--blanco); font: 700 13px/16px var(--font-interfaz); }
-.v__dia strong { font: 800 40px/44px var(--font-titulares); letter-spacing: -.02em; }
-.v--fecha .v__cuerpo { padding: 4px 2px 6px 0; }
-.v--fecha .v__titulo { font-size: 19px; line-height: 23px; }
-.v__dia--hora strong { font-size: 26px; line-height: 32px; }
+    .tab-content {
+      display: none;
+      padding-bottom: 92px;
+    }
+    .tab-content.active { display: block; }
+    @media (min-width: 1024px) {
+      .tab-content { padding-bottom: 48px; }
+    }
 
-.fr-chip--aprender { background: #CDB5FF; }
-.fr-chip--explorar { background: #FF7AC2; }
-.fr-chip--cuidar { background: #3FD6E2; }
-.fr-chip--celebrar { background: #FFD23F; }
-.fr-chip--publico { background: transparent; border-color: var(--velvet-900); color: var(--velvet-900); }
+    #map {
+      height: 44vh;
+      width: 100%;
+      z-index: 1;
+    }
+    @media (min-width: 1024px) {
+      #map {
+        height: calc(100dvh - 110px);
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+      }
+    }
 
-.filtros-fila { position: relative; flex: none; margin: 0 -20px; }
-.filtros-fila .fr-filtros { flex-wrap: nowrap; gap: 8px; margin: -6px 0; padding: 6px 48px 6px 20px; overflow-x: auto; scrollbar-width: none; scroll-padding: 0 48px 0 20px; }
-.filtros-fila .fr-filtros::-webkit-scrollbar { display: none; }
-.fr .filtros-fila .fr-filtro { flex: none; padding: 8px 12px 8px 16px; }
-.fr .filtros-mas { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: flex-end; width: 44px; padding: 0 6px 0 0; border: 0; background: linear-gradient(90deg, transparent, var(--fondo-oscuro) 45%); color: var(--blanco); cursor: pointer; }
-.fr .filtros-fila[data-al-final] .filtros-mas { visibility: hidden; }
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 22px 10px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(63, 2, 87, 0.14);
+      break-inside: avoid;
+      transition: transform 0.2s ease;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
 
-.pincelada { padding: 0 14px 0 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 44' preserveAspectRatio='none'%3E%3Cpath fill='%233C014E' stroke='%233C014E' stroke-width='1.5' stroke-linejoin='round' d='M6 8C40 2 90 5 140 3S250 1 291 4L285 8 298 11 289 16 299 21 291 26 297 31 286 35 292 39C240 42 180 39 120 42S40 43 8 40L13 35 2 31 8 25 1 19 7 14Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.dia-grupo { flex: none; display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
-.dia-grupo + .dia-grupo { margin-top: 28px; }
-.dia-grupo__cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+    /* Footer móvil */
+    .footer-nav {
+      background: var(--fronda-purple);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 28px rgba(63, 2, 87, 0.24);
+    }
+    .nav-btn {
+      color: rgba(255, 255, 255, 0.78);
+      padding: 7px 14px;
+      border-radius: 16px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
 
-.fr-i-casa { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z'/%3E%3C/svg%3E"); }
-.fr-i-calendario { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z'/%3E%3C/svg%3E"); }
-.fr-i-pin { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z'/%3E%3C/svg%3E"); }
-.fr-i-gente { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z'/%3E%3C/svg%3E"); }
-.fr-i-salida { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216.06,192v12A36,36,0,0,1,144,204V192a8,8,0,0,1,8-8h56A8,8,0,0,1,216.06,192ZM104,160h-56a8,8,0,0,0-8,8v12A36,36,0,0,0,112,180V168A8,8,0,0,0,104,160ZM76,16C64.36,16,53.07,26.31,44.2,45c-13.93,29.38-18.56,73,.29,96a8,8,0,0,0,6.2,2.93h50.55a8,8,0,0,0,6.2-2.93c18.85-23,14.22-66.65.29-96C98.85,26.31,87.57,16,76,16Zm78.8,152h50.55a8,8,0,0,0,6.2-2.93c18.85-23,14.22-66.65.29-96C202.93,50.31,191.64,40,180,40s-22.89,10.31-31.77,29c-13.93,29.38-18.56,73,.29,96A8,8,0,0,0,154.76,168Z'/%3E%3C/svg%3E"); }
-.fr-i-charla { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M80,128V64a48,48,0,0,1,96,0v64a48,48,0,0,1-96,0Zm128,0a8,8,0,0,0-16,0,64,64,0,0,1-128,0,8,8,0,0,0-16,0,80.11,80.11,0,0,0,72,79.6V240a8,8,0,0,0,16,0V207.6A80.11,80.11,0,0,0,208,128Z'/%3E%3C/svg%3E"); }
-.fr-i-taller { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,32,32a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112Zm-89,2.33L140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z'/%3E%3C/svg%3E"); }
-.fr-i-voluntariado { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56Zm-10.9,27.15-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z'/%3E%3C/svg%3E"); }
-.fr-i-ciencia { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232,216a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16H181.25A72,72,0,0,0,144,80.46V136a16,16,0,0,1-16,16H80a16,16,0,0,1-16-16V32A16,16,0,0,1,80,16h48a16,16,0,0,1,16,16V64.37A88.05,88.05,0,0,1,203.94,208H224A8,8,0,0,1,232,216Zm-96-32a8,8,0,0,0,0-16H72a8,8,0,0,0,0,16Z'/%3E%3C/svg%3E"); }
-.fr-i-festival { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07L164.57,71,136.44,54.72ZM77.55,70.27l28.12,16.24-59.6,15.73-6-22.08Z'/%3E%3C/svg%3E"); }
-.fr-i-visita { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208ZM16.3,98.18a8,8,0,0,1,3.51-9l104-64a8,8,0,0,1,8.38,0l104,64A8,8,0,0,1,232,104H208v64h16a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H48V104H24A8,8,0,0,1,16.3,98.18ZM144,160a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Zm-48,0a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Z'/%3E%3C/svg%3E"); }
-.fr-i-ticket { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Z'/%3E%3C/svg%3E"); }
-.fr-i-duracion { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.08,16.08,0,0,0,6.41,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16,16,0,0,0-6.36-12.77L141.26,128l52.38-39.59A16.05,16.05,0,0,0,200,75.64Z'/%3E%3C/svg%3E"); }
-.fr-i-publico { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z'/%3E%3C/svg%3E"); }
-.fr-i-menu { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z'/%3E%3C/svg%3E"); }
-.fr-i-mareas { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M225.24,174.74a12,12,0,0,1-1.58,16.89C205.49,206.71,189.06,212,174.15,212c-19.76,0-36.86-9.29-51.88-17.44-25.06-13.62-44.86-24.37-74.61.3a12,12,0,1,1-15.32-18.48c42.25-35,75-17.23,101.39-2.92,25.06,13.61,44.86,24.37,74.61-.3A12,12,0,0,1,225.24,174.74Zm-16.9-57.59c-29.75,24.67-49.55,13.91-74.61.3-26.35-14.3-59.14-32.11-101.39,2.92a12,12,0,0,0,15.32,18.48c29.75-24.67,49.55-13.92,74.61-.3,15,8.15,32.12,17.44,51.88,17.44,14.91,0,31.34-5.29,49.51-20.36a12,12,0,0,0-15.32-18.48ZM47.66,82.84c29.75-24.67,49.55-13.92,74.61-.3,15,8.15,32.12,17.44,51.88,17.44,14.91,0,31.34-5.29,49.51-20.36a12,12,0,0,0-15.32-18.48c-29.75,24.67-49.55,13.92-74.61.3-26.35-14.3-59.14-32.11-101.39,2.93A12,12,0,1,0,47.66,82.84Z'/%3E%3C/svg%3E"); }
-.fr-i-izq { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z'/%3E%3C/svg%3E"); }
-.fr-i-der { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z'/%3E%3C/svg%3E"); }
-.fr-i-abajo { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E"); }
-.fr-i-cerrar { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z'/%3E%3C/svg%3E"); }
-.fr-i-ok { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E"); }
-.fr-i-flecha { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z'/%3E%3C/svg%3E"); }
-.fr-i-euro { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M192.94,189.66a12,12,0,0,1-.94,17A84,84,0,0,1,53.55,160H40a12,12,0,0,1,0-24H52V120H40a12,12,0,0,1,0-24H53.55A84,84,0,0,1,192,49.39a12,12,0,0,1-16,17.89A60,60,0,0,0,78.18,96H136a12,12,0,0,1,0,24H76v16h44a12,12,0,0,1,0,24H78.18A60,60,0,0,0,176,188.72,12,12,0,0,1,192.94,189.66Z'/%3E%3C/svg%3E"); }
-.fr-i-limpieza { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M100,208a12,12,0,0,1-12,12H40a28,28,0,0,1-24.23-42l29.45-50.88-4.76,1.27a12,12,0,1,1-6.2-23.18l32.77-8.77a12,12,0,0,1,14.69,8.48l8.79,32.77a12,12,0,1,1-23.17,6.22L66.08,139l-29.5,51A4,4,0,0,0,40,196H88A12,12,0,0,1,100,208ZM128,36a3.87,3.87,0,0,1,3.46,2l29.45,50.87-4.75-1.27A12,12,0,1,0,150,110.78l32.77,8.79a12,12,0,0,0,14.69-8.48L206.2,78.3A12,12,0,1,0,183,72.08l-1.31,4.86L152.23,26a28,28,0,0,0-48.46,0L80.61,66a12,12,0,1,0,20.77,12l23.16-40A3.87,3.87,0,0,1,128,36ZM240.19,178l-23.14-40a12,12,0,1,0-20.77,12l23.14,40a4,4,0,0,1-3.46,6H157l3.51-3.51a12,12,0,1,0-17-17l-24,24a12,12,0,0,0,0,17l24,24a12,12,0,1,0,17-17L157,220h59a28,28,0,0,0,24.23-42Z'/%3E%3C/svg%3E"); }
-.fr-i-revista { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill-rule='evenodd' d='M56 32H200A24 24 0 0 1 224 56V200A24 24 0 0 1 200 224H56A24 24 0 0 1 32 200V56A24 24 0 0 1 56 32ZM104 94V162A8 8 0 0 0 116 169L174 135A8 8 0 0 0 174 121L116 87A8 8 0 0 0 104 94Z'/%3E%3C/svg%3E"); }
-.fr-i-organiza { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.5 3.2 12 6.5H6a4.5 4.5 0 0 0 0 9h1l1.2 4.6a1.2 1.2 0 0 0 1.2.9h1.4a1.2 1.2 0 0 0 1.2-1.5l-1-4h1l7.5 3.3a1 1 0 0 0 1.4-.9V4.1a1 1 0 0 0-1.4-.9Z'/%3E%3C/svg%3E"); }
+    .bitacora-hero {
+      background:
+        linear-gradient(135deg, rgba(63, 2, 87, 0.76) 0%, rgba(0, 107, 112, 0.60) 100%),
+        url('Diario-vigo.jpeg') center/cover no-repeat;
+    }
 
-.punto { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; color: inherit; }
-.fr .fr-filtro.tipo--solido { padding: 8px 14px 8px 11px; gap: 6px; }
-.grupos { display: flex; flex-direction: column; gap: 16px; }
-.grupos > div + div { border-top: 1.5px solid var(--linea); padding-top: 12px; }
-.fr .grupo__cab { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--texto-titulo); font: 700 20px/24px var(--font-titulares); text-align: left; cursor: pointer; }
-.grupo__todo { display: flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-interfaz); color: var(--texto-suave); }
-.grupo__caja { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--velvet-900); border-radius: 7px; color: transparent; }
-.grupo__cab[aria-pressed="true"] .grupo__caja { background: var(--seleccion); color: var(--velvet-900); }
-.grupo__cab[aria-pressed="mixed"] .grupo__caja { background: linear-gradient(var(--velvet-900), var(--velvet-900)) center / 12px 3px no-repeat, var(--seleccion); }
-.fr .grupo__cab:disabled { color: var(--texto-suave); cursor: not-allowed; }
-.grupo__cab:disabled .grupo__caja { border-style: dashed; border-color: var(--texto-suave); }
-.filtrar__n { display: grid; place-items: center; min-width: 22px; height: 22px; border: 1.5px solid var(--velvet-900); border-radius: var(--radio-pildora); background: var(--seleccion); font: 700 13px/16px var(--font-interfaz); }
-.fr .fr-filtro.es-activo { padding-left: 12px; padding-right: 10px; }
-.fr-filtro.es-activo .filtrar__n { background: var(--velvet-900); color: var(--blanco); }
-.fr .fr-enlace.borrar-filtros { flex: none; padding: 10px 8px; white-space: nowrap; text-decoration-color: currentColor !important; }
-.fr .fr-enlace.borrar-filtros:disabled { border-color: transparent; color: var(--_suave) !important; font-weight: 600; text-decoration: none !important; }
-.panel__pie { display: flex; align-items: center; gap: 8px; }
-.fr .panel__pie .fr-boton--principal { flex: 1; width: auto; min-width: 0; }
-.fr .fr-nav button:not([aria-current="page"]) { background: transparent; color: var(--blanco); font-weight: 600; }
-.fr .fr-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 0; border: 0; border-radius: var(--radio-l); background: var(--seleccion); color: var(--sobre-seleccion); font: 800 13px/16px var(--font-interfaz); cursor: pointer; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.caja { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--blanco); color: var(--texto-titulo); }
-.caja--hora { grid-column: 1 / -1; padding: 18px 18px 20px; background: var(--lima-400); }
-.fr .caja--hora strong { margin: 4px 0 2px; font: 800 38px/42px var(--font-titulares); letter-spacing: -.03em; color: var(--texto-titulo); }
-.fr .caja--hora strong.caja__texto { font-size: 26px; line-height: 30px; letter-spacing: -.015em; }
-.fr .caja--hora .alt-et, .fr .caja--hora .alt-sub { display: block; font: 600 13px/18px var(--font-interfaz); color: var(--velvet-900); }
-.chips-dato { grid-column: 1 / -1; gap: 4px; margin-top: -10px; }
-.chips-dato .fr-chip { gap: 4px; padding: 5px 7px 5px 6px; }
-.chips-dato .fr-chip .fr-i { width: 14px; height: 14px; }
-.fr .chips-detalle { grid-column: 1 / -1; margin-top: -14px; font: 600 14px/20px var(--font-interfaz); color: var(--texto-suave); }
-.fr .fr-datos.datos-lila { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
-.fr .datos-lila dt { display: grid; place-items: center; align-self: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--velvet-900); color: var(--lima-400); }
-.fr .datos-lila dt .fr-i { width: 28px; height: 28px; }
-.fr .datos-lila dd { align-self: center; }
-
-.trazo__fecha { margin: 0 -6px; padding: 15px 24px 16px; border-radius: 16px; background: var(--velvet-900); color: var(--blanco); font: 800 26px/30px var(--font-titulares); letter-spacing: -.015em; text-wrap: balance; }
-.trazo__linea { display: block; width: 210px; height: 11px; margin-top: 6px; background: var(--lima-400); border-radius: 999px; }
-.fr .trazo__ins { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: var(--velvet-900); color: var(--lima-400); }
-.fr .trazo__ins .alt-et { display: block; font: 600 13px/18px var(--font-interfaz); color: var(--blanco); }
-.fr .trazo__ins strong { display: block; margin: 2px 0; color: var(--lima-400); font: 700 20px/24px var(--font-titulares); }
-.fr .trazo__nota { display: block; font: 600 14px/20px var(--font-interfaz); color: var(--blanco); }
-.fr .fr-ficha .trazo__ins u, .fr .fr-ficha .trazo__ins a { display: flex; align-items: center; width: fit-content; min-height: 44px; font: 700 14px/22px var(--font-interfaz); color: var(--blanco); text-decoration: underline 2px var(--lima-400); text-underline-offset: 4px; }
-
-.duo__trazo { display: block; width: 190px; height: 10px; margin-top: 4px; background: var(--lima-400); border-radius: 999px; }
-.duo__calma { padding: 24px 20px; border-radius: var(--radio-l); background: var(--magenta-500); color: var(--blanco); }
-.fr .duo__calma h3 { font: 800 32px/34px var(--font-titulares); letter-spacing: -.02em; color: var(--lima-400); }
-.duo__calma p { margin-top: 10px !important; font: 700 16px/22px var(--font-interfaz); }
-
-.tono-vivo:not(.tono-vivo .tono-vivo) {
-  --velvet-950: #250033; --velvet-900: #3C014E; --velvet-800: #6A0F9A; --velvet-500: #6A0F9A; --velvet-200: #D9A6FF;
-  --crema-100: #FBEFE3; --blanco: #FAF8F6; --texto-inverso: #FAF8F6; --crema-50: #FAF8F6; --crema-300: #D9A6FF;
-  --turquesa-700: #026B7E; --turquesa-300: #05C2C7; --lima-400: #D8FB02; --magenta-300: #FF5FB3;
-  --fondo: #FBEFE3; --superficie: #FAF8F6; --superficie-sobre-oscuro: #FBEFE3; --superficie-nav: #3C014E;
-  --seleccion: #D8FB02; --sobre-seleccion: #3C014E; --info: #026B7E; --texto-titulo: #3C014E;
-  --texto-suave: #6A0F9A; --texto-inverso-suave: #D9A6FF; --linea: #D9A6FF; --accion-borde: #FF8CC8;
-}
-.tono-vivo .fr-boton--principal, .tono-vivo .duo__calma { --blanco: #FFFFFF; }
-.tono-vivo .fr-chip--aprender { background: #B56BFF; }
-.tono-vivo .fr-chip--explorar { background: #FF7A1A; }
-.tono-vivo .fr-chip--cuidar { background: #05C2C7; }
-.tono-vivo .fr-chip--celebrar { background: #FFC400; }
-.tono-vivo .fr-chip--estado { border-radius: var(--radio-s); background: var(--velvet-900); color: var(--blanco); }
-.tono-vivo .fr .fr-dia[aria-pressed="true"] { background: var(--lima-400); }
-.tono-vivo .caja { background: var(--blanco); }
-.tono-vivo .caja--hora { background: #05C2C7; }
-.tono-vivo .fr .caja--hora .alt-et, .tono-vivo .fr .caja--hora .alt-sub { color: var(--velvet-900); }
-.tono-vivo .fr .v__dia strong { color: var(--lima-400); }
-.tono-vivo .fr .fr-boton--principal .fr-i, .tono-vivo .fr-chip--estado .fr-i { color: var(--lima-400); }
-
-html, body { height: 100%; margin: 0; background: #250033; }
-#app { height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; }
-.pantalla { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
-.pantalla > .contenido { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.pantalla > .contenido::-webkit-scrollbar { display: none; }
-.pantalla > .fr-nav { flex: none; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-.fr h2:focus { outline: none; }
-
-.inicio__cab { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 0 20px; }
-.inicio__acciones { display: flex; align-items: center; gap: 2px; }
-.fr .inicio__acciones .fr-filtro { background: #3C014E; border-color: #FBEFE3; color: #FAF8F6; }
-.fr .fr-boton--icono.sobre-violeta { color: #FAF8F6; }
-.inicio__texto { position: absolute; left: 10px; right: 10px; top: 80px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.fr .inicio__texto h1 { margin: 0; font-size: clamp(32px, 10.2vw, 40px); line-height: 1.15; }
-.fr .inicio__texto p { margin: 0 0 0 6px; padding: 3px 18px 4px 14px; font-size: 20px; line-height: 24px; transform: rotate(-2deg); }
-.inicio__semana { padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
-.inicio__semana .fr-boton--principal { margin-top: 6px; }
-.ola-doble { position: absolute; left: 0; bottom: 0; width: 100%; height: 46px; }
-
-.cabecera__titulo { display: flex; align-items: center; gap: 10px; }
-.cabecera__titulo img { width: 38px; height: 38px; object-fit: cover; border-radius: 10px; }
-.fr .cabecera__titulo h1 { color: #FAF8F6; }
-.calendario { padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 16px; }
-.calendario > * { flex: none; }
-.fr button.v { width: 100%; border: 0; text-align: left; cursor: pointer; }
-.v__horario { white-space: pre-line; }
-.ficha__titulo { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.fr .ficha__titulo h2 { font-size: 26px; line-height: 30px; }
-.fr .fr-boton.ficha__volver { align-self: flex-start; margin: -8px 0 -6px -8px; padding: 10px 14px 10px 6px; }
-</style>
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      body, .app-shell { background: var(--fronda-paper); }
+      .tab-content { padding-bottom: 0; }
+    }
+  </style>
 </head>
 <body>
-<div id="app" class="tono-vivo"></div>
-<noscript>Activa JavaScript para ver el calendario de Fronda.</noscript>
+
+<div class="app-shell">
+
+  <!-- CABECERA DE ESCRITORIO -->
+  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30 no-print"
+          style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
+    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left">
+      <img src="logo fronda 4-02.png" alt="Fronda" class="w-10 h-10 object-contain bg-white rounded-full p-1 drop-shadow" />
+      <div class="leading-none">
+        <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
+        <span class="font-display font-semibold text-xs tracking-widest text-white/85 block">EXPANSIVA</span>
+      </div>
+    </button>
+
+    <nav class="flex items-center gap-2">
+      <button onclick="irATab('inicio')" id="dnav-inicio" class="desk-nav-btn active">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button onclick="irATab('calendario')" id="dnav-calendario" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendario
+      </button>
+      <button onclick="irATab('ecoguia')" id="dnav-ecoguia" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Ecoguía
+      </button>
+      <button onclick="irATab('bitacora')" id="dnav-bitacora" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        Bitácora
+      </button>
+      <button onclick="irAMareas()"
+              class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer">
+        🌊 Mareas hoy
+      </button>
+    </nav>
+  </header>
+
+  <!-- 1. INICIO -->
+  <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
+           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
+
+      <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+        <div class="flex items-center justify-between lg:hidden">
+          <div class="flex items-center gap-2.5">
+            <img src="logo fronda 4-02.png" alt="Fronda Expansiva" class="w-12 h-12 object-contain bg-white rounded-full p-1 drop-shadow-lg" />
+            <div class="leading-none text-white">
+              <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
+              <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
+            </div>
+          </div>
+          <button onclick="irAMareas()"
+                  class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm cursor-pointer">
+            🌊 Mareas hoy
+          </button>
+        </div>
+
+        <div class="space-y-2.5 my-4 lg:my-0">
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            EXPLORA, PARTICIPA
+          </div><br/>
+          <div class="brush-lime alt px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            Y CONECTA CON LA
+          </div><br/>
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            RÍA DE VIGO
+          </div>
+          <div class="pt-3 flex flex-wrap items-center gap-2.5">
+            <div id="clima-home" class="inline-flex items-center gap-2 text-xs lg:text-sm font-bold text-white bg-black/35 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
+              Cargando clima en Vigo...
+            </div>
+            <span class="hidden lg:inline-flex items-center text-xs font-bold px-3 py-1.5 rounded-full text-[#3F0257]" style="background:var(--fronda-lime);">
+              Libre y gratis
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-3 w-full max-w-md lg:ml-auto">
+        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Calendario de actividades
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Ecoguía y fauna
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Bitácora
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CALENDARIO (Ejes Aprender, Explorar, Cuidar, Celebrar + Actividades enero 2027 + Ría) -->
+  <section id="tab-calendario" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2 class="text-xl font-extrabold">Calendario</h2>
+      </div>
+      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Enero 2027 · Galicia</span>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario de actividades</h2>
+          <p class="hidden lg:block text-sm opacity-75">Aprender, Explorar, Cuidar y Celebrar en la Ría de Vigo y Galicia.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="view-pill" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
+          <button class="view-pill active" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
+          <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
+        </div>
+      </div>
+
+      <!-- Filtros por eje del Design System Fronda -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0"
+                style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
+        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">📚 Aprender</button>
+        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🧭 Explorar</button>
+        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🌊 Cuidar</button>
+        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🎉 Celebrar</button>
+      </div>
+
+      <div id="vista-cal-mes" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-black/10" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);">Enero 2027</span>
+            <span class="text-xs font-semibold opacity-60">Galicia · Rías Baixas</span>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold opacity-55 mb-2">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="grid grid-cols-7 gap-y-1 text-center" id="cal-grid"></div>
+        </div>
+        <div class="lg:col-span-6">
+          <h3 class="text-base font-extrabold mb-3" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 4 de enero</h3>
+          <div id="cal-eventos-dia" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="vista-cal-semana" class="space-y-3 max-w-3xl">
+        <p class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Semana del 4 al 10 de enero de 2027</p>
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" id="cal-semana-lista" style="box-shadow: var(--card-shadow);"></div>
+      </div>
+
+      <div id="vista-cal-lista" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- 3. ECOGUÍA (Reemplaza Revista: Mapa OpenStreetMap + Paradas + Sorpréndeme + Video Aldán + Fauna) -->
+  <section id="tab-ecoguia" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2 class="text-xl font-extrabold">Ecoguía</h2>
+      </div>
+      <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
+    </header>
+
+    <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-6 xl:col-span-7 lg:order-2 lg:sticky lg:top-24">
+        <div id="map"></div>
+      </div>
+
+      <div class="lg:col-span-6 xl:col-span-5 lg:order-1 p-4 lg:p-0 space-y-6">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Ecoguía y fauna</h2>
+              <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
+            </div>
+            <button onclick="sorprendeme()"
+                    class="text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer shadow"
+                    style="background:var(--fronda-lime); color:var(--fronda-purple);">
+              🎲 Sorpréndeme
+            </button>
+          </div>
+          <div id="lista-paradas" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase" style="background:#FFD6EC; color:var(--fronda-purple);">Limpieza submarina</span>
+              <h3 class="font-display font-extrabold text-base mt-1" style="color:var(--fronda-purple);">Puerto de Aldán · Cangas</h3>
+            </div>
+          </div>
+          <p class="text-xs opacity-75 leading-relaxed">Resumen de la jornada de limpieza junto a Buceo Rías Baixas: redes, nasas, plásticos y concientización marina.</p>
+          <div class="rounded-2xl overflow-hidden bg-black flex justify-center">
+            <video src="aldan.mp4" controls playsinline preload="metadata" poster="Baiona-04.jpeg" class="w-full max-h-[420px] object-contain"></video>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Flora y fauna probable</h3>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Fotos reales</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3" id="grid-fauna"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BITÁCORA -->
+  <section id="tab-bitacora" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2 class="text-xl font-extrabold">Bitácora</h2>
+      </div>
+      <button onclick="window.print()" class="text-[11px] font-extrabold px-3 py-1 rounded-full"
+              style="background:var(--fronda-lime); color:var(--fronda-purple);">Imprimir</button>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
+      <div class="bitacora-hero rounded-3xl p-6 lg:p-10 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-xl space-y-2">
+          <span class="brush-lime px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider">Mi diario de viaje</span>
+          <h2 class="text-2xl lg:text-4xl font-extrabold leading-tight">Cargá tus fotos e imprimí tu bitácora</h2>
+          <p class="text-xs lg:text-sm text-white/90">Guardá tus recuerdos del recorrido por la Ría de Vigo y llevate tu constancia de participación.</p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2.5 shrink-0">
+          <label class="btn-magenta inline-flex items-center justify-center gap-2 text-xs lg:text-sm px-5 py-3 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Agregar foto
+            <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
+          </label>
+          <button onclick="window.print()" class="hidden lg:inline-flex items-center gap-2 text-xs lg:text-sm font-extrabold px-5 py-3 rounded-full cursor-pointer"
+                  style="background:var(--fronda-lime); color:var(--fronda-purple);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir bitácora
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-bitacora" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"></div>
+
+      <div class="no-print bg-white rounded-3xl p-5 border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--card-shadow);">
+        <div>
+          <h3 class="text-base font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
+          <p class="text-xs opacity-75 mt-0.5">Descargá tu constancia de participación de la salida o limpieza marina.</p>
+        </div>
+        <button onclick="descargarDiploma()" class="px-6 py-3 rounded-2xl text-xs font-extrabold text-white shrink-0 cursor-pointer"
+                style="background:var(--fronda-teal);">
+          Descargar diploma
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: DETALLE DE ACTIVIDAD / PARADA -->
+  <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="relative h-56 shrink-0">
+        <img id="me-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="cerrarModalEvento()"
+                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <div>
+          <h3 id="me-titulo" class="text-2xl font-extrabold leading-tight" style="color:var(--fronda-purple);"></h3>
+          <div id="me-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p><strong>Fecha:</strong> <span id="me-fecha"></span></p>
+          <p><strong>Horario:</strong> <span id="me-hora"></span></p>
+          <p><strong>Lugar:</strong> <span id="me-lugar"></span></p>
+          <p><strong>Acceso:</strong> <span id="me-acceso"></span></p>
+        </div>
+        <p id="me-desc" class="text-xs leading-relaxed opacity-85"></p>
+        <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
+          <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
+        </div>
+        <a id="me-enlace-externo" href="#" target="_blank" rel="noopener"
+           class="hidden w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2"
+           style="border-color:var(--fronda-teal); color:var(--fronda-teal);">
+          Ver información oficial ↗
+        </a>
+        <button id="me-btn-inscribir" onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+          Inscribirme
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMACIÓN -->
+  <div id="modal-confirmacion" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-[400px] rounded-3xl p-6 text-center space-y-4 shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow"
+           style="background:var(--fronda-lime); color:var(--fronda-purple);">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <h3 class="text-2xl font-extrabold" style="color:var(--fronda-purple);">¡Te sumaste!</h3>
+        <p class="text-xs opacity-75 mt-1">Tu inscripción quedó registrada para:</p>
+      </div>
+      <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs text-left space-y-1">
+        <p class="font-extrabold text-sm" style="color:var(--fronda-purple);" id="mc-titulo"></p>
+        <p id="mc-meta" class="opacity-75"></p>
+      </div>
+      <div class="space-y-2">
+        <button onclick="cerrarConfirmacion(); irATab('calendario')" class="btn-magenta w-full py-3 text-xs cursor-pointer">Ver en el calendario</button>
+        <button onclick="cerrarConfirmacion(); irATab('ecoguia')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2 cursor-pointer"
+                style="border-color:var(--fronda-purple); color:var(--fronda-purple);">Explorar otras actividades</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER MÓVIL (Sin Revista -> Ecoguía) -->
+  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40 no-print">
+    <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
+    </button>
+    <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
+    </button>
+    <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      Ecoguía
+    </button>
+    <button onclick="irATab('bitacora')" id="nav-bitacora" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      Bitácora
+    </button>
+  </nav>
+
+</div>
 
 <script>
-const ACTIVIDADES = [
-  {
-    id: 'descubrindo-o-noso-acuario',
-    titulo: 'Descubrindo o noso acuario',
-    descripcion: 'Una visita guiada para conocer los peces, crustáceos y moluscos que viven en el acuario del museo.',
-    tipos: ['Visita'],
-    fecha: '2027-01-02', horaInicio: '11:30', horaFin: '12:15', duracion: '45 minutos',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Museo do Mar de Galicia, avenida da Atlántida, 160, Vigo',
-    organiza: 'Museo do Mar de Galicia',
-    organizadores: [{ nombre: 'Museo do Mar de Galicia', web: 'http://museodomar.xunta.gal/gl' }],
-    publico: 'Familiar', publicoDetalle: 'Desde 5 años',
-    coste: 'De pago', costeDetalle: '5 €', nota: 'Para familias. Gratis para menores de 8 años.',
-    inscripcion: {
-      texto: 'Un día antes, por teléfono', nota: 'Martes a viernes, de 10:00 a 14:00',
-      enlaces: [{ texto: '986 247 750', url: 'tel:+34986247750' }, { texto: 'Información en amovida.gal', url: 'https://amovida.gal/events/descubrindo-o-noso-acuario/' }]
-    }
-  },
-  {
-    id: 'llegada-del-apalpador',
-    titulo: 'Llegada del Apalpador a Carreira',
-    descripcion: 'El carbonero del Courel baja a la aldea. Hay visita guiada, talleres sobre huellas, rastros y árboles, y un apagado de luces al anochecer.',
-    tipos: [],
-    fecha: '2027-01-03', horaInicio: '17:00', horaFin: null, duracion: null,
-    municipio: 'Zas', provincia: 'A Coruña',
-    lugar: 'Local social de Carreira, Zas',
-    organiza: 'Senda Nova',
-    organizadores: [{ nombre: 'Senda Nova', web: 'https://www.sendanova.org/' }],
-    organizaDetalle: ', con el Concello de Zas y la A.V. O Santiaguiño de Carreira',
-    publico: 'Familiar', publicoDetalle: 'Familiar',
-    coste: null, costeDetalle: null,
-    inscripcion: {
-      texto: null,
-      enlaces: [{ texto: 'Información en sendanova.org', url: 'https://www.sendanova.org/noticias/carreira-apaga-a-luz-no-nadal-para-recibir-ao-apalpador' }]
-    }
-  },
-  {
-    id: 'detectives-de-la-playa',
-    titulo: 'Detectives de la playa',
-    descripcion: 'Detectives por un día para interpretar las huellas que dejan las mareas en la playa.',
-    tipos: ['Taller'],
-    fecha: '2027-01-04', horaInicio: '11:00', horaFin: '11:45', duracion: '45 minutos',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Centro de Visitantes de las Illas Atlánticas, Casco Vello, Vigo',
-    organiza: 'Parque Nacional Illas Atlánticas',
-    organizadores: [{ nombre: 'Parque Nacional Illas Atlánticas', web: 'https://illasatlanticas.gal' }],
-    publico: 'Infantil', publicoDetalle: 'De 6 a 12 años',
-    coste: 'Gratis', costeDetalle: 'Gratis',
-    inscripcion: {
-      texto: 'Obligatoria, 12 plazas',
-      enlaces: [{ texto: 'Formulario de inscripción', url: 'https://forms.gle/3L7xTSo9CVFyT4ui9' }]
-    }
-  },
-  {
-    id: 'tesoros-con-concha',
-    titulo: 'Tesoros con concha',
-    descripcion: 'Un documental y un coloquio sobre los moluscos del Parque Nacional, con la presentación del molusco del año.',
-    tipos: ['Charla'],
-    fecha: '2027-01-04', horaInicio: '12:00', horaFin: '13:30', duracion: '1 hora y 30 minutos',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Centro de Visitantes de las Illas Atlánticas, Casco Vello, Vigo',
-    organiza: 'Sociedad Española de Malacología y CIM',
-    organizadores: [{ nombre: 'Sociedad Española de Malacología', web: 'https://www.soesma.es/' }, { nombre: 'Centro de Investigación Mariña (CIM)', web: 'https://cim.uvigo.gal' }],
-    publico: 'Todos los públicos', publicoDetalle: 'Todos los públicos',
-    coste: 'Gratis', costeDetalle: 'Gratis',
-    inscripcion: {
-      texto: 'No hace falta, hasta completar aforo',
-      enlaces: [{ texto: 'Información en vigopeques.com', url: 'https://www.vigopeques.com/talleres-gratuitos-escape-room-y-cuentacuentos-en-el-centro-de-visitantes-de-las-illas-atlanticas-de-vigo/' }]
-    }
-  },
-  {
-    id: 'limpeza-praia-do-con',
-    titulo: 'Roteiro interpretativo e limpeza na Praia do Con',
-    descripcion: 'Un recorrido por las playas de Moaña para conocer su geología, su naturaleza y su biodiversidad. Después, limpieza de residuos en el litoral.',
-    tipos: ['Salida', 'Limpieza'],
-    fecha: '2027-01-10', horaInicio: '10:00', horaFin: '12:00', duracion: '2 horas',
-    municipio: 'Moaña', provincia: 'Pontevedra',
-    lugar: 'Monumento á Balea Anduriña, Moaña', lugarEtiqueta: 'Punto de encuentro',
-    organiza: 'ADEGA',
-    organizadores: [{ nombre: 'ADEGA', web: 'https://www.adega.gal' }],
-    publico: null, publicoDetalle: null,
-    coste: null, costeDetalle: null,
-    inscripcion: {
-      texto: 'Plazas limitadas',
-      enlaces: [{ texto: 'Página de inscripción', url: 'http://i.gal/roteiroPraiaCon' }]
-    }
-  },
-  {
-    id: 'faino-coas-tuas-mans',
-    titulo: 'Faino coas túas mans',
-    descripcion: 'Taller para hacer adornos navideños con materiales de desecho.',
-    tipos: ['Taller'],
-    desde: '2026-12-19', hasta: '2027-01-05',
-    horarioTarjeta: 'Horario del centro', horarioTexto: 'El de apertura del centro',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Centro de Visitantes de las Illas Atlánticas, Casco Vello, Vigo',
-    organiza: 'Parque Nacional Illas Atlánticas',
-    organizadores: [{ nombre: 'Parque Nacional Illas Atlánticas', web: 'https://illasatlanticas.gal' }],
-    publico: 'Familiar', publicoDetalle: 'Desde 4 años',
-    coste: 'Gratis', costeDetalle: 'Gratis',
-    inscripcion: {
-      texto: 'No hace falta',
-      enlaces: [{ texto: 'Información en vigopeques.com', url: 'https://www.vigopeques.com/talleres-gratuitos-escape-room-y-cuentacuentos-en-el-centro-de-visitantes-de-las-illas-atlanticas-de-vigo/' }]
-    }
-  },
-  {
-    id: 'dibujos-escola-aberta-de-arte',
-    titulo: 'Dibujos de la Escola Aberta de Arte',
-    descripcion: 'Niñas y niños dibujan lo que observaron en el museo.',
-    tipos: ['Visita'],
-    desde: '2026-12-05', hasta: '2027-01-08',
-    horarioTarjeta: 'Mar a sáb, 10:00 a 13:30 y 17:00 a 20:30\nDom y fest, 10:30 a 14:00',
-    horarioEtiqueta: 'Martes a sábado', horarioTramos: ['10:00 a 13:30', '17:00 a 20:30'], horarioNota: 'Domingos y festivos, de 10:30 a 14:00',
-    municipio: 'Ferrol', provincia: 'A Coruña',
-    lugar: 'Museo de Historia Natural, Ferrol',
-    organiza: 'Sociedade Galega de Historia Natural',
-    organizadores: [{ nombre: 'Sociedade Galega de Historia Natural', web: 'https://sghn.org/' }],
-    publico: null, publicoDetalle: null,
-    coste: null, costeDetalle: null,
-    inscripcion: {
-      texto: null,
-      enlaces: [{ texto: 'Información en sghn.org', url: 'https://sghn.org/exposicion-temporal-no-museo-de-historia-natural-da-sghn-de-debuxos-de-nenas-e-nenos-da-escola-aberta-de-arte-de-ferrol/' }]
-    }
-  },
-  {
-    id: 'ceo-no-camino',
-    titulo: 'Ceo no camiño',
-    descripcion: 'Fotografías de Fernando Rey sobre cómo cambia la luz a lo largo del camino, con imágenes y sonidos.',
-    tipos: ['Visita'],
-    desde: '2026-12-26', hasta: '2027-01-10',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Centro de Visitantes de las Illas Atlánticas, Casco Vello, Vigo',
-    organiza: 'Parque Nacional Illas Atlánticas',
-    organizadores: [{ nombre: 'Parque Nacional Illas Atlánticas', web: 'https://illasatlanticas.gal' }],
-    publico: 'Todos los públicos', publicoDetalle: 'Todos los públicos',
-    coste: 'Gratis', costeDetalle: 'Gratis',
-    inscripcion: {
-      texto: 'No hace falta',
-      enlaces: [{ texto: 'Información en vigopeques.com', url: 'https://www.vigopeques.com/talleres-gratuitos-escape-room-y-cuentacuentos-en-el-centro-de-visitantes-de-las-illas-atlanticas-de-vigo/' }]
-    }
-  },
-  {
-    id: 'xogando-co-mar',
-    titulo: 'Xogando co mar',
-    descripcion: 'Una exposición que recrea un puerto con figuras de Playmobil.',
-    tipos: ['Visita'],
-    desde: null, hasta: '2027-01-15',
-    municipio: 'Vigo', provincia: 'Pontevedra',
-    lugar: 'Museo do Mar de Galicia, Vigo',
-    organiza: 'Museo do Mar de Galicia',
-    organizadores: [{ nombre: 'Museo do Mar de Galicia', web: 'http://museodomar.xunta.gal/gl' }],
-    publico: null, publicoDetalle: null,
-    coste: 'Gratis', costeDetalle: 'Gratis',
-    inscripcion: {
-      texto: null,
-      enlaces: [{ texto: 'Información en museodomar.xunta.gal', url: 'http://museodomar.xunta.gal/gl' }]
-    }
-  }
-];
+  const MAREAS_URL = "https://tablademareas.com/es/pontevedra/vigo#tabla-mareas";
 
-const GRUPOS = [
-  { nombre: 'Aprender', color: 'aprender', tipos: ['Charla', 'Taller', 'Visita'] },
-  { nombre: 'Explorar', color: 'explorar', tipos: ['Salida'] },
-  { nombre: 'Cuidar', color: 'cuidar', tipos: ['Limpieza', 'Voluntariado', 'Ayuda a la ciencia'] },
-  { nombre: 'Celebrar', color: 'celebrar', tipos: ['Festival'] }
-];
-const ICONO_TIPO = { Charla: 'charla', Taller: 'taller', Visita: 'visita', Salida: 'salida', Limpieza: 'limpieza', Voluntariado: 'voluntariado', 'Ayuda a la ciencia': 'ciencia', Festival: 'festival' };
-
-const FILTROS = [
-  { id: 'actividad', nombre: 'Actividad', grupos: GRUPOS.map((g) => ({ nombre: g.nombre, opciones: g.tipos })) },
-  { id: 'provincia', nombre: 'Provincia', grupos: [{ nombre: 'Provincia', opciones: ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra'] }] },
-  { id: 'publico', nombre: 'Público', grupos: [{ nombre: 'Público', opciones: ['Sin infantiles', 'Infantil', 'Familiar', 'Todos los públicos', 'No indicado'] }] },
-  { id: 'coste', nombre: 'Coste', grupos: [{ nombre: 'Coste', opciones: ['Gratis', 'De pago', 'No indicado'] }] }
-];
-
-const SEMANA_INICIAL = '2027-01-04';
-const PRIMERA_SEMANA = '2026-12-28';
-const ULTIMA_SEMANA = '2027-01-11';
-const MES = { anio: 2027, mes: 1 };
-const DESTACADA = 'limpeza-praia-do-con';
-const ESPIRAL = 'fotos/icono.png';
-const PORTADA_FOTO = 'fotos/header.jpeg';
-
-const estado = { vista: 'semana', semana: SEMANA_INICIAL, dia: null, filtros: {}, panel: null, borrador: [] };
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-
-const aFecha = (iso) => new Date(iso + 'T12:00:00Z');
-const aISO = (f) => f.toISOString().slice(0, 10);
-const sumarDias = (iso, n) => { const f = aFecha(iso); f.setUTCDate(f.getUTCDate() + n); return aISO(f); };
-const numero = (iso) => aFecha(iso).getUTCDate();
-const nombreDia = (iso) => DIAS[aFecha(iso).getUTCDay()];
-const nombreMes = (iso) => MESES[aFecha(iso).getUTCMonth()];
-const lunesDe = (iso) => sumarDias(iso, -((aFecha(iso).getUTCDay() + 6) % 7));
-const mayuscula = (t) => t[0].toUpperCase() + t.slice(1);
-const fechaLarga = (iso) => `${nombreDia(iso)} ${numero(iso)} de ${nombreMes(iso)}`;
-const cuenta = (n) => `${n} ${n === 1 ? 'actividad' : 'actividades'}`;
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const icono = (nombre, tamano = '') => `<span class="fr-i fr-i-${nombre}${tamano ? ' fr-i--' + tamano : ''}" aria-hidden="true"></span>`;
-
-function periodoSemana(lunes) {
-  const domingo = sumarDias(lunes, 6);
-  const mismoMes = nombreMes(lunes) === nombreMes(domingo);
-  return `${numero(lunes)}${mismoMes ? '' : ' ' + nombreMes(lunes).slice(0, 3)} al ${numero(domingo)} de ${nombreMes(domingo)}`;
-}
-const diasDelMes = () => Array.from({ length: new Date(Date.UTC(MES.anio, MES.mes, 0)).getUTCDate() }, (_, i) => aISO(new Date(Date.UTC(MES.anio, MES.mes - 1, i + 1, 12))));
-const enPeriodo = (a, desde, hasta) => a.fecha ? a.fecha >= desde && a.fecha <= hasta : a.hasta >= desde && (!a.desde || a.desde <= hasta);
-
-function valores(a, filtro) {
-  if (filtro === 'actividad') return a.tipos;
-  if (filtro === 'provincia') return [a.provincia];
-  if (filtro === 'coste') return [a.coste || 'No indicado'];
-  const publico = a.publico || 'No indicado';
-  return publico === 'Infantil' ? [publico] : [publico, 'Sin infantiles'];
-}
-function filtrar(filtros) {
-  return ACTIVIDADES
-    .filter((a) => estado.vista !== 'semana' || enPeriodo(a, estado.semana, sumarDias(estado.semana, 6)))
-    .filter((a) => FILTROS.every(({ id }) => !(filtros[id] || []).length || valores(a, id).some((v) => filtros[id].includes(v))));
-}
-const conBorrador = (opciones) => ({ ...estado.filtros, [estado.panel]: opciones });
-const contarOpcion = (opcion) => filtrar(conBorrador([opcion])).length;
-const colorTipo = (tipo) => GRUPOS.find((g) => g.tipos.includes(tipo)).color;
-const chipTipo = (tipo) => `<span class="fr-chip fr-chip--${colorTipo(tipo)}">${icono(ICONO_TIPO[tipo])}${esc(tipo)}</span>`;
-const chipPublico = (texto) => `<span class="fr-chip fr-chip--publico">${icono('publico')}${esc(texto)}</span>`;
-
-function chipsTarjeta(a) {
-  const conMarca = ['Infantil', 'Familiar'].includes(a.publico);
-  return a.tipos.map(chipTipo).join('') + (conMarca ? chipPublico(a.publico) : '');
-}
-
-function tarjeta(a, bloque = 'hora') {
-  let dia, dato = '';
-  if (!a.fecha) {
-    dia = `<span class="v__dia">Hasta<strong>${numero(a.hasta)}</strong>${nombreMes(a.hasta).slice(0, 3)}</span>`;
-    dato = `<span class="v__lugar">${icono('duracion', 's')}<span class="v__horario">${esc(a.horarioTarjeta || 'Horario no indicado')}</span></span>`;
-  } else if (bloque === 'fecha') {
-    dia = `<span class="v__dia">${mayuscula(nombreDia(a.fecha)).slice(0, 3)}<strong>${numero(a.fecha)}</strong>${nombreMes(a.fecha).slice(0, 3)}</span>`;
-    dato = `<span class="v__fecha">${a.horaFin ? `${a.horaInicio} a ${a.horaFin}` : `Desde las ${a.horaInicio}`}</span>`;
-  } else {
-    dia = `<span class="v__dia v__dia--hora">${a.horaFin ? '' : 'Desde'}<strong>${a.horaInicio}</strong>${a.horaFin ? 'a ' + a.horaFin : ''}</span>`;
-  }
-  return `<button class="v v--fecha" data-accion="abrir" data-valor="${a.id}" data-foco="abrir-${a.id}">
-    ${dia}
-    <span class="v__cuerpo">
-      <span class="v__antes">${chipsTarjeta(a)}</span>
-      <span class="v__titulo">${esc(a.titulo)}</span>
-      ${dato}
-      <span class="v__lugar">${icono('pin', 's')}${esc(a.municipio)}<small>${esc(a.provincia)}</small></span>
-      <span class="v__org">${icono('gente', 's')}<b>${esc(a.organiza)}</b></span>
-    </span>
-  </button>`;
-}
-
-function botonDia(iso, { letra, actividades, elegido, accion = 'dia' }) {
-  const n = actividades.filter((a) => a.fecha === iso).length;
-  return `<button class="fr-dia${n ? ' con-eventos' : ''}" data-accion="${accion}" data-valor="${iso}" data-foco="dia-${iso}" aria-pressed="${elegido}"
-    aria-label="${nombreDia(iso)} ${numero(iso)}, ${n ? cuenta(n) : 'sin actividades'}">${letra ? `<small>${letra}</small>` : ''}${numero(iso)}<i></i></button>`;
-}
-const tiraSemana = (lunes, opciones) => `<div class="fr-dias">${[...'LMXJVSD'].map((letra, i) => {
-  const iso = sumarDias(lunes, i);
-  return botonDia(iso, { ...opciones, letra, elegido: opciones.dia === iso });
-}).join('')}</div>`;
-
-function menu(actual) {
-  const seccion = (id, nombre, ic) => `<button data-accion="ir" data-valor="${id}" data-foco="menu-${id}"${actual === id ? ' aria-current="page"' : ''}>${icono(ic, 'l')}${nombre}</button>`;
-  return `<nav class="fr-nav" aria-label="Menú principal">${seccion('inicio', 'Inicio', 'casa')}${seccion('calendario', 'Calendario', 'calendario')}<button data-pendiente="Revista">${icono('revista', 'l')}Revista</button></nav>`;
-}
-const botonMenu = `<button class="fr-boton fr-boton--icono sobre-violeta" aria-label="Abrir menú" data-pendiente="Menú">${icono('menu', 'l')}</button>`;
-
-function pantallaInicio() {
-  const destacada = ACTIVIDADES.find((a) => a.id === DESTACADA);
-  return `<div class="fr pantalla">
-  <div class="contenido">
-    <section class="fr-portada" style="height: 306px">
-      <img class="fr-portada__foto" src="${PORTADA_FOTO}" alt="Costa y mar de Vigo" onerror="this.style.display='none'" style="object-position: 50% 8%">
-      <header class="inicio__cab">
-        <div class="fr-marca"><img src="${ESPIRAL}" alt="" onerror="this.style.display='none'"><span>Fronda<span>Expansiva</span></span></div>
-        <div class="inicio__acciones"><a class="fr-filtro" href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener">${icono('mareas', 's')}Mareas</a>${botonMenu}</div>
-      </header>
-      <div class="inicio__texto">
-        <h1 class="fr-portada__titular"><span class="pincelada">Explora, participa y conecta con tu entorno</span></h1>
-        <p class="fr-portada__lugar pincelada">en Galicia</p>
-      </div>
-      <svg class="ola-doble" viewBox="0 0 390 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#05C2C7" d="M0 30C46 4 92 4 140 26s104 32 152 10 72-24 98-14v78H0z"/><path fill="#FBEFE3" d="M0 72C52 50 98 54 150 70s100 20 146 4 66-16 94-8v34H0z"/></svg>
-    </section>
-    <main class="inicio__semana">
-      <h2 class="fr-titulo-2">Esta semana<span class="duo__trazo" aria-hidden="true"></span></h2>
-      ${tiraSemana(SEMANA_INICIAL, { actividades: ACTIVIDADES, dia: destacada.fecha, accion: 'dia-inicio' })}
-      ${tarjeta(destacada, 'fecha')}
-      <button class="fr-boton fr-boton--principal fr-boton--ancho" data-accion="ir" data-valor="calendario">Ver calendario${icono('flecha')}</button>
-    </main>
-  </div>
-  ${menu('inicio')}
-</div>`;
-}
-
-function filaFiltros() {
-  const botones = FILTROS.map(({ id, nombre }) => {
-    const puestos = estado.filtros[id] || [];
-    const etiqueta = puestos.length ? `${nombre}, ${puestos.length} ${puestos.length === 1 ? 'filtro elegido' : 'filtros elegidos'}: ${puestos.join(', ')}` : `Filtrar por ${nombre.toLowerCase()}`;
-    return `<button class="fr-filtro${puestos.length ? ' es-activo' : ''}" data-accion="abrir-filtro" data-valor="${id}" data-foco="filtro-${id}" aria-label="${esc(etiqueta)}">${nombre}${puestos.length ? `<span class="filtrar__n" aria-hidden="true">${puestos.length}</span>` : icono('abajo', 's')}</button>`;
-  }).join('');
-  return `<div class="filtros-fila"><div class="fr-filtros" role="group" aria-label="Filtros">${botones}</div><button class="filtros-mas" aria-label="Ver más filtros" data-accion="mas-filtros">${icono('der')}</button></div>`;
-}
-
-function selectorFecha(actividades) {
-  if (estado.vista === 'lista') return '';
-  const esMes = estado.vista === 'mes';
-  const flecha = (sentido, ic, texto, apagada) => `<button class="fr-boton fr-boton--icono" data-accion="mover" data-valor="${sentido}" data-foco="mover-${sentido}" aria-label="${texto}"${apagada ? ' disabled' : ''}>${icono(ic, 'l')}</button>`;
-  const cabecera = `<div class="fr-periodo">
-    ${flecha(-1, 'izq', esMes ? 'Mes anterior' : 'Semana anterior', esMes || estado.semana <= PRIMERA_SEMANA)}
-    <h2 class="fr-titulo-3">${esMes ? `${mayuscula(MESES[MES.mes - 1])} ${MES.anio}` : periodoSemana(estado.semana)}</h2>
-    ${flecha(1, 'der', esMes ? 'Mes siguiente' : 'Semana siguiente', esMes || estado.semana >= ULTIMA_SEMANA)}
-  </div>`;
-  if (!esMes) return cabecera + tiraSemana(estado.semana, { actividades, dia: estado.dia });
-  const dias = diasDelMes();
-  const huecos = (aFecha(dias[0]).getUTCDay() + 6) % 7;
-  return `${cabecera}<div class="fr-dias fr-mes">${[...'LMXJVSD'].map((l) => `<span class="fr-mes__cab" aria-hidden="true">${l}</span>`).join('')}${'<span></span>'.repeat(huecos)}${dias.map((iso) => botonDia(iso, { actividades, elegido: estado.dia === iso })).join('')}</div>`;
-}
-
-function listado(actividades) {
-  const { dia, vista, semana } = estado;
-  const visibles = dia ? actividades.filter((a) => enPeriodo(a, dia, dia)) : actividades;
-  const conFecha = visibles.filter((a) => a.fecha);
-  const abiertas = visibles.filter((a) => !a.fecha);
-  const hayFiltros = FILTROS.some(({ id }) => (estado.filtros[id] || []).length);
-  const grupo = (titulo, lista) => lista.length ? `<section class="dia-grupo" aria-label="${titulo}">
-    <div class="dia-grupo__cab"><h2 class="fr-titulo-2">${titulo}</h2><span class="fr-dato">${cuenta(lista.length)}</span></div>
-    ${lista.map((a) => tarjeta(a)).join('')}
-  </section>` : '';
-
-  let aviso = '';
-  if (vista === 'semana' && !dia && !hayFiltros && actividades.length === 1) {
-    const [a] = actividades;
-    aviso = `<div class="duo__calma"><h3>Una semana tranquila</h3><p>Del ${periodoSemana(semana)} solo hay una actividad${a.fecha ? '' : ' abierta'}: «${esc(a.titulo)}», en ${esc(a.municipio)}.</p></div>`;
-  } else if (!dia || !conFecha.length) {
-    const total = `${conFecha.length || 'Ninguna'} ${conFecha.length > 1 ? 'actividades' : 'actividad'} con fecha`;
-    aviso = `<p class="fr-dato" aria-live="polite">${dia ? `${mayuscula(nombreDia(dia))} ${numero(dia)}: ${total.toLowerCase()}` : total + (vista === 'semana' ? ' esta semana' : ' en enero')}</p>`;
-  }
-  const dias = [...new Set(conFecha.map((a) => a.fecha))].sort();
-  return aviso + dias.map((iso) => grupo(mayuscula(fechaLarga(iso)), conFecha.filter((a) => a.fecha === iso))).join('') + grupo('Abiertas varios días', abiertas);
-}
-
-function pantallaCalendario(abierta) {
-  const actividades = filtrar(estado.filtros);
-  const vistas = [['mes', 'Mes'], ['semana', 'Semana'], ['lista', 'Lista']];
-  return `<div class="fr fr-oscuro pantalla">
-  <header class="fr-cabecera"><div class="cabecera__titulo"><img src="${ESPIRAL}" alt="Fronda Expansiva" onerror="this.style.display='none'"><h1 class="fr-titulo-1">Calendario</h1></div>${botonMenu}</header>
-  <main class="contenido calendario">
-    <div class="fr-vista" role="group" aria-label="Vista">${vistas.map(([id, nombre]) => `<button data-accion="vista" data-valor="${id}" data-foco="vista-${id}" aria-current="${estado.vista === id}">${nombre}</button>`).join('')}</div>
-    ${filaFiltros()}
-    ${selectorFecha(actividades)}
-    ${abierta ? ficha(abierta) : listado(actividades)}
-  </main>
-  ${menu('calendario')}
-  ${estado.panel ? panelFiltro() : ''}
-</div>`;
-}
-
-function panelFiltro() {
-  const filtro = FILTROS.find((f) => f.id === estado.panel);
-  const conGrupos = filtro.id === 'actividad';
-  const total = filtrar(conBorrador(estado.borrador)).length;
-  const grupos = filtro.grupos.map((g) => {
-    const disponibles = g.opciones.filter((o) => contarOpcion(o) > 0);
-    const marcadas = disponibles.filter((o) => estado.borrador.includes(o)).length;
-    const situacion = marcadas && marcadas === disponibles.length ? 'true' : marcadas ? 'mixed' : 'false';
-    const cabecera = conGrupos ? `<button class="grupo__cab" data-accion="grupo" data-valor="${g.nombre}" data-foco="grupo-${g.nombre}" aria-pressed="${situacion}" aria-label="Elegir todo ${g.nombre}"${disponibles.length ? '' : ' disabled'}>${g.nombre}<span class="grupo__todo">Todo<span class="grupo__caja">${icono('ok', 's')}</span></span></button>` : '';
-    const opciones = g.opciones.map((o) => {
-      const elegida = estado.borrador.includes(o), n = contarOpcion(o);
-      return `<button class="fr-filtro${conGrupos ? ' tipo tipo--solido' : ''}" data-accion="opcion" data-valor="${esc(o)}" data-foco="opcion-${esc(o)}" aria-pressed="${elegida}"${!n && !elegida ? ' disabled' : ''}>${conGrupos ? `<span class="punto" aria-hidden="true">${icono(ICONO_TIPO[o], 's')}</span>` : ''}${esc(o)}<span class="fr-filtro__n">${n}</span></button>`;
-    }).join('');
-    return `<div role="group" aria-label="${g.nombre}">${cabecera}<div class="fr-filtros">${opciones}</div></div>`;
-  }).join('');
-  return `<div class="fr-velo" data-accion="cerrar"></div>
-  <section class="fr-panel fr-claro" role="dialog" aria-modal="true" aria-label="${filtro.nombre}">
-    <div class="fr-panel__cab"><h2 class="fr-titulo-2" tabindex="-1">${filtro.nombre}</h2><button class="fr-boton fr-boton--icono" aria-label="Cerrar sin aplicar" data-accion="cerrar">${icono('cerrar', 'l')}</button></div>
-    <div class="grupos">${grupos}</div>
-    <div class="panel__pie"><button class="fr-boton fr-boton--compacto fr-enlace borrar-filtros" data-accion="borrar"${estado.borrador.length ? '' : ' disabled'}>Borrar filtros</button><button class="fr-boton fr-boton--principal fr-boton--ancho" data-accion="aplicar" data-foco="aplicar">Ver ${cuenta(total)}</button></div>
-  </section>`;
-}
-
-function bloqueHorario(a) {
-  let etiqueta = 'Horario', cuerpo;
-  if (a.horaInicio) {
-    if (a.duracion) etiqueta = 'Horario y duración';
-    cuerpo = `<strong>${a.horaFin ? `${a.horaInicio} a ${a.horaFin}` : a.horaInicio}</strong><span class="alt-sub">${a.duracion || 'Hora de inicio'}</span>`;
-  } else if (a.horarioTramos) {
-    etiqueta = a.horarioEtiqueta;
-    cuerpo = a.horarioTramos.map((t) => `<strong>${t}</strong>`).join('') + `<span class="alt-sub">${esc(a.horarioNota)}</span>`;
-  } else {
-    cuerpo = `<strong class="caja__texto">${esc(a.horarioTexto || 'No indicado')}</strong>`;
-  }
-  return `<div class="caja caja--hora"><span class="alt-et">${etiqueta}</span>${cuerpo}</div>`;
-}
-
-function bloqueInscripcion({ texto, nota, enlaces }) {
-  const fuera = 'target="_blank" rel="noopener"';
-  const titulo = `<span class="alt-et">Inscripción</span><strong>${esc(texto || 'No indicado')}</strong>`;
-  if (enlaces.length === 1) return `<a class="trazo__ins" href="${enlaces[0].url}" ${fuera}>${icono('ticket', 'l')}<span>${titulo}<u>${esc(enlaces[0].texto)}</u></span></a>`;
-  return `<div class="trazo__ins">${icono('ticket', 'l')}<span>${titulo}${nota ? `<span class="trazo__nota">${esc(nota)}</span>` : ''}${enlaces.map((e) => `<a href="${e.url}"${e.url.startsWith('http') ? ' ' + fuera : ''}>${esc(e.texto)}</a>`).join('')}</span></div>`;
-}
-
-function ficha(a) {
-  const dato = (ic, etiqueta, valor) => `<dt>${icono(ic, 'l')}<span class="fr-solo-lector">${etiqueta}</span></dt><dd><span aria-hidden="true">${etiqueta}</span>${valor}</dd>`;
-  const quien = a.organizadores.map((o) => `<a class="fr-enlace" href="${o.web}" target="_blank" rel="noopener">${esc(o.nombre)}</a>`).join(' y ') + esc(a.organizaDetalle || '');
-  return `<article class="fr-ficha fr-claro"><div class="fr-ficha__cuerpo">
-    <button class="fr-boton fr-boton--compacto ficha__volver" data-accion="volver">${icono('izq')}Volver al listado</button>
-    <div class="trazo__fecha">${a.fecha ? mayuscula(fechaLarga(a.fecha)) : `Hasta el ${fechaLarga(a.hasta)}`}</div>
-    <div class="ficha__titulo">
-      ${a.tipos.length ? `<div class="fr-chips">${a.tipos.map(chipTipo).join('')}</div>` : ''}
-      <h2 class="fr-titulo-1" tabindex="-1">${esc(a.titulo)}<span class="trazo__linea" aria-hidden="true"></span></h2>
-    </div>
-    <p>${esc(a.descripcion)}</p>
-    <dl class="fr-datos datos-lila">
-      ${bloqueHorario(a)}
-      <div class="fr-chips chips-dato">${chipPublico(a.publicoDetalle || 'Público no indicado')}<span class="fr-chip fr-chip--estado">${icono('euro')}${esc(a.costeDetalle || 'Coste no indicado')}</span></div>
-      ${a.nota ? `<p class="chips-detalle">${esc(a.nota)}</p>` : ''}
-      ${dato('pin', a.lugarEtiqueta || 'Lugar', `${esc(a.lugar)}<span>${esc(a.provincia)}</span>`)}
-      ${dato('organiza', 'Organiza', quien)}
-    </dl>
-    ${bloqueInscripcion(a.inscripcion)}
-  </div></article>`;
-}
-
-const app = document.getElementById('app');
-let rutaAnterior = null;
-let posicionListado = 0;
-
-const ruta = () => location.hash.replace(/^#\/?/, '');
-const ir = (destino) => { if (ruta() === destino) pintar(); else location.hash = '#/' + destino; };
-
-function pintar(foco) {
-  const actual = ruta();
-  const [seccion, id] = actual.split('/');
-  const abierta = seccion === 'actividad' ? ACTIVIDADES.find((a) => a.id === id) : null;
-  const cambiaRuta = actual !== rutaAnterior;
-  const antes = app.querySelector('.contenido');
-  const posicion = antes ? antes.scrollTop : 0;
-  const filtrosX = app.querySelector('.filtros-fila .fr-filtros')?.scrollLeft || 0;
-  if (cambiaRuta && rutaAnterior === 'calendario') posicionListado = posicion;
-
-  app.innerHTML = seccion === 'calendario' || abierta ? pantallaCalendario(abierta) : pantallaInicio();
-  document.title = `${abierta ? abierta.titulo : seccion === 'calendario' ? 'Calendario' : 'Inicio'} · Fronda Expansiva`;
-
-  const contenido = app.querySelector('.contenido');
-  const volviendo = cambiaRuta && actual === 'calendario' && (rutaAnterior || '').startsWith('actividad/');
-  contenido.scrollTop = !cambiaRuta ? posicion : volviendo ? posicionListado : 0;
-  const fila = app.querySelector('.filtros-fila .fr-filtros');
-  if (fila) {
-    const alFinal = () => fila.parentElement.toggleAttribute('data-al-final', fila.scrollLeft + fila.clientWidth >= fila.scrollWidth - 8);
-    fila.scrollLeft = filtrosX;
-    fila.addEventListener('scroll', alFinal);
-    alFinal();
+  function irAMareas() {
+    window.open(MAREAS_URL, "_blank", "noopener,noreferrer");
   }
 
-  if (estado.panel) app.querySelectorAll('.fr-cabecera, .contenido, .fr-nav').forEach((el) => { el.inert = true; });
+  const EVENTOS = [
+    {
+      id: 1, dia: 2, fecha: "Sábado 2 de enero de 2027", hora: "11:30 – 12:15",
+      eje: "aprender",
+      chips: ["Visita", "Familiar · Desde 5 años", "5 €"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Descubrindo o noso acuario",
+      lugar: "Museo do Mar de Galicia · Vigo",
+      acceso: "Visita guiada · Tel. 986 247 750",
+      foto: "Baiona-01.jpeg",
+      url: "https://amovida.gal/events/descubrindo-o-noso-acuario/",
+      desc: "Visita guiada para conocer los peces, crustáceos y moluscos que viven en el acuario del museo."
+    },
+    {
+      id: 2, dia: 3, fecha: "Domingo 3 de enero de 2027", hora: "Desde las 17:00",
+      eje: "celebrar",
+      chips: ["Celebrar", "Familiar", "Senda Nova"],
+      colorDot: "#FFC400",
+      bgSemana: "#FFF1B8",
+      titulo: "Llegada del Apalpador a Carreira",
+      lugar: "Local social de Carreira · Zas",
+      acceso: "Encuentro comunitario y apagado de luces",
+      foto: "Facho-30.jpeg",
+      url: "https://www.sendanova.org/noticias/carreira-apaga-a-luz-no-nadal-para-recibir-ao-apalpador",
+      desc: "El carbonero del Courel baja a la aldea: visita guiada, talleres sobre huellas, rastros y árboles, y apagado de luces al anochecer."
+    },
+    {
+      id: 3, dia: 4, fecha: "Lunes 4 de enero de 2027", hora: "11:00 – 11:45",
+      eje: "aprender",
+      chips: ["Taller", "Infantil · 6 a 12 años", "Gratis"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Detectives de la playa",
+      lugar: "Centro de Visitantes Illas Atlánticas · Vigo",
+      acceso: "Inscripción obligatoria (12 plazas)",
+      foto: "Baiona-22.jpeg",
+      url: "https://forms.gle/3L7xTSo9CVFyT4ui9",
+      desc: "Detectives por un día para interpretar las huellas que dejan las mareas en la playa."
+    },
+    {
+      id: 4, dia: 4, fecha: "Lunes 4 de enero de 2027", hora: "12:00 – 13:30",
+      eje: "aprender",
+      chips: ["Charla", "Todos los públicos", "Gratis"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Tesoros con concha",
+      lugar: "Centro de Visitantes Illas Atlánticas · Vigo",
+      acceso: "Acceso libre hasta completar aforo",
+      foto: "Baiona-07.jpeg",
+      url: "https://www.vigopeques.com/talleres-gratuitos-escape-room-y-cuentacuentos-en-el-centro-de-visitantes-de-las-illas-atlanticas-de-vigo/",
+      desc: "Documental y coloquio sobre los moluscos del Parque Nacional, con presentación del molusco del año."
+    },
+    {
+      id: 5, dia: 10, fecha: "Domingo 10 de enero de 2027", hora: "10:00 – 12:00",
+      eje: "cuidar",
+      chips: ["Salida y Limpieza", "ADEGA", "Plazas limitadas"],
+      colorDot: "#05C2C7",
+      bgSemana: "#C9F6F7",
+      titulo: "Roteiro interpretativo e limpeza na Praia do Con",
+      lugar: "Monumento á Balea Anduriña · Moaña",
+      acceso: "Recorrido costero y limpieza de residuos",
+      foto: "Baiona-04.jpeg",
+      video: "aldan.mp4",
+      url: "http://i.gal/roteiroPraiaCon",
+      desc: "Recorrido por las playas de Moaña para conocer geología y biodiversidad, seguido de limpieza de residuos en el litoral."
+    },
+    {
+      id: 6, dia: 15, fecha: "Domingo 15 de marzo (histórico)", hora: "10:00 – 13:00",
+      eje: "explorar",
+      chips: ["Salida guiada", "Fauna marina", "Gratis"],
+      colorDot: "#FF7A1A",
+      bgSemana: "#FFE2CC",
+      titulo: "Exploración intermareal en Baiona",
+      lugar: "Praia dos Cristales · Baiona",
+      acceso: "Rocas en bajamar con calzado adecuado",
+      foto: "Baiona-24.jpeg",
+      url: MAREAS_URL,
+      desc: "Exploración intermareal entre erizos, algas, lapas y microfauna de las Rías Baixas."
+    }
+  ];
 
-  const destino = foco || (volviendo && 'abrir-' + rutaAnterior.split('/')[1]);
-  const enfocar = destino ? app.querySelector(`[data-foco="${CSS.escape(destino)}"]`) : abierta && cambiaRuta && rutaAnterior !== null ? app.querySelector('.ficha__titulo h2') : null;
-  if (enfocar) enfocar.focus({ preventScroll: true });
-  rutaAnterior = actual;
-}
+  const PARADAS = [
+    {
+      titulo: "Facho de Donón",
+      zona: "Cangas · Castro y mirador",
+      lat: 42.2750, lng: -8.8675,
+      foto: "Facho-30.jpeg",
+      detalle: "Estructuras circulares de piedra y vistas panorámicas a toda la ría."
+    },
+    {
+      titulo: "Puerto de Aldán",
+      zona: "Cangas · Limpieza submarina",
+      lat: 42.2818, lng: -8.8178,
+      foto: "Baiona-04.jpeg",
+      detalle: "Jornada de limpieza submarina junto a Buceo Rías Baixas."
+    },
+    {
+      titulo: "Praia dos Cristales / Cabo",
+      zona: "Baiona · Costa atlántica",
+      lat: 42.1155, lng: -8.8878,
+      foto: "Baiona-01.jpeg",
+      detalle: "Zona rocosa, faro en el horizonte y pozas intermareales en bajamar."
+    },
+    {
+      titulo: "Poza rocosa e intermareal",
+      zona: "Baiona · Oleaje y biodiversidad",
+      lat: 42.1200, lng: -8.8600,
+      foto: "Baiona-04.jpeg",
+      detalle: "Revisá el botón de mareas antes de acercarte a las rocas."
+    }
+  ];
 
-const ACCIONES = {
-  ir: (destino) => { estado.panel = null; ir(destino === 'inicio' ? '' : destino); },
-  abrir: (id) => ir('actividad/' + id),
-  volver: () => ir('calendario'),
-  'dia-inicio': (iso) => { Object.assign(estado, { vista: 'semana', semana: lunesDe(iso), dia: iso }); ir('calendario'); },
-  dia: (iso) => { estado.dia = estado.dia === iso && estado.vista !== 'mes' ? null : iso; ir('calendario'); },
-  mover: (sentido) => { estado.semana = sumarDias(estado.semana, 7 * Number(sentido)); estado.dia = null; ir('calendario'); },
-  vista: (nueva) => {
-    if (nueva !== estado.vista) {
-      const primera = filtrar(estado.filtros).filter((a) => a.fecha && a.fecha.startsWith(diasDelMes()[0].slice(0, 7))).map((a) => a.fecha).sort()[0];
-      const enElMes = estado.dia && diasDelMes().includes(estado.dia) ? estado.dia : null;
-      if (estado.vista === 'mes' && estado.dia) {
-        const lunes = lunesDe(estado.dia);
-        if (lunes >= PRIMERA_SEMANA && lunes <= ULTIMA_SEMANA) estado.semana = lunes;
+  const FAUNA = [
+    { nombre: "Erizos de mar", tag: "Intermareal", foto: "Baiona-22.jpeg" },
+    { nombre: "Algas azules", tag: "Flora marina", foto: "Baiona-33.jpeg" },
+    { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "camaron-.jpeg" },
+    { nombre: "Lapas en roca", tag: "Moluscos", foto: "Baiona-07.jpeg" },
+    { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
+  ];
+
+  const BITACORA = [
+    { src: "Facho-30.jpeg", texto: "Castro en Facho de Donón" },
+    { src: "facho-13.jpeg", texto: "Piedra y musgo" },
+    { src: "Facho-20.jpeg", texto: "Cazoletas en la roca" },
+    { src: "Baiona-04.jpeg", texto: "Fuerza del Atlántico" }
+  ];
+
+  let diaSeleccionado = 4;
+  let filtroActual = "todos";
+  let eventoActivo = null;
+
+  function irATab(tabId) {
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    document.querySelectorAll(".nav-btn, .desk-nav-btn").forEach(b => b.classList.remove("active"));
+    const navBtn = document.getElementById("nav-" + tabId);
+    const dnavBtn = document.getElementById("dnav-" + tabId);
+    if (navBtn) navBtn.classList.add("active");
+    if (dnavBtn) dnavBtn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (tabId === "ecoguia") setTimeout(() => map.invalidateSize(), 200);
+  }
+
+  function cambiarVistaCal(vista) {
+    ["mes", "semana", "lista"].forEach(v => {
+      const el = document.getElementById("vista-cal-" + v);
+      if (v === "mes") {
+        el.classList.toggle("hidden", v !== vista);
+        el.classList.toggle("grid", v === vista);
+      } else {
+        el.classList.toggle("hidden", v !== vista);
       }
-      estado.dia = nueva === 'mes' ? enElMes || primera || (diasDelMes().includes(estado.semana) ? estado.semana : diasDelMes()[0]) : null;
-      estado.vista = nueva;
-    }
-    ir('calendario');
-  },
-  'mas-filtros': () => {
-    const fila = app.querySelector('.filtros-fila .fr-filtros');
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    fila.lastElementChild.focus({ preventScroll: true });
-    fila.scrollTo({ left: fila.scrollWidth, behavior: quieto ? 'auto' : 'smooth' });
-  },
-  'abrir-filtro': (id) => { estado.panel = id; estado.borrador = [...(estado.filtros[id] || [])]; pintar(); app.querySelector('.fr-panel h2').focus(); },
-  opcion: (o) => {
-    const b = estado.borrador;
-    estado.borrador = b.includes(o) ? b.filter((x) => x !== o) : o === 'Sin infantiles' ? [o] : [...b.filter((x) => x !== 'Sin infantiles'), o];
-    pintar('opcion-' + o);
-  },
-  grupo: (nombre) => {
-    const disponibles = GRUPOS.find((g) => g.nombre === nombre).tipos.filter((t) => contarOpcion(t) > 0);
-    const todas = disponibles.every((t) => estado.borrador.includes(t));
-    estado.borrador = todas ? estado.borrador.filter((t) => !disponibles.includes(t)) : [...new Set([...estado.borrador, ...disponibles])];
-    pintar('grupo-' + nombre);
-  },
-  borrar: () => { estado.borrador = []; pintar('aplicar'); },
-  cerrar: () => { const id = estado.panel; estado.panel = null; estado.borrador = []; pintar('filtro-' + id); },
-  aplicar: () => {
-    const id = estado.panel;
-    estado.filtros = conBorrador(estado.borrador);
-    estado.panel = null;
-    estado.borrador = [];
-    if (ruta() === 'calendario') pintar('filtro-' + id); else ir('calendario');
+      document.getElementById("pill-" + v).classList.toggle("active", v === vista);
+    });
   }
-};
 
-app.addEventListener('click', (ev) => {
-  const el = ev.target.closest('[data-accion]');
-  if (!el || el.disabled) return;
-  const { accion, valor, foco } = el.dataset;
-  const enCalendario = ruta() === 'calendario';
-  ACCIONES[accion](valor);
-  if (['dia', 'mover', 'vista'].includes(accion) && enCalendario) app.querySelector(`[data-foco="${CSS.escape(foco)}"]:not([disabled])`)?.focus({ preventScroll: true });
-});
-document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && estado.panel) ACCIONES.cerrar(); });
-window.addEventListener('hashchange', () => { estado.panel = null; pintar(); });
+  function filtrarCal(eje, btn) {
+    filtroActual = eje;
+    document.querySelectorAll(".cal-filter").forEach(b => {
+      b.style.background = "#fff";
+      b.style.color = "var(--fronda-ink)";
+      b.classList.add("border", "border-black/10");
+    });
+    btn.style.background = "var(--fronda-lime)";
+    btn.style.color = "var(--fronda-purple)";
+    btn.classList.remove("border", "border-black/10");
+    renderCalendario();
+  }
 
-pintar();
+  function renderCalendario() {
+    const grid = document.getElementById("cal-grid");
+    grid.innerHTML = "";
+    for (let i = 0; i < 4; i++) grid.innerHTML += `<div></div>`;
+    for (let d = 1; d <= 31; d++) {
+      const evs = EVENTOS.filter(e => e.dia === d && (filtroActual === "todos" || e.eje === filtroActual));
+      const dots = evs.map(e => `<span class="cal-dot" style="background:${e.colorDot}"></span>`).join("");
+      const btn = document.createElement("button");
+      btn.className = "cal-day" + (d === diaSeleccionado ? " selected" : "");
+      btn.innerHTML = `<span>${d}</span><div class="cal-dots">${dots}</div>`;
+      btn.onclick = () => { diaSeleccionado = d; renderCalendario(); };
+      grid.appendChild(btn);
+    }
+
+    const evsDia = EVENTOS.filter(e => e.dia === diaSeleccionado && (filtroActual === "todos" || e.eje === filtroActual));
+    document.getElementById("cal-dia-titulo").textContent = `Eventos del ${diaSeleccionado} de enero (${evsDia.length})`;
+    document.getElementById("cal-eventos-dia").innerHTML = evsDia.length
+      ? evsDia.map(tarjetaEventoHTML).join("")
+      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 2, 3, 4 o 10.</div>`;
+
+    const filtrados = EVENTOS.filter(e => filtroActual === "todos" || e.eje === filtroActual);
+    document.getElementById("cal-semana-lista").innerHTML = filtrados.map(e => `
+      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-4 cursor-pointer border border-black/5 hover:brightness-95 transition" style="background:${e.bgSemana};">
+        <div class="text-[11px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
+        <div class="font-display font-extrabold text-base mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
+      </div>`).join("");
+
+    document.getElementById("vista-cal-lista").innerHTML = filtrados.map(tarjetaEventoHTML).join("");
+  }
+
+  function claseEje(eje) {
+    if (eje === "aprender") return "chip-aprender";
+    if (eje === "explorar") return "chip-explorar";
+    if (eje === "cuidar") return "chip-cuidar";
+    return "chip-celebrar";
+  }
+
+  function tarjetaEventoHTML(e) {
+    return `
+      <article onclick="abrirEvento(${e.id})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+        <img src="${e.foto}" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl object-cover shrink-0" />
+        <div class="flex-1 min-w-0">
+          <h4 class="font-display font-extrabold text-sm lg:text-base leading-tight truncate" style="color:var(--fronda-purple);">${e.titulo}</h4>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--fronda-teal);">${e.hora}</p>
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${claseEje(e.eje)}">${e.chips[0]}</span>
+          </div>
+        </div>
+        <svg class="w-5 h-5 shrink-0 mr-1" style="color:var(--fronda-magenta);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </article>`;
+  }
+
+  function abrirEvento(id) {
+    const e = EVENTOS.find(x => x.id === id);
+    if (!e) return;
+    eventoActivo = e;
+    document.getElementById("me-img").src = e.foto;
+    document.getElementById("me-titulo").textContent = e.titulo;
+    document.getElementById("me-fecha").textContent = e.fecha;
+    document.getElementById("me-hora").textContent = e.hora;
+    document.getElementById("me-lugar").textContent = e.lugar;
+    document.getElementById("me-acceso").textContent = e.acceso;
+    document.getElementById("me-desc").textContent = e.desc;
+
+    const vWrap = document.getElementById("me-video-wrap");
+    const vEl = document.getElementById("me-video");
+    if (e.video) {
+      vEl.src = e.video;
+      vWrap.classList.remove("hidden");
+    } else {
+      vEl.pause();
+      vEl.src = "";
+      vWrap.classList.add("hidden");
+    }
+
+    const linkEl = document.getElementById("me-enlace-externo");
+    if (e.url) {
+      linkEl.href = e.url;
+      linkEl.classList.remove("hidden");
+    } else {
+      linkEl.classList.add("hidden");
+    }
+
+    document.getElementById("me-chips").innerHTML = e.chips.map((c, i) => `
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full ${i === 0 ? claseEje(e.eje) : ''}"
+            style="${i === 0 ? '' : `background:${i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);`}">${c}</span>`).join("");
+
+    const m = document.getElementById("modal-evento");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function abrirParadaModal(idx) {
+    const p = PARADAS[idx];
+    if (!p) return;
+    eventoActivo = {
+      titulo: p.titulo,
+      fecha: "Ría de Vigo · Acceso libre",
+      hora: "Consultar mareas",
+      lugar: p.zona,
+      url: MAREAS_URL
+    };
+    document.getElementById("me-img").src = p.foto;
+    document.getElementById("me-titulo").textContent = p.titulo;
+    document.getElementById("me-fecha").textContent = "Ría de Vigo · Todo el año";
+    document.getElementById("me-hora").textContent = "Sujeto a mareas y oleaje";
+    document.getElementById("me-lugar").textContent = p.zona;
+    document.getElementById("me-acceso").textContent = "Verificá mareas antes de bajar a rocas";
+    document.getElementById("me-desc").textContent = p.detalle;
+    document.getElementById("me-video-wrap").classList.add("hidden");
+
+    const linkEl = document.getElementById("me-enlace-externo");
+    linkEl.href = MAREAS_URL;
+    linkEl.textContent = "🌊 Ver tabla de mareas";
+    linkEl.classList.remove("hidden");
+
+    document.getElementById("me-chips").innerHTML = `
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full chip-explorar">Ecoguía</span>
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full" style="background:#BFF5EA; color:var(--fronda-purple);">Rías Baixas</span>
+    `;
+
+    const m = document.getElementById("modal-evento");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function sorprendeme() {
+    const idx = Math.floor(Math.random() * PARADAS.length);
+    abrirParadaModal(idx);
+  }
+
+  function cerrarModalEvento() {
+    const vEl = document.getElementById("me-video");
+    if (vEl) vEl.pause();
+    const m = document.getElementById("modal-evento");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  function confirmarInscripcion() {
+    cerrarModalEvento();
+    if (!eventoActivo) return;
+    document.getElementById("mc-titulo").textContent = eventoActivo.titulo;
+    document.getElementById("mc-meta").textContent = `${eventoActivo.fecha} · ${eventoActivo.hora} · ${eventoActivo.lugar}`;
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.remove("hidden");
+    mc.classList.add("flex");
+  }
+
+  function cerrarConfirmacion() {
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.add("hidden");
+    mc.classList.remove("flex");
+  }
+
+  const map = L.map("map", { zoomControl: false }).setView([42.195, -8.84], 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+  PARADAS.forEach((p, idx) => {
+    const marker = L.marker([p.lat, p.lng]).addTo(map).bindPopup(`<strong>${p.titulo}</strong><br>${p.zona}`);
+    marker.on("click", () => abrirParadaModal(idx));
+  });
+
+  document.getElementById("lista-paradas").innerHTML = PARADAS.map((p, idx) => `
+    <div onclick="abrirParadaModal(${idx})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+      <img src="${p.foto}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+      <div>
+        <h4 class="font-display font-extrabold text-sm lg:text-base" style="color:var(--fronda-purple);">${p.titulo}</h4>
+        <p class="text-[11px] font-semibold" style="color:var(--fronda-teal);">${p.zona}</p>
+        <p class="text-[11px] opacity-75 leading-snug mt-0.5">${p.detalle}</p>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("grid-fauna").innerHTML = FAUNA.map(f => `
+    <div class="bg-white rounded-2xl overflow-hidden border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${f.foto}" class="w-full h-32 object-cover" />
+      <div class="p-2.5">
+        <div class="font-display font-extrabold text-xs" style="color:var(--fronda-purple);">${f.nombre}</div>
+        <div class="text-[10px] font-bold opacity-65">${f.tag}</div>
+      </div>
+    </div>`).join("");
+
+  function renderBitacora() {
+    document.getElementById("grid-bitacora").innerHTML = BITACORA.map((f, i) => `
+      <div class="polaroid ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
+        <img src="${f.src}" class="w-full h-40 object-cover object-top rounded-sm" />
+        <p class="text-[11px] font-bold text-center mt-2.5" style="color:var(--fronda-purple);">${f.texto}</p>
+      </div>`).join("");
+  }
+
+  function agregarFotoBitacora(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      BITACORA.unshift({ src: e.target.result, texto: "Nuevo recuerdo" });
+      renderBitacora();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function descargarDiploma() {
+    const txt = "DIPLOMA FRONDA EXPANSIVA
+Gracias por sumarte al cuidado de las Rías Baixas.
+Fecha: " + new Date().toLocaleDateString("es-ES");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+    a.download = "diploma-fronda.txt";
+    a.click();
+  }
+
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=42.2406&longitude=-8.7207&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FMadrid")
+    .then(r => r.json())
+    .then(d => {
+      const c = d.current;
+      const llueve = c.precipitation > 0 || [51,53,55,61,63,65,80,81,82,95].includes(c.weather_code);
+      document.getElementById("clima-home").textContent = `Vigo hoy: ${Math.round(c.temperature_2m)}°C · ${llueve ? "Lluvia (llevá capa)" : "Buen día para salir"}`;
+    })
+    .catch(() => { document.getElementById("clima-home").textContent = "Ría de Vigo · Clima no disponible"; });
+
+  renderCalendario();
+  renderBitacora();
+
+  window.addEventListener("load", () => {
+    setTimeout(() => map.invalidateSize(), 300);
+  });
 </script>
+
 </body>
 </html>

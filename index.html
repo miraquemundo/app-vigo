@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fronda Expansiva · Rías Baixas</title>
   <link rel="apple-touch-icon" href="FRONDAexpansiva.png" />
-  <link rel="icon" type="image/png" href="logo-fronda-sin-fondo.png" />
+  <link rel="icon" type="image/png" href="logo-frenda-sin-fondo.png" />
 
   <!-- Google Fonts: Bricolage Grotesque + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,7 +80,8 @@
       color: var(--fronda-white);
       font-weight: 800;
       border-radius: 18px 26px 14px 22px;
-      box-shadow: var(--glow-magenta);
+      border: 1.5px solid rgba(255, 194, 226, 0.78);
+      box-shadow: 0 0 18px rgba(229, 0, 127, 0.42), 0 8px 22px rgba(63, 2, 87, 0.22);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
     .btn-magenta:hover { filter: brightness(1.06); transform: translateY(-1px); }
@@ -99,7 +100,11 @@
     .btn-home-nav.primary-lime {
       background: var(--fronda-lime);
       color: var(--fronda-purple);
-      border-color: rgba(63, 2, 87, 0.12);
+      border: 2px solid var(--fronda-purple);
+      box-shadow: 0 6px 0 var(--fronda-purple), 0 12px 24px rgba(37, 0, 51, 0.28);
+    }
+    .btn-home-nav.primary-lime:hover {
+      box-shadow: 0 4px 0 var(--fronda-purple), 0 14px 28px rgba(37, 0, 51, 0.34);
     }
 
     /* Pills de navegación escritorio */
@@ -137,11 +142,11 @@
     .view-pill.active {
       background: var(--fronda-magenta);
       color: #fff;
-      border-color: var(--fronda-magenta);
-      box-shadow: var(--glow-magenta);
+      border: 1.5px solid rgba(255, 194, 226, 0.85);
+      box-shadow: 0 0 14px rgba(229, 0, 127, 0.45), var(--glow-magenta);
     }
 
-    /* Chips de categoría (Design System Fronda) */
+    /* Chips de categoría */
     .chip-aprender { background: #B56BFF; color: #250033; }
     .chip-explorar { background: #FF7A1A; color: #250033; }
     .chip-cuidar { background: #05C2C7; color: #250033; }
@@ -164,7 +169,9 @@
       background: var(--fronda-lime);
       color: var(--fronda-purple);
       font-weight: 800;
-      box-shadow: 0 3px 10px rgba(63, 2, 87, 0.14);
+      outline: 2px solid var(--fronda-purple);
+      outline-offset: -2px;
+      box-shadow: 0 0 0 3px rgba(204, 255, 2, 0.35), 0 6px 14px rgba(63, 2, 87, 0.22);
     }
     .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
     .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
@@ -208,6 +215,13 @@
       background: var(--fronda-lime);
       color: var(--fronda-purple);
       font-weight: 800;
+      box-shadow: 0 0 14px rgba(204, 255, 2, 0.45);
+    }
+
+    #modal-mareas > div,
+    #modal-evento > div,
+    #modal-confirmacion > div {
+      border: 1.5px solid rgba(63, 2, 87, 0.14);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -218,11 +232,11 @@
 
 <div class="app-shell">
 
-  <!-- CABECERA DE ESCRITORIO (3 secciones: Inicio, Calendario, Ecoguía) -->
+  <!-- CABECERA DE ESCRITORIO (sin botón de mareas arriba) -->
   <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30"
           style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
     <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left cursor-pointer">
-      <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-10 h-10 object-contain drop-shadow" />
+      <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-10 h-10 object-contain drop-shadow" />
       <div class="leading-none">
         <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
         <span class="font-display font-semibold text-xs tracking-widest text-white/85 block">EXPANSIVA</span>
@@ -242,15 +256,10 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         Ecoguía
       </button>
-      <button onclick="abrirMareas()"
-              class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-        Mareas hoy
-      </button>
     </nav>
   </header>
 
-  <!-- 1. INICIO -->
+  <!-- 1. INICIO (un solo botón de mareas abajo) -->
   <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
            style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,142,155,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
     <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
@@ -258,17 +267,12 @@
       <div class="lg:col-span-7 flex flex-col justify-between gap-6">
         <div class="flex items-center justify-between lg:hidden">
           <div class="flex items-center gap-2.5">
-            <img src="logo-fronda-sin-fondo.png" alt="Fronda Expansiva" onerror="this.src='FRONDA.png'" class="w-12 h-12 object-contain drop-shadow-lg" />
+            <img src="logo-frenda-sin-fondo.png" alt="Fronda Expansiva" onerror="this.src='FRONDA.png'" class="w-12 h-12 object-contain drop-shadow-lg" />
             <div class="leading-none text-white">
               <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
               <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
             </div>
           </div>
-          <button onclick="abrirMareas()"
-                  class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm cursor-pointer inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-            Mareas hoy
-          </button>
         </div>
 
         <div class="space-y-2.5 my-4 lg:my-0">
@@ -322,65 +326,88 @@
     </div>
   </section>
 
-  <!-- 2. CALENDARIO -->
+  <!-- 2. CALENDARIO (Estética fiel a la lámina Fronda Pop Orgánico) -->
   <section id="tab-calendario" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
-            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
-      <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            style="background: var(--fronda-purple);">
+      <div class="flex items-center gap-2.5">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer" aria-label="Volver al inicio">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         </button>
-        <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
+        <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Calendario</h2>
       </div>
-      <button onclick="abrirMareas()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer" style="background:var(--fronda-lime); color:var(--fronda-purple);">Mareas</button>
+      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Enero 2027</span>
     </header>
 
-    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario de actividades</h2>
+          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario</h2>
           <p class="hidden lg:block text-sm opacity-75">Aprender, Explorar, Cuidar y Celebrar en la Ría de Vigo y Galicia.</p>
         </div>
-        <div class="flex gap-2">
-          <button class="view-pill" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
-          <button class="view-pill active" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
+        <!-- Selector Mes / Semana / Lista estilo píldora -->
+        <div class="grid grid-cols-3 gap-2 w-full sm:w-auto bg-white/80 p-1.5 rounded-full border border-[#3F0257]/15">
+          <button class="view-pill active" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
+          <button class="view-pill" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
           <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
         </div>
       </div>
 
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer"
-                style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
-        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Aprender</button>
-        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Explorar</button>
-        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Cuidar</button>
-        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Celebrar</button>
+      <!-- Barra de filtros estilo lámina (Filtros (n) + Tipo + Temática + Zona) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="abrirSheetFiltros('todos')" id="btn-filtros-count"
+                class="text-xs font-extrabold px-3.5 py-2 rounded-full shrink-0 cursor-pointer inline-flex items-center gap-1.5 border-2 border-[#3F0257]"
+                style="background:var(--fronda-lime); color:var(--fronda-purple);">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Filtros
+        </button>
+        <button onclick="abrirSheetFiltros('eje')" id="btn-filtro-eje"
+                class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-[#3F0257]/20 text-[#3F0257] shrink-0 cursor-pointer inline-flex items-center gap-1">
+          Tipo <span>▾</span>
+        </button>
+        <button onclick="abrirSheetFiltros('zona')" id="btn-filtro-zona"
+                class="text-xs font-bold px-3.5 py-2 rounded-full bg-white border border-[#3F0257]/20 text-[#3F0257] shrink-0 cursor-pointer inline-flex items-center gap-1">
+          Zona <span>▾</span>
+        </button>
+        <button id="btn-limpiar-filtros" onclick="limpiarFiltros()" class="hidden text-xs font-extrabold px-3 py-1.5 rounded-full text-[#E5007F] shrink-0 cursor-pointer">
+          Limpiar
+        </button>
       </div>
 
-      <div id="vista-cal-mes" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-black/10" style="box-shadow: var(--card-shadow);">
+      <!-- VISTA MES -->
+      <div id="vista-cal-mes" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-[#3F0257]/12" style="box-shadow: var(--card-shadow);">
           <div class="flex items-center justify-between mb-3">
-            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);">Enero 2027</span>
-            <span class="text-xs font-semibold opacity-60">Galicia · Rías Baixas</span>
+            <button onclick="cambiarMes(-1)" class="w-9 h-9 rounded-full flex items-center justify-center text-[#3F0257] hover:bg-[#F3EFE6] cursor-pointer" aria-label="Mes anterior">‹</button>
+            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);" id="cal-mes-titulo">Enero 2027</span>
+            <button onclick="cambiarMes(1)" class="w-9 h-9 rounded-full flex items-center justify-center text-[#3F0257] hover:bg-[#F3EFE6] cursor-pointer" aria-label="Mes siguiente">›</button>
           </div>
           <div class="grid grid-cols-7 text-center text-[11px] font-bold opacity-55 mb-2">
             <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
           </div>
           <div class="grid grid-cols-7 gap-y-1 text-center" id="cal-grid"></div>
         </div>
-        <div class="lg:col-span-6">
-          <h3 class="text-base font-extrabold mb-3" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 4 de enero</h3>
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="text-base font-extrabold" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 4 de enero (2)</h3>
           <div id="cal-eventos-dia" class="space-y-3"></div>
         </div>
       </div>
 
-      <div id="vista-cal-semana" class="space-y-3 max-w-3xl">
-        <p class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Semana del 4 al 10 de enero de 2027</p>
-        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" id="cal-semana-lista" style="box-shadow: var(--card-shadow);"></div>
+      <!-- VISTA SEMANA (Grilla horaria tipo lámina 3) -->
+      <div id="vista-cal-semana" class="hidden space-y-3 max-w-4xl">
+        <div class="flex items-center justify-between bg-white rounded-2xl px-4 py-2.5 border border-[#3F0257]/12">
+          <button onclick="moverSemana(-7)" class="text-lg font-extrabold text-[#3F0257] px-2 cursor-pointer">‹</button>
+          <p class="font-display font-extrabold text-sm sm:text-base" style="color:var(--fronda-purple);" id="cal-semana-titulo">4 – 10 de enero de 2027</p>
+          <button onclick="moverSemana(7)" class="text-lg font-extrabold text-[#3F0257] px-2 cursor-pointer">›</button>
+        </div>
+        <div class="bg-white rounded-3xl p-4 border border-[#3F0257]/12 relative overflow-hidden" style="box-shadow: var(--card-shadow);">
+          <div id="cal-semana-grid" class="space-y-2"></div>
+        </div>
       </div>
 
-      <div id="vista-cal-lista" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <!-- VISTA LISTA -->
+      <div id="vista-cal-lista" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
@@ -392,10 +419,10 @@
         <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
+        <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Ecoguía</h2>
       </div>
-      <button onclick="abrirMareas()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer" style="background:var(--fronda-lime); color:var(--fronda-purple);">Mareas</button>
+      <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
     </header>
 
     <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -443,8 +470,8 @@
     </div>
   </section>
 
-  <!-- SHEET / MODAL: MAREAS DE VIGO (Diseño Fronda: violeta + lima + turquesa) -->
-  <div id="modal-mareas" class="fixed inset-0 bg-[#250033]/75 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarMareas()">
+  <!-- SHEET / MODAL: MAREAS DE VIGO -->
+  <div id="modal-mareas" class="fixed inset-0 bg-[#250033]/75 z-50 hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarMareas()">
     <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background: var(--fronda-cream);">
       <div class="px-5 py-4 text-white flex items-center justify-between" style="background: var(--fronda-purple);">
         <div class="flex items-center gap-2.5">
@@ -498,15 +525,47 @@
     </div>
   </div>
 
+  <!-- SHEET: FILTROS (Tipo / Zona) -->
+  <div id="modal-filtros" class="fixed inset-0 bg-[#250033]/70 z-50 hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarSheetFiltros()">
+    <div class="w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl p-5 space-y-4" style="background: var(--fronda-cream);">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold font-display" style="color:var(--fronda-purple);">Filtrar actividades</h3>
+        <button onclick="cerrarSheetFiltros()" class="w-9 h-9 rounded-full bg-[#3F0257]/10 text-[#3F0257] font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider opacity-70">Eje / Tipo</p>
+        <div class="flex flex-wrap gap-2" id="sheet-ejes"></div>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider opacity-70">Zona</p>
+        <div class="flex flex-wrap gap-2" id="sheet-zonas"></div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="limpiarFiltros(); cerrarSheetFiltros();" class="flex-1 py-2.5 rounded-2xl text-xs font-extrabold border-2 border-[#3F0257] text-[#3F0257] cursor-pointer">Limpiar</button>
+        <button onclick="cerrarSheetFiltros()" class="btn-magenta flex-1 py-2.5 text-xs cursor-pointer">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: DETALLE DE ACTIVIDAD / PARADA -->
   <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
     <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
       <div class="relative h-56 shrink-0">
         <img id="me-img" src="" alt="" class="w-full h-full object-cover" />
         <button onclick="cerrarModalEvento()"
-                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer" aria-label="Cerrar">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         </button>
+        <div class="absolute top-3 right-3 flex gap-2">
+          <button id="me-btn-fav" onclick="toggleFavoritoActivo()"
+                  class="bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer" aria-label="Guardar">
+            ♡
+          </button>
+          <button onclick="compartirActivo()"
+                  class="bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer" aria-label="Compartir">
+            ↗
+          </button>
+        </div>
       </div>
       <div class="p-5 overflow-y-auto space-y-3.5">
         <div>
@@ -719,8 +778,11 @@
   ];
 
   let diaSeleccionado = 4;
-  let filtroActual = "todos";
+  let filtroEje = "todos";
+  let filtroZona = "todas";
   let eventoActivo = null;
+  let favoritos = new Set();
+  let semanaOffsetDias = 0;
 
   function irATab(tabId) {
     document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
@@ -747,25 +809,113 @@
     });
   }
 
-  function filtrarCal(eje, btn) {
-    filtroActual = eje;
-    document.querySelectorAll(".cal-filter").forEach(b => {
-      b.style.background = "#fff";
-      b.style.color = "var(--fronda-ink)";
-      b.classList.add("border", "border-black/10");
-    });
-    btn.style.background = "var(--fronda-lime)";
-    btn.style.color = "var(--fronda-purple)";
-    btn.classList.remove("border", "border-black/10");
+  function cumpleFiltros(e) {
+    const okEje = filtroEje === "todos" || e.eje === filtroEje;
+    const okZona = filtroZona === "todas" || e.lugar.toLowerCase().includes(filtroZona.toLowerCase());
+    return okEje && okZona;
+  }
+
+  function actualizarChipsFiltro() {
+    const activos = (filtroEje !== "todos" ? 1 : 0) + (filtroZona !== "todas" ? 1 : 0);
+    const btnCount = document.getElementById("btn-filtros-count");
+    if (btnCount) {
+      btnCount.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg> Filtros${activos ? ` (${activos})` : ""}`;
+    }
+    const btnEje = document.getElementById("btn-filtro-eje");
+    if (btnEje) btnEje.innerHTML = `${filtroEje === "todos" ? "Tipo" : filtroEje[0].toUpperCase() + filtroEje.slice(1)} <span>▾</span>`;
+    const btnZona = document.getElementById("btn-filtro-zona");
+    if (btnZona) btnZona.innerHTML = `${filtroZona === "todas" ? "Zona" : filtroZona} <span>▾</span>`;
+    const btnLimpiar = document.getElementById("btn-limpiar-filtros");
+    if (btnLimpiar) btnLimpiar.classList.toggle("hidden", activos === 0);
+  }
+
+  function abrirSheetFiltros() {
+    const ejes = [
+      { id: "todos", label: "Todos" },
+      { id: "aprender", label: "Aprender" },
+      { id: "explorar", label: "Explorar" },
+      { id: "cuidar", label: "Cuidar" },
+      { id: "celebrar", label: "Celebrar" }
+    ];
+    document.getElementById("sheet-ejes").innerHTML = ejes.map(x => `
+      <button onclick="filtroEje='${x.id}'; abrirSheetFiltros(); renderCalendario();"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer border ${filtroEje === x.id ? 'border-[#3F0257]' : 'border-black/15 bg-white'}"
+              style="${filtroEje === x.id ? 'background:var(--fronda-lime); color:var(--fronda-purple);' : ''}">${x.label}</button>
+    `).join("");
+
+    const zonas = ["todas", "Vigo", "Baiona", "Moaña", "Zas"];
+    document.getElementById("sheet-zonas").innerHTML = zonas.map(z => `
+      <button onclick="filtroZona='${z}'; abrirSheetFiltros(); renderCalendario();"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer border ${filtroZona === z ? 'border-[#3F0257]' : 'border-black/15 bg-white'}"
+              style="${filtroZona === z ? 'background:var(--fronda-lime); color:var(--fronda-purple);' : ''}">${z === "todas" ? "Todas" : z}</button>
+    `).join("");
+
+    const m = document.getElementById("modal-filtros");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function cerrarSheetFiltros() {
+    const m = document.getElementById("modal-filtros");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  function limpiarFiltros() {
+    filtroEje = "todos";
+    filtroZona = "todas";
+    cambiarVistaCal("mes");
+  renderCalendario();
+  }
+
+  function cambiarMes(delta) {
+    diaSeleccionado = Math.min(31, Math.max(1, diaSeleccionado + delta * 7));
     renderCalendario();
   }
 
+  function moverSemana(delta) {
+    semanaOffsetDias += delta;
+    renderCalendario();
+  }
+
+  function toggleFavorito(id, ev) {
+    if (ev) ev.stopPropagation();
+    if (favoritos.has(id)) favoritos.delete(id);
+    else favoritos.add(id);
+    renderCalendario();
+    if (eventoActivo && eventoActivo.id === id) actualizarIconoFav();
+  }
+
+  function toggleFavoritoActivo() {
+    if (!eventoActivo || !eventoActivo.id) return;
+    toggleFavorito(eventoActivo.id);
+  }
+
+  function actualizarIconoFav() {
+    const btn = document.getElementById("me-btn-fav");
+    if (!btn || !eventoActivo) return;
+    const isFav = favoritos.has(eventoActivo.id);
+    btn.textContent = isFav ? "♥" : "♡";
+    btn.style.color = isFav ? "#E5007F" : "#3F0257";
+  }
+
+  function compartirActivo() {
+    if (!eventoActivo) return;
+    const texto = `${eventoActivo.titulo} · ${eventoActivo.fecha} · ${eventoActivo.lugar}`;
+    if (navigator.share) {
+      navigator.share({ title: "Fronda Expansiva", text: texto, url: eventoActivo.url || location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(texto).catch(() => {});
+    }
+  }
+
   function renderCalendario() {
+    actualizarChipsFiltro();
     const grid = document.getElementById("cal-grid");
     grid.innerHTML = "";
     for (let i = 0; i < 4; i++) grid.innerHTML += `<div></div>`;
     for (let d = 1; d <= 31; d++) {
-      const evs = EVENTOS.filter(e => e.dia === d && (filtroActual === "todos" || e.eje === filtroActual));
+      const evs = EVENTOS.filter(e => e.dia === d && cumpleFiltros(e));
       const dots = evs.map(e => `<span class="cal-dot" style="background:${e.colorDot}"></span>`).join("");
       const btn = document.createElement("button");
       btn.className = "cal-day" + (d === diaSeleccionado ? " selected" : "");
@@ -774,20 +924,45 @@
       grid.appendChild(btn);
     }
 
-    const evsDia = EVENTOS.filter(e => e.dia === diaSeleccionado && (filtroActual === "todos" || e.eje === filtroActual));
+    const evsDia = EVENTOS.filter(e => e.dia === diaSeleccionado && cumpleFiltros(e));
     document.getElementById("cal-dia-titulo").textContent = `Eventos del ${diaSeleccionado} de enero (${evsDia.length})`;
     document.getElementById("cal-eventos-dia").innerHTML = evsDia.length
       ? evsDia.map(tarjetaEventoHTML).join("")
-      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 2, 3, 4 o 10.</div>`;
+      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día con los filtros actuales. Probá el 2, 3, 4 o 10.</div>`;
 
-    const filtrados = EVENTOS.filter(e => filtroActual === "todos" || e.eje === filtroActual);
-    document.getElementById("cal-semana-lista").innerHTML = filtrados.map(e => `
-      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-4 cursor-pointer border border-black/5 hover:brightness-95 transition" style="background:${e.bgSemana};">
-        <div class="text-[11px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
-        <div class="font-display font-extrabold text-base mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
-      </div>`).join("");
+    const filtrados = EVENTOS.filter(cumpleFiltros);
+    const baseInicio = Math.max(1, 4 + semanaOffsetDias);
+    const baseFin = Math.min(31, baseInicio + 6);
+    const semTit = document.getElementById("cal-semana-titulo");
+    if (semTit) semTit.textContent = `${baseInicio} – ${baseFin} de enero de 2027`;
 
-    document.getElementById("vista-cal-lista").innerHTML = filtrados.map(tarjetaEventoHTML).join("");
+    const semGrid = document.getElementById("cal-semana-grid");
+    if (semGrid) {
+      const horas = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+      semGrid.innerHTML = horas.map(h => {
+        const horaNum = parseInt(h.slice(0,2), 10);
+        const matches = filtrados.filter(e => {
+          const m = e.hora.match(/(\d{1,2}):/);
+          return m && parseInt(m[1], 10) === horaNum;
+        });
+        const bloques = matches.map(e => `
+          <div onclick="abrirEvento(${e.id})" class="flex-1 rounded-2xl px-3.5 py-2.5 cursor-pointer border border-[#3F0257]/12 hover:brightness-95 transition" style="background:${e.bgSemana};">
+            <div class="text-[10px] font-extrabold uppercase opacity-75">${e.fecha.split(" de ")[0]} · ${e.hora}</div>
+            <div class="font-display font-extrabold text-sm text-[#3F0257]">${e.titulo}</div>
+          </div>
+        `).join("");
+        return `
+          <div class="grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-start py-1.5 border-b border-dashed border-[#3F0257]/10 last:border-0">
+            <span class="text-[11px] font-mono font-bold text-[#3F0257]/55 pt-1">${h}</span>
+            <div class="flex flex-wrap gap-2 min-h-[28px]">${bloques}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("vista-cal-lista").innerHTML = filtrados.length
+      ? filtrados.map(tarjetaEventoHTML).join("")
+      : `<div class="col-span-full bg-white rounded-2xl p-6 text-xs opacity-70 text-center border border-black/10">No hay actividades con esos filtros.</div>`;
   }
 
   function claseEje(eje) {
@@ -808,7 +983,9 @@
             <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${claseEje(e.eje)}">${e.chips[0]}</span>
           </div>
         </div>
-        <svg class="w-5 h-5 shrink-0 mr-1" style="color:var(--fronda-magenta);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <button onclick="toggleFavorito(${e.id}, event)" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:bg-[#F3EFE6] cursor-pointer text-base" style="color:${favoritos.has(e.id) ? '#E5007F' : '#3F0257'};" aria-label="Guardar">
+          ${favoritos.has(e.id) ? '♥' : '♡'}
+        </button>
       </article>`;
   }
 
@@ -847,6 +1024,7 @@
       <span class="text-[10px] font-extrabold px-3 py-1 rounded-full ${i === 0 ? claseEje(e.eje) : ''}"
             style="${i === 0 ? '' : `background:${i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);`}">${c}</span>`).join("");
 
+    actualizarIconoFav();
     const m = document.getElementById("modal-evento");
     m.classList.remove("hidden");
     m.classList.add("flex");

@@ -242,9 +242,10 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         Ecoguía
       </button>
-      <button onclick="irAMareas()"
-              class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer">
-        🌊 Mareas hoy
+      <button onclick="abrirMareas()"
+              class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+        Mareas hoy
       </button>
     </nav>
   </header>
@@ -263,9 +264,10 @@
               <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
             </div>
           </div>
-          <button onclick="irAMareas()"
-                  class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm cursor-pointer">
-            🌊 Mareas hoy
+          <button onclick="abrirMareas()"
+                  class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm cursor-pointer inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            Mareas hoy
           </button>
         </div>
 
@@ -307,10 +309,12 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
 
-        <button onclick="irAMareas()" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
+        <button onclick="abrirMareas()" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
           <span class="flex items-center gap-3.5">
-            <span class="text-xl leading-none">🌊</span>
-            Tabla de mareas · Vigo
+            <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background: var(--fronda-purple); color: var(--fronda-lime);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            </span>
+            Mareas · Ría de Vigo
           </span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
@@ -318,7 +322,7 @@
     </div>
   </section>
 
-  <!-- 2. CALENDARIO (Ejes Aprender, Explorar, Cuidar, Celebrar + Actividades enero 2027) -->
+  <!-- 2. CALENDARIO -->
   <section id="tab-calendario" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
@@ -329,7 +333,7 @@
         <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Calendario</h2>
       </div>
-      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Enero 2027 · Galicia</span>
+      <button onclick="abrirMareas()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer" style="background:var(--fronda-lime); color:var(--fronda-purple);">Mareas</button>
     </header>
 
     <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
@@ -345,14 +349,13 @@
         </div>
       </div>
 
-      <!-- Filtros por eje del Design System Fronda -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer"
                 style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
-        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">📚 Aprender</button>
-        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🧭 Explorar</button>
-        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🌊 Cuidar</button>
-        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🎉 Celebrar</button>
+        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Aprender</button>
+        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Explorar</button>
+        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Cuidar</button>
+        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Celebrar</button>
       </div>
 
       <div id="vista-cal-mes" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -381,7 +384,7 @@
     </div>
   </section>
 
-  <!-- 3. ECOGUÍA (Mapa OpenStreetMap + Paradas + Sorpréndeme + Video Aldán + Fauna) -->
+  <!-- 3. ECOGUÍA -->
   <section id="tab-ecoguia" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
@@ -392,7 +395,7 @@
         <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Ecoguía</h2>
       </div>
-      <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
+      <button onclick="abrirMareas()" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer" style="background:var(--fronda-lime); color:var(--fronda-purple);">Mareas</button>
     </header>
 
     <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -410,7 +413,7 @@
             <button onclick="sorprendeme()"
                     class="text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer shadow"
                     style="background:var(--fronda-lime); color:var(--fronda-purple);">
-              🎲 Sorpréndeme
+              Sorpréndeme
             </button>
           </div>
           <div id="lista-paradas" class="space-y-3"></div>
@@ -440,6 +443,61 @@
     </div>
   </section>
 
+  <!-- SHEET / MODAL: MAREAS DE VIGO (Diseño Fronda: violeta + lima + turquesa) -->
+  <div id="modal-mareas" class="fixed inset-0 bg-[#250033]/75 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarMareas()">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background: var(--fronda-cream);">
+      <div class="px-5 py-4 text-white flex items-center justify-between" style="background: var(--fronda-purple);">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--fronda-lime); color: var(--fronda-purple);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </span>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#D8FB02]">Ría de Vigo · Referencia</p>
+            <h3 class="text-lg font-extrabold leading-tight">Estado de mareas</h3>
+          </div>
+        </div>
+        <button onclick="cerrarMareas()" class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="rounded-2xl p-4" style="background: var(--fronda-lime); color: var(--fronda-purple);">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider">Ventana intermareal</p>
+          <p class="text-2xl font-extrabold font-display mt-0.5">Bajamar · 15:55 h</p>
+          <p class="text-xs font-bold mt-1 opacity-85">Ideal para pozas y rocas en Baiona · Pleamar 09:40 h (3,4 m)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-white rounded-2xl p-3.5 border border-[#D9A6FF]">
+            <p class="font-bold opacity-65">Coeficiente</p>
+            <p class="text-lg font-extrabold font-display mt-0.5" style="color: var(--fronda-purple);">72 · Moderado</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-[#D9A6FF]">
+            <p class="font-bold opacity-65">Recomendación</p>
+            <p class="text-sm font-extrabold mt-1" style="color: var(--fronda-teal);">Calzado adherente</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p class="font-extrabold" style="color: var(--fronda-purple);">Tramos del día (referencia)</p>
+          <div class="flex justify-between"><span>Pleamar</span><span class="font-bold">09:40 · 3,4 m</span></div>
+          <div class="flex justify-between"><span>Bajamar</span><span class="font-bold">15:55 · 0,8 m</span></div>
+          <div class="flex justify-between"><span>Pleamar nocturna</span><span class="font-bold">22:10 · 3,2 m</span></div>
+        </div>
+
+        <div class="space-y-2">
+          <a href="https://tablademareas.com/es/pontevedra/vigo#tabla-mareas" target="_blank" rel="noopener"
+             class="btn-magenta w-full py-3 text-xs flex items-center justify-center gap-2">
+            Abrir tabla completa externa ↗
+          </a>
+          <button onclick="cerrarMareas()" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2 cursor-pointer"
+                  style="border-color: var(--fronda-purple); color: var(--fronda-purple);">
+            Volver a Fronda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: DETALLE DE ACTIVIDAD / PARADA -->
   <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
     <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
@@ -465,10 +523,10 @@
         <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
           <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
         </div>
-        <button onclick="irAMareas()"
+        <button onclick="cerrarModalEvento(); abrirMareas();"
                 class="w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2 cursor-pointer"
                 style="border-color:var(--fronda-teal); color:var(--fronda-teal);">
-          🌊 Ir directo a la placa de mareas
+          Consultar mareas de la Ría
         </button>
         <a id="me-enlace-externo" href="#" target="_blank" rel="noopener"
            class="hidden w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2"
@@ -527,8 +585,16 @@
 <script>
   const MAREAS_URL = "https://tablademareas.com/es/pontevedra/vigo#tabla-mareas";
 
-  function irAMareas() {
-    window.open(MAREAS_URL, "_blank", "noopener,noreferrer");
+  function abrirMareas() {
+    const m = document.getElementById("modal-mareas");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function cerrarMareas() {
+    const m = document.getElementById("modal-mareas");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
   }
 
   const EVENTOS = [
@@ -640,7 +706,7 @@
       zona: "Baiona · Oleaje y biodiversidad",
       lat: 42.1200, lng: -8.8600,
       foto: "Baiona-04.jpeg",
-      detalle: "Revisá el botón de mareas antes de acercarte a las rocas."
+      detalle: "Revisá el estado de mareas antes de acercarte a las rocas."
     }
   ];
 
@@ -807,7 +873,7 @@
 
     const linkEl = document.getElementById("me-enlace-externo");
     linkEl.href = MAREAS_URL;
-    linkEl.textContent = "🌊 Ver tabla de mareas";
+    linkEl.textContent = "Ver tabla externa ↗";
     linkEl.classList.remove("hidden");
 
     document.getElementById("me-chips").innerHTML = `

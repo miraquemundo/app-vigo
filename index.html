@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vigo · Rías Baixas — Fronda Expansiva</title>
+  <title>Fronda · Rías Baixas</title>
+  <link rel="apple-touch-icon" href="logo fronda 4-02.png" />
+  <link rel="icon" type="image/png" href="logo fronda 4-02.png" />
 
-  <link rel="apple-touch-icon" href="FRONDAexpansiva.png" />
-  <link rel="icon" type="image/png" href="FRONDAexpansiva.png" />
-
+  <!-- Google Fonts: Bricolage Grotesque + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -18,60 +18,208 @@
 
   <style>
     :root {
-      --fronda-teal: #008E9B;
-      --fronda-deep: #0F4C5C;
+      --fronda-purple: #3F0257;
+      --fronda-magenta: #E5007F;
+      --fronda-teal: #006B70;
+      --fronda-lime: #CCFF02;
+      --fronda-paper: #F3EFE6;
+      --fronda-ink: #211827;
+      --fronda-white: #FFFFFF;
+
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --glow-magenta: 0 8px 22px rgba(229, 0, 127, 0.34);
+      --card-shadow: 0 8px 24px rgba(63, 2, 87, 0.08);
     }
+
+    * { box-sizing: border-box; }
     body {
-      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: #e2e8f0;
+      font-family: var(--font-body);
+      background-color: var(--fronda-paper);
+      color: var(--fronda-ink);
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, .font-display {
-      font-family: "Bricolage Grotesque", "Manrope", sans-serif;
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
     }
+
     .app-shell {
-      max-width: 430px;
-      margin: 0 auto;
+      width: 100%;
       min-height: 100dvh;
-      background: #f8fafc;
+      background: var(--fronda-paper);
       position: relative;
-      box-shadow: 0 20px 50px rgba(15, 76, 92, 0.18);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
     }
+
+    /* Pincelada Lima ácido */
+    .brush-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border-radius: 10px 22px 9px 18px;
+      display: inline-block;
+      transform: rotate(-1.3deg);
+      box-shadow: 0 4px 12px rgba(63, 2, 87, 0.14);
+    }
+    .brush-lime.alt {
+      transform: rotate(0.8deg);
+      border-radius: 18px 10px 16px 8px;
+    }
+
+    /* Botón principal Magenta pincelada */
+    .btn-magenta {
+      background: var(--fronda-magenta);
+      color: var(--fronda-white);
+      font-weight: 800;
+      border-radius: 18px 26px 14px 22px;
+      box-shadow: var(--glow-magenta);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-magenta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    /* Botones orgánicos del Inicio */
+    .btn-home-nav {
+      background: rgba(243, 239, 230, 0.96);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      border-radius: 22px 26px 18px 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(63, 2, 87, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-home-nav:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.26); }
+    .btn-home-nav.primary-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border-color: rgba(63, 2, 87, 0.12);
+    }
+
+    /* Pills de navegación escritorio */
+    .desk-nav-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.86);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .desk-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .desk-nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
+
+    /* Selector Mes / Semana / Lista */
+    .view-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fronda-purple);
+      background: #fff;
+      border: 1.5px solid rgba(63, 2, 87, 0.14);
+      transition: all 0.15s ease;
+    }
+    .view-pill.active {
+      background: var(--fronda-magenta);
+      color: #fff;
+      border-color: var(--fronda-magenta);
+      box-shadow: var(--glow-magenta);
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cal-day:hover { background: rgba(63, 2, 87, 0.06); }
+    .cal-day.selected {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(63, 2, 87, 0.14);
+    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
+
+    .tab-content {
+      display: none;
+      padding-bottom: 92px;
+    }
+    .tab-content.active { display: block; }
+    @media (min-width: 1024px) {
+      .tab-content { padding-bottom: 48px; }
+    }
+
     #map {
-      height: 54vh;
+      height: 44vh;
       width: 100%;
       z-index: 1;
     }
-    .polaroid {
-      background: #ffffff;
-      padding: 10px 10px 22px 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-      border-radius: 4px;
-      transition: transform 0.2s ease;
-      break-inside: avoid;
-    }
-    .polaroid:hover {
-      transform: scale(1.02);
-    }
-    .tab-content {
-      display: none;
-      padding-bottom: 84px;
-    }
-    .tab-content.active {
-      display: block;
-    }
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+    @media (min-width: 1024px) {
+      #map {
+        height: calc(100dvh - 110px);
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
       }
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 22px 10px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(63, 2, 87, 0.14);
+      break-inside: avoid;
+      transition: transform 0.2s ease;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+
+    /* Footer móvil */
+    .footer-nav {
+      background: var(--fronda-purple);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 28px rgba(63, 2, 87, 0.24);
+    }
+    .nav-btn {
+      color: rgba(255, 255, 255, 0.78);
+      padding: 7px 14px;
+      border-radius: 16px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
+
+    .bitacora-hero {
+      background:
+        linear-gradient(135deg, rgba(63, 2, 87, 0.76) 0%, rgba(0, 107, 112, 0.60) 100%),
+        url('Diario-vigo.jpeg') center/cover no-repeat;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .no-print { display: none !important; }
-      body { background: #f4efe6; }
-      .app-shell { box-shadow: none; max-width: 100%; background: #f4efe6; }
+      body, .app-shell { background: var(--fronda-paper); }
       .tab-content { padding-bottom: 0; }
     }
   </style>
@@ -80,564 +228,632 @@
 
 <div class="app-shell">
 
-  <!-- ENCABEZADO SUPERIOR CON FOTO REAL -->
-  <header class="bg-[#0F4C5C] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow no-print"
-          style="background-image: linear-gradient(180deg, rgba(15, 76, 92, 0.62) 0%, rgba(15, 76, 92, 0.88) 100%), url('fotos/header.jpeg'); background-size: cover; background-position: center;">
-    <div class="flex items-center gap-2.5">
-      <img src="FRONDA.png" alt="Fronda Expansiva" class="w-9 h-9 object-contain shrink-0" onerror="this.style.display='none'" />
-      <div>
-        <h1 class="text-base font-bold tracking-tight leading-tight">Vigo · Rías Baixas</h1>
-        <p class="text-[11px] text-teal-200">Guía viva &amp; Bitácora · Fronda Expansiva</p>
+  <!-- CABECERA DE ESCRITORIO -->
+  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30 no-print"
+          style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
+    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left">
+      <img src="logo fronda 4-02.png" alt="Fronda" class="w-10 h-10 object-contain bg-white rounded-full p-1 drop-shadow" />
+      <div class="leading-none">
+        <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
+        <span class="font-display font-semibold text-xs tracking-widest text-white/85 block">EXPANSIVA</span>
       </div>
-    </div>
-    <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
-       class="bg-[#008E9B]/90 hover:bg-[#008E9B] text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm transition backdrop-blur-sm">
-      🌊 Mareas hoy
-    </a>
+    </button>
+
+    <nav class="flex items-center gap-2">
+      <button onclick="irATab('inicio')" id="dnav-inicio" class="desk-nav-btn active">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button onclick="irATab('calendario')" id="dnav-calendario" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendario
+      </button>
+      <button onclick="irATab('ecoguia')" id="dnav-ecoguia" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Ecoguía
+      </button>
+      <button onclick="irATab('bitacora')" id="dnav-bitacora" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        Bitácora
+      </button>
+      <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
+         class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition">
+        Mareas hoy ↗
+      </a>
+    </nav>
   </header>
 
-  <!-- PANTALLA 1: MAPA INTERACTIVO DE VIGO -->
-  <section id="tab-mapa" class="tab-content active">
-    <div id="map"></div>
+  <!-- 1. INICIO -->
+  <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
+           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
 
-    <div class="p-4">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-sm font-bold text-slate-800">Paradas iniciales en la Ría</h2>
-        <span class="text-[11px] text-slate-500">Tocá un pin o tarjeta</span>
+      <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+        <div class="flex items-center justify-between lg:hidden">
+          <div class="flex items-center gap-2.5">
+            <img src="logo fronda 4-02.png" alt="Fronda Expansiva" class="w-12 h-12 object-contain bg-white rounded-full p-1 drop-shadow-lg" />
+            <div class="leading-none text-white">
+              <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
+              <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
+            </div>
+          </div>
+          <a href="https://tablademareas.com/es/pontevedra/vigo" target="_blank" rel="noopener"
+             class="text-[11px] font-bold px-3.5 py-1.5 rounded-full text-white bg-white/20 border border-white/30 backdrop-blur-sm">
+            Mareas hoy
+          </a>
+        </div>
+
+        <div class="space-y-2.5 my-4 lg:my-0">
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            EXPLORA, PARTICIPA
+          </div><br/>
+          <div class="brush-lime alt px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            Y CONECTA CON LA
+          </div><br/>
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            RÍA DE VIGO
+          </div>
+          <div class="pt-3 flex flex-wrap items-center gap-2.5">
+            <div id="clima-home" class="inline-flex items-center gap-2 text-xs lg:text-sm font-bold text-white bg-black/35 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
+              Cargando clima en Vigo...
+            </div>
+            <span class="hidden lg:inline-flex items-center text-xs font-bold px-3 py-1.5 rounded-full text-[#3F0257]" style="background:var(--fronda-lime);">
+              Libre y gratis
+            </span>
+          </div>
+        </div>
       </div>
-      <div id="lista-paradas" class="space-y-2.5"></div>
+
+      <div class="lg:col-span-5 space-y-3 w-full max-w-md lg:ml-auto">
+        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Calendario de actividades
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Ecoguía y fauna
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Bitácora
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
-  <!-- PANTALLA 2 (MODAL): DETALLE + 4 EXPERIENCIAS -->
-  <div id="modal-parada" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-[430px] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl">
-      <div class="relative h-48 bg-slate-800 shrink-0">
-        <img id="modal-img" src="" alt="Foto de la parada" class="w-full h-full object-cover" />
-        <button onclick="cerrarModal()"
-                class="absolute top-3 right-3 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold backdrop-blur-sm">
-          ✕
+  <!-- 2. CALENDARIO -->
+  <section id="tab-calendario" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <span id="modal-acc"
-              class="absolute bottom-3 left-3 bg-white/95 text-[#0F4C5C] text-xs font-semibold px-2.5 py-1 rounded-full shadow">
-        </span>
+        <h2 class="text-xl font-extrabold">Calendario</h2>
+      </div>
+      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Libre y gratis</span>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario de actividades</h2>
+          <p class="hidden lg:block text-sm opacity-75">Salidas guiadas, limpiezas costeras y rutas por la Ría de Vigo.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="view-pill active" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
+          <button class="view-pill" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
+          <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
+        </div>
       </div>
 
-      <div class="p-4 overflow-y-auto space-y-3.5">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0"
+                style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
+        <button onclick="filtrarCal('salida', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Salida guiada</button>
+        <button onclick="filtrarCal('limpieza', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Limpieza</button>
+        <button onclick="filtrarCal('naturaleza', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">Historia y flora</button>
+      </div>
+
+      <div id="vista-cal-mes" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-black/10" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);">Marzo 2026</span>
+            <span class="text-xs font-semibold opacity-60">Rías Baixas</span>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold opacity-55 mb-2">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="grid grid-cols-7 gap-y-1 text-center" id="cal-grid"></div>
+        </div>
+        <div class="lg:col-span-6">
+          <h3 class="text-base font-extrabold mb-3" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 15 de marzo</h3>
+          <div id="cal-eventos-dia" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="vista-cal-semana" class="hidden space-y-3 max-w-3xl">
+        <p class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Semana del 9 al 15 de marzo</p>
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" id="cal-semana-lista" style="box-shadow: var(--card-shadow);"></div>
+      </div>
+
+      <div id="vista-cal-lista" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- 3. ECOGUÍA -->
+  <section id="tab-ecoguia" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2 class="text-xl font-extrabold">Ecoguía</h2>
+      </div>
+      <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
+    </header>
+
+    <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-6 xl:col-span-7 lg:order-2 lg:sticky lg:top-24">
+        <div id="map"></div>
+      </div>
+
+      <div class="lg:col-span-6 xl:col-span-5 lg:order-1 p-4 lg:p-0 space-y-6">
         <div>
-          <h3 id="modal-titulo" class="text-lg font-bold text-slate-900"></h3>
-          <p id="modal-zona" class="text-xs text-[#008E9B] font-semibold mt-0.5"></p>
+          <h2 class="hidden lg:block text-3xl font-extrabold mb-1" style="color:var(--fronda-purple);">Ecoguía y fauna</h2>
+          <h3 class="font-display font-extrabold text-base mb-3" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
+          <div id="lista-paradas" class="space-y-3"></div>
         </div>
 
-        <p id="modal-desc" class="text-xs text-slate-600 leading-relaxed"></p>
-
-        <!-- MENÚ DE 4 EXPERIENCIAS -->
-        <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">¿Qué querés hacer acá?</p>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button onclick="cambiarModoParada('historia')" id="btn-modo-historia"
-                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-[#008E9B] bg-[#008E9B] text-white text-left">
-              📜 Historia del lugar
-            </button>
-            <button onclick="cambiarModoParada('biologia')" id="btn-modo-biologia"
-                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
-              🌿 Biología / Conservar
-            </button>
-            <button onclick="cambiarModoParada('senti')" id="btn-modo-senti"
-                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
-              🌊 Sentí el lugar
-            </button>
-            <button onclick="cambiarModoParada('juga')" id="btn-modo-juga"
-                    class="modo-btn text-xs font-semibold py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-left">
-              🎲 Jugá y curioseá
-            </button>
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase" style="background:#FFD6EC; color:var(--fronda-purple);">Limpieza submarina</span>
+              <h3 class="font-display font-extrabold text-base mt-1" style="color:var(--fronda-purple);">Puerto de Aldán · Cangas</h3>
+            </div>
+          </div>
+          <p class="text-xs opacity-75 leading-relaxed">Resumen de la jornada de limpieza junto a Buceo Rías Baixas: redes, nasas, plásticos y concientización marina.</p>
+          <div class="rounded-2xl overflow-hidden bg-black flex justify-center">
+            <video src="aldan.mp4" controls playsinline preload="metadata" poster="Baiona-04.jpeg" class="w-full max-h-[420px] object-contain"></video>
           </div>
         </div>
 
-        <div id="modal-modo-contenido" class="bg-teal-50/70 border border-teal-100 rounded-xl p-3.5 text-xs text-slate-700 space-y-2.5">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Flora y fauna probable</h3>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Fotos reales</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3" id="grid-fauna"></div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <a id="modal-gmaps" href="#" target="_blank" rel="noopener"
-           class="block w-full text-center bg-slate-900 text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-slate-800 transition">
-          📍 Cómo llegar en Google Maps
-        </a>
+  <!-- 4. BITÁCORA -->
+  <section id="tab-bitacora" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <h2 class="text-xl font-extrabold">Bitácora</h2>
+      </div>
+      <button onclick="window.print()" class="text-[11px] font-extrabold px-3 py-1 rounded-full"
+              style="background:var(--fronda-lime); color:var(--fronda-purple);">Imprimir</button>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
+      <div class="bitacora-hero rounded-3xl p-6 lg:p-10 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-xl space-y-2">
+          <span class="brush-lime px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider">Mi diario de viaje</span>
+          <h2 class="text-2xl lg:text-4xl font-extrabold leading-tight">Cargá tus fotos e imprimí tu bitácora</h2>
+          <p class="text-xs lg:text-sm text-white/90">Guardá tus recuerdos del recorrido por la Ría de Vigo y llevate tu constancia de participación.</p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2.5 shrink-0">
+          <label class="btn-magenta inline-flex items-center justify-center gap-2 text-xs lg:text-sm px-5 py-3 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Agregar foto
+            <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
+          </label>
+          <button onclick="window.print()" class="hidden lg:inline-flex items-center gap-2 text-xs lg:text-sm font-extrabold px-5 py-3 rounded-full"
+                  style="background:var(--fronda-lime); color:var(--fronda-purple);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir bitácora
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-bitacora" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"></div>
+
+      <div class="no-print bg-white rounded-3xl p-5 border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--card-shadow);">
+        <div>
+          <h3 class="text-base font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
+          <p class="text-xs opacity-75 mt-0.5">Descargá tu constancia de participación de la salida o limpieza marina.</p>
+        </div>
+        <button onclick="descargarDiploma()" class="px-6 py-3 rounded-2xl text-xs font-extrabold text-white shrink-0"
+                style="background:var(--fronda-teal);">
+          Descargar diploma
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: DETALLE DE ACTIVIDAD -->
+  <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="relative h-56 shrink-0">
+        <img id="me-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="cerrarModalEvento()"
+                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <div>
+          <h3 id="me-titulo" class="text-2xl font-extrabold leading-tight" style="color:var(--fronda-purple);"></h3>
+          <div id="me-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p><strong>Fecha:</strong> <span id="me-fecha"></span></p>
+          <p><strong>Horario:</strong> <span id="me-hora"></span></p>
+          <p><strong>Lugar:</strong> <span id="me-lugar"></span></p>
+          <p><strong>Acceso:</strong> <span id="me-acceso"></span></p>
+        </div>
+        <p id="me-desc" class="text-xs leading-relaxed opacity-85"></p>
+        <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
+          <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
+        </div>
+        <button onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2">
+          Inscribirme
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- PANTALLA 3: ARMA TU EXPERIENCIA -->
-  <section id="tab-experiencia" class="tab-content p-4 space-y-4">
-    <div>
-      <h2 class="text-lg font-bold text-slate-900">Arma tu experiencia</h2>
-      <p class="text-xs text-slate-500">Elegí tu tiempo, movilidad e interés para ver rutas curadas en la Ría.</p>
-    </div>
-
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+  <!-- MODAL: CONFIRMACIÓN -->
+  <div id="modal-confirmacion" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-[400px] rounded-3xl p-6 text-center space-y-4 shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow"
+           style="background:var(--fronda-lime); color:var(--fronda-purple);">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">⏱️ Tiempo disponible</label>
-        <select id="filtro-tiempo" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
-          <option value="todos">Cualquier duración</option>
-          <option value="2hs">2 horas</option>
-          <option value="medio">Medio día</option>
-          <option value="completo">Día completo</option>
-        </select>
+        <h3 class="text-2xl font-extrabold" style="color:var(--fronda-purple);">¡Te sumaste!</h3>
+        <p class="text-xs opacity-75 mt-1">Tu inscripción quedó registrada para:</p>
       </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">♿ Movilidad / Accesibilidad</label>
-        <select id="filtro-movilidad" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
-          <option value="todos">Todas las opciones</option>
-          <option value="accesible">Apto silla de ruedas / plano</option>
-          <option value="suave">Caminata suave</option>
-          <option value="aventura">Sendero / Aventura</option>
-        </select>
+      <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs text-left space-y-1">
+        <p class="font-extrabold text-sm" style="color:var(--fronda-purple);" id="mc-titulo"></p>
+        <p id="mc-meta" class="opacity-75"></p>
       </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">🌿 Interés principal</label>
-        <select id="filtro-interes" onchange="filtrarRutas()" class="w-full text-sm border border-slate-200 rounded-xl p-2 bg-slate-50">
-          <option value="todos">Todos los intereses</option>
-          <option value="mar">Mar y costa</option>
-          <option value="historia">Historia y cultura</option>
-          <option value="naturaleza">Naturaleza y comunidad</option>
-        </select>
+      <div class="space-y-2">
+        <button onclick="cerrarConfirmacion()" class="btn-magenta w-full py-3 text-xs">Ver en el calendario</button>
+        <button onclick="cerrarConfirmacion(); irATab('ecoguia')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2"
+                style="border-color:var(--fronda-purple); color:var(--fronda-purple);">Explorar otras actividades</button>
       </div>
     </div>
+  </div>
 
-    <div id="resultados-rutas" class="space-y-3"></div>
-  </section>
-
-  <!-- PANTALLA 4: BITÁCORA POLAROID + MAPA ILUSTRADO -->
-  <section id="tab-bitacora" class="tab-content p-4 space-y-4">
-    <div class="flex items-center justify-between">
-      <div>
-        <h2 class="text-lg font-bold text-slate-900">Mi Bitácora de Vigo</h2>
-        <p class="text-xs text-slate-500">Sumá tus fotos e imprimí tu mapa de viaje.</p>
-      </div>
-      <button onclick="window.print()"
-              class="no-print bg-[#008E9B] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow hover:bg-[#0F4C5C] transition">
-        🖨️ Imprimir
-      </button>
-    </div>
-
-    <!-- MAPA ILUSTRADO DE VIGO -->
-    <div class="bg-[#f4efe6] border border-[#d6cfc2] rounded-2xl p-3 shadow-sm">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C]">🧭 Ruta por la Ría de Vigo</span>
-        <span class="text-[10px] text-slate-500">Fronda Expansiva</span>
-      </div>
-      <img src="fotos/mapa-bitacora.jpeg" alt="Mapa ilustrado de la Ría de Vigo" class="w-full h-auto rounded-xl" />
-    </div>
-
-    <label class="no-print flex items-center justify-center gap-2 w-full border-2 border-dashed border-[#008E9B]/50 bg-teal-50/60 text-[#0F4C5C] text-xs font-bold py-3 rounded-xl cursor-pointer hover:bg-teal-50 transition">
-      📷 Agregar foto desde mi celular
-      <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
-    </label>
-
-    <div id="grid-bitacora" class="grid grid-cols-2 gap-3.5"></div>
-  </section>
-
-  <!-- PANTALLA 5: FRONDA EXPANSIVA (COMUNIDAD + VALIDACIÓN) -->
-  <section id="tab-fronda" class="tab-content p-4 space-y-4">
-    <div class="bg-gradient-to-br from-[#0F4C5C] to-[#008E9B] text-white p-5 rounded-2xl shadow-md">
-      <span class="text-[11px] uppercase tracking-wider text-teal-100 font-semibold">Comunidad &amp; Propósito</span>
-      <h2 class="text-xl font-bold mt-1">Fronda Expansiva</h2>
-      <p class="text-xs text-teal-50 mt-2 leading-relaxed">
-        Somos una comunidad abierta que conecta personas, naturaleza e iniciativas a través de experiencias, encuentros y actividades. Creemos que cuidar la vida empieza por conocerla, experimentarla y sentirnos parte de ella.
-      </p>
-    </div>
-
-    <div class="space-y-2.5">
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
-        <h3 class="text-sm font-bold text-[#0F4C5C]">🌱 1. Crear</h3>
-        <p class="text-xs text-slate-600 mt-1">Diseñamos y organizamos experiencias propias: exploraciones en la naturaleza, salidas al mar, talleres y acciones de voluntariado.</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
-        <h3 class="text-sm font-bold text-[#0F4C5C]">🤝 2. Conectar</h3>
-        <p class="text-xs text-slate-600 mt-1">Reunimos personas, residentes, viajeros, profesionales y organizaciones que promueven una cultura del cuidado y la salud integral.</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
-        <h3 class="text-sm font-bold text-[#0F4C5C]">🌊 3. Expandir</h3>
-        <p class="text-xs text-slate-600 mt-1">Damos visibilidad a iniciativas locales de conservación y economía azul para que una primera salida se convierta en comunidad.</p>
-      </div>
-    </div>
-
-    <div class="bg-white p-4 rounded-2xl border border-teal-200 shadow-sm space-y-2">
-      <h3 class="text-sm font-bold text-slate-900">💬 Tu opinión construye esta guía</h3>
-      <p class="text-xs text-slate-600">¿Qué parada, ruta o salida comunitaria te gustaría sumar en Rías Baixas?</p>
-      <textarea id="feedback-texto" rows="2" placeholder="Escribí tu idea o sugerencia..."
-                class="w-full text-xs border border-slate-200 rounded-xl p-2.5 bg-slate-50"></textarea>
-      <button onclick="enviarFeedback()"
-              class="w-full bg-[#008E9B] text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-[#0F4C5C] transition">
-        Enviar aporte a la comunidad
-      </button>
-      <p id="feedback-ok" class="hidden text-[11px] font-semibold text-teal-700 text-center">¡Gracias! Tu aporte quedó registrado para el equipo 🌿</p>
-    </div>
-
-    <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-xs text-amber-900">
-      <strong>🚧 Próxima etapa (En el agua):</strong> Salidas de snorkel, limpieza del lecho marino y exploración costera en la Ría de Vigo.
-    </div>
-  </section>
-
-  <!-- BARRA DE NAVEGACIÓN INFERIOR -->
-  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 flex justify-around py-2 z-40 no-print">
-    <button onclick="cambiarTab('mapa', this)" class="nav-btn flex flex-col items-center text-[#008E9B] font-bold text-[11px] gap-0.5">
-      <span class="text-lg">🗺️</span> Mapa
+  <!-- FOOTER MÓVIL -->
+  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40 no-print">
+    <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
     </button>
-    <button onclick="cambiarTab('experiencia', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
-      <span class="text-lg">🧭</span> Experiencia
+    <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
     </button>
-    <button onclick="cambiarTab('bitacora', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
-      <span class="text-lg">📸</span> Bitácora
+    <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      Ecoguía
     </button>
-    <button onclick="cambiarTab('fronda', this)" class="nav-btn flex flex-col items-center text-slate-400 font-medium text-[11px] gap-0.5">
-      <span class="text-lg">🌿</span> Fronda
+    <button onclick="irATab('bitacora')" id="nav-bitacora" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      Bitácora
     </button>
   </nav>
 
 </div>
 
 <script>
+  const EVENTOS = [
+    {
+      id: 1, dia: 15, fecha: "Domingo 15 de marzo", hora: "10:00 – 13:00",
+      titulo: "Exploración intermareal en Baiona",
+      tipo: "salida",
+      chips: ["Salida guiada", "Fauna marina", "Biodiversidad"],
+      colorDot: "#E5007F",
+      bgSemana: "#BFF5EA",
+      lugar: "Praia dos Cristales · Baiona",
+      acceso: "Acceso al paseo; rocas en bajamar con calzado adecuado",
+      foto: "Baiona-22.jpeg",
+      desc: "Exploraremos la zona intermareal para descubrir la increíble biodiversidad que se esconde entre las rocas: erizos, algas, lapas y microfauna."
+    },
+    {
+      id: 2, dia: 15, fecha: "Domingo 15 de marzo", hora: "17:00 – 19:00",
+      titulo: "Limpieza costera en la Ría",
+      tipo: "limpieza",
+      chips: ["Limpieza", "Residuos marinos"],
+      colorDot: "#006B70",
+      bgSemana: "#FFD6EC",
+      lugar: "Costa atlántica · Vigo / Baiona",
+      acceso: "Punto de encuentro accesible en paseo",
+      foto: "Baiona-04.jpeg",
+      video: "aldan.mp4",
+      desc: "Jornada abierta y gratuita. Incluye charla previa de 10 minutos sobre fauna marina, cierre grupal y diploma en tu Bitácora."
+    },
+    {
+      id: 3, dia: 18, fecha: "Miércoles 18 de marzo", hora: "16:30 – 18:30",
+      titulo: "Ruta histórica: Facho de Donón",
+      tipo: "naturaleza",
+      chips: ["Historia y flora", "Mirador"],
+      colorDot: "#3F0257",
+      bgSemana: "#EEFF9E",
+      lugar: "O Facho de Donón · Cangas",
+      acceso: "Sendero natural con desnivel",
+      foto: "Facho-30.jpeg",
+      desc: "Recorrido entre antiguos castros circulares de piedra y miradores sobre el Atlántico para leer el paisaje de las Rías Baixas."
+    }
+  ];
+
   const PARADAS = [
     {
-      id: "castro",
-      titulo: "Monte do Castro",
-      zona: "Mirador histórico · Centro de Vigo",
-      lat: 42.2314,
-      lng: -8.7267,
-      foto: "fotos/castro.jpeg",
-      accesibilidad: "♿ Acceso parcial (miradores asfaltados)",
-      desc: "El origen de Vigo entre murallas antiguas y pinos. Subí al atardecer para descubrir cómo la luz cae justo detrás de las Islas Cíes.",
-      historia: "Fortaleza del siglo XVII y antiguo castro prerromano donde nació la ciudad. Desde sus murallas se domina toda la Ría.",
-      biologia: "Pinar costero con presencia de aves urbanas, vencejos y flora atlántica. Cuidemos los senderos evitando pisar fuera de los caminos.",
-      reto: "¿Cuántos cañones antiguos podés encontrar mirando hacia la ría desde el mirador principal?",
-      audioTitulo: "Relato: Historia del Castro y la formación de la Ría"
+      titulo: "Facho de Donón",
+      zona: "Cangas · Castro y mirador",
+      lat: 42.2750, lng: -8.8675,
+      foto: "Facho-30.jpeg",
+      detalle: "Estructuras circulares de piedra y vistas panorámicas a toda la ría."
     },
     {
-      id: "cies",
-      titulo: "Islas Cíes",
-      zona: "Parque Nacional Islas Atlánticas",
-      lat: 42.2239,
-      lng: -8.9041,
-      foto: "fotos/cies.jpeg",
-      accesibilidad: "🥾 Sendero natural (acceso en barco)",
-      desc: "Un santuario atlántico de aguas cristalinas y bosques costeros. Escuchá la audioguía antes de caminar hacia el faro para leer el paisaje.",
-      historia: "Refugio de monjes, pescadores y navegantes desde la Edad Media; hoy corazón del Parque Nacional Marítimo-Terrestre.",
-      biologia: "Colonias de gaviota patiamarilla y cormorán moñudo. Atención a especies invasoras como la uña de gato (Carpobrotus edulis).",
-      reto: "Registrá una especie de ave o alga en iNaturalist sin salir del sendero marcado.",
-      audioTitulo: "Relato: Ecosistemas marinos y aves de Cíes"
+      titulo: "Puerto de Aldán",
+      zona: "Cangas · Limpieza submarina",
+      lat: 42.2818, lng: -8.8178,
+      foto: "Baiona-04.jpeg",
+      detalle: "Jornada de limpieza submarina junto a Buceo Rías Baixas."
     },
     {
-      id: "casco",
-      titulo: "Casco Vello",
-      zona: "Barrio histórico y ribera",
-      lat: 42.2385,
-      lng: -8.7261,
-      foto: "fotos/casco.jpeg",
-      accesibilidad: "🚶 Calles empedradas con pendientes",
-      desc: "Callejones de granito que bajan hacia el mar, plazas escondidas y memoria marinera. Ideal para perderse sin apuro.",
-      historia: "Antiguo núcleo amurallado de pescadores y comerciantes. La Concatedral y la Plaza de la Constitución guardan siglos de historia.",
-      biologia: "En las fachadas de piedra antigua anidan golondrinas y vencejos comunes durante la primavera y el verano.",
-      reto: "Encontrá la fuente o plaza más escondida bajando hacia el puerto y sacale una foto para tu bitácora.",
-      audioTitulo: "Relato: La vida pesquera del antiguo Vigo"
+      titulo: "Praia dos Cristales / Cabo",
+      zona: "Baiona · Costa atlántica",
+      lat: 42.1155, lng: -8.8878,
+      foto: "Baiona-01.jpeg",
+      detalle: "Zona rocosa, faro en el horizonte y pozas intermareales en bajamar."
     },
     {
-      id: "samil",
-      titulo: "Playa de Samil",
-      zona: "Costa sur · Paseo marítimo",
-      lat: 42.2089,
-      lng: -8.7768,
-      foto: "fotos/samil.jpeg",
-      accesibilidad: "♿ 100% Apto silla de ruedas",
-      desc: "Paseo plano frente al Atlántico y pozas intermareales cuando baja la marea. Revisá el botón de mareas antes de bajar a las rocas.",
-      historia: "Principal arenal urbano de Vigo, punto de encuentro histórico frente a la bocana de la ría y las Islas Cíes.",
-      biologia: "En bajamar aparecen anémonas (tomate de mar), erizos y algas pardas en las pozas rocosas. No recolectar ni mover piedras.",
-      reto: "En bajamar, buscá una poza tranquila y observá si encontrás un tomate de mar con los tentáculos cerrados.",
-      audioTitulo: "Relato: Vida oculta en la bajamar gallega"
-    },
-    {
-      id: "bouzas",
-      titulo: "Paseo de Bouzas",
-      zona: "Villa marinera tradicional",
-      lat: 42.2266,
-      lng: -8.7536,
-      foto: "fotos/pasarela.jpeg",
-      accesibilidad: "♿ 100% Apto silla de ruedas",
-      desc: "Barcas tradicionales de madera, calma de pueblo pesquero y uno de los paseos costeros más lindos para caminar junto al agua.",
-      historia: "Antigua villa marinera independiente con fuerte tradición de carpintería de ribera y embarcaciones tradicionales gallegas.",
-      biologia: "Aguas calmas ideales para observar peces juveniles cerca de los pilotes y aves costeras descansando en la marea baja.",
-      reto: "Contá cuántas embarcaciones tradicionales de madera ves amarradas desde la pasarela.",
-      audioTitulo: "Relato: Carpintería de ribera y tradición marinera"
+      titulo: "Poza rocosa e intermareal",
+      zona: "Baiona · Oleaje y biodiversidad",
+      lat: 42.1200, lng: -8.8600,
+      foto: "Baiona-04.jpeg",
+      detalle: "Revisá el botón de mareas antes de acercarte a las rocas."
     }
   ];
 
-  const RUTAS = [
-    {
-      titulo: "Atardecer accesible por la costa",
-      tiempo: "2hs",
-      movilidad: "accesible",
-      interes: "mar",
-      paradas: "Bouzas ➔ Playa de Samil",
-      detalle: "Recorrido 100% plano junto al mar, ideal en bajamar para observar fauna costera y ver caer el sol sobre Cíes."
-    },
-    {
-      titulo: "Vigo desde arriba y sus raíces",
-      tiempo: "medio",
-      movilidad: "suave",
-      interes: "historia",
-      paradas: "Monte do Castro ➔ Casco Vello",
-      detalle: "Bajada pausada desde los miradores históricos hasta las plazas de piedra, acompañada por dos capítulos de la audioguía."
-    },
-    {
-      titulo: "Inmersión Atlántica & Comunidad",
-      tiempo: "completo",
-      movilidad: "aventura",
-      interes: "naturaleza",
-      paradas: "Puerto de Vigo ➔ Islas Cíes",
-      detalle: "Jornada completa de naturaleza consciente, observación de aves, respeto al Parque Nacional y registro en bitácora."
+  const FAUNA = [
+    { nombre: "Erizos de mar", tag: "Intermareal", foto: "Baiona-22.jpeg" },
+    { nombre: "Algas azules", tag: "Flora marina", foto: "Baiona-33.jpeg" },
+    { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "camaron-.jpeg" },
+    { nombre: "Lapas en roca", tag: "Moluscos", foto: "Baiona-07.jpeg" },
+    { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
+  ];
+
+  const BITACORA = [
+    { src: "Facho-30.jpeg", texto: "Castro en Facho de Donón" },
+    { src: "facho-13.jpeg", texto: "Piedra y musgo" },
+    { src: "Facho-20.jpeg", texto: "Cazoletas en la roca" },
+    { src: "Baiona-04.jpeg", texto: "Fuerza del Atlántico" }
+  ];
+
+  let diaSeleccionado = 15;
+  let filtroActual = "todos";
+  let eventoActivo = null;
+
+  function irATab(tabId) {
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    document.querySelectorAll(".nav-btn, .desk-nav-btn").forEach(b => b.classList.remove("active"));
+    const navBtn = document.getElementById("nav-" + tabId);
+    const dnavBtn = document.getElementById("dnav-" + tabId);
+    if (navBtn) navBtn.classList.add("active");
+    if (dnavBtn) dnavBtn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (tabId === "ecoguia") setTimeout(() => map.invalidateSize(), 200);
+  }
+
+  function cambiarVistaCal(vista) {
+    ["mes", "semana", "lista"].forEach(v => {
+      document.getElementById("vista-cal-" + v).classList.toggle("hidden", v !== vista);
+      document.getElementById("pill-" + v).classList.toggle("active", v === vista);
+    });
+  }
+
+  function filtrarCal(tipo, btn) {
+    filtroActual = tipo;
+    document.querySelectorAll(".cal-filter").forEach(b => {
+      b.style.background = "#fff";
+      b.style.color = "var(--fronda-ink)";
+      b.classList.add("border", "border-black/10");
+    });
+    btn.style.background = "var(--fronda-lime)";
+    btn.style.color = "var(--fronda-purple)";
+    btn.classList.remove("border", "border-black/10");
+    renderCalendario();
+  }
+
+  function renderCalendario() {
+    const grid = document.getElementById("cal-grid");
+    grid.innerHTML = "";
+    for (let i = 0; i < 6; i++) grid.innerHTML += `<div></div>`;
+    for (let d = 1; d <= 31; d++) {
+      const evs = EVENTOS.filter(e => e.dia === d && (filtroActual === "todos" || e.tipo === filtroActual));
+      const dots = evs.map(e => `<span class="cal-dot" style="background:${e.colorDot}"></span>`).join("");
+      const btn = document.createElement("button");
+      btn.className = "cal-day" + (d === diaSeleccionado ? " selected" : "");
+      btn.innerHTML = `<span>${d}</span><div class="cal-dots">${dots}</div>`;
+      btn.onclick = () => { diaSeleccionado = d; renderCalendario(); };
+      grid.appendChild(btn);
     }
-  ];
 
-  const FOTOS_BITACORA = [
-    { src: "fotos/bitacora-fronda.jpg", texto: "Fronda en la costa · Cíes" },
-    { src: "fotos/bitacora-barco.jpg", texto: "Rumbo a la Ría en barco" },
-    { src: "fotos/bitacora-mate.jpeg", texto: "Mate frente al Atlántico" },
-    { src: "fotos/bitacora-lluvia.jpeg", texto: "Lluvia en Vigo" },
-    { src: "fotos/cies1.jpeg", texto: "Faro y cielo de Galicia" }
-  ];
+    const evsDia = EVENTOS.filter(e => e.dia === diaSeleccionado && (filtroActual === "todos" || e.tipo === filtroActual));
+    document.getElementById("cal-dia-titulo").textContent = `Eventos del ${diaSeleccionado} de marzo (${evsDia.length})`;
+    document.getElementById("cal-eventos-dia").innerHTML = evsDia.length
+      ? evsDia.map(tarjetaEventoHTML).join("")
+      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 15 o el 18.</div>`;
 
-  const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0F4C5C"/><stop offset="100%" stop-color="#008E9B"/>
-      </linearGradient></defs>
-      <rect width="600" height="400" fill="url(#g)"/>
-      <text x="50%" y="50%" fill="#ffffff" font-family="sans-serif" font-size="22" text-anchor="middle">Subí tu foto a /fotos</text>
-    </svg>`
-  );
+    const filtrados = EVENTOS.filter(e => filtroActual === "todos" || e.tipo === filtroActual);
+    document.getElementById("cal-semana-lista").innerHTML = filtrados.map(e => `
+      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-4 cursor-pointer border border-black/5 hover:brightness-95 transition" style="background:${e.bgSemana};">
+        <div class="text-[11px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
+        <div class="font-display font-extrabold text-base mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
+      </div>`).join("");
 
-  // 1. MAPA OPENSTREETMAP
-  const map = L.map("map", { zoomControl: false }).setView([42.229, -8.785], 12);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap"
-  }).addTo(map);
+    document.getElementById("vista-cal-lista").innerHTML = filtrados.map(tarjetaEventoHTML).join("");
+  }
 
-  const listaParadasEl = document.getElementById("lista-paradas");
+  function tarjetaEventoHTML(e) {
+    return `
+      <article onclick="abrirEvento(${e.id})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+        <img src="${e.foto}" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl object-cover shrink-0" />
+        <div class="flex-1 min-w-0">
+          <h4 class="font-display font-extrabold text-sm lg:text-base leading-tight truncate" style="color:var(--fronda-purple);">${e.titulo}</h4>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--fronda-teal);">${e.hora}</p>
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">${e.chips[0]}</span>
+          </div>
+        </div>
+        <svg class="w-5 h-5 shrink-0 mr-1" style="color:var(--fronda-magenta);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </article>`;
+  }
 
+  function abrirEvento(id) {
+    const e = EVENTOS.find(x => x.id === id);
+    if (!e) return;
+    eventoActivo = e;
+    document.getElementById("me-img").src = e.foto;
+    document.getElementById("me-titulo").textContent = e.titulo;
+    document.getElementById("me-fecha").textContent = e.fecha;
+    document.getElementById("me-hora").textContent = e.hora;
+    document.getElementById("me-lugar").textContent = e.lugar;
+    document.getElementById("me-acceso").textContent = e.acceso;
+    document.getElementById("me-desc").textContent = e.desc;
+
+    const vWrap = document.getElementById("me-video-wrap");
+    const vEl = document.getElementById("me-video");
+    if (e.video) {
+      vEl.src = e.video;
+      vWrap.classList.remove("hidden");
+    } else {
+      vEl.pause();
+      vEl.src = "";
+      vWrap.classList.add("hidden");
+    }
+
+    document.getElementById("me-chips").innerHTML = e.chips.map((c, i) => `
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full"
+            style="background:${i === 0 ? '#FFD6EC' : i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);">${c}</span>`).join("");
+    const m = document.getElementById("modal-evento");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function cerrarModalEvento() {
+    const vEl = document.getElementById("me-video");
+    if (vEl) vEl.pause();
+    const m = document.getElementById("modal-evento");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  function confirmarInscripcion() {
+    cerrarModalEvento();
+    if (!eventoActivo) return;
+    document.getElementById("mc-titulo").textContent = eventoActivo.titulo;
+    document.getElementById("mc-meta").textContent = `${eventoActivo.fecha} · ${eventoActivo.hora} · ${eventoActivo.lugar}`;
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.remove("hidden");
+    mc.classList.add("flex");
+  }
+
+  function cerrarConfirmacion() {
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.add("hidden");
+    mc.classList.remove("flex");
+  }
+
+  const map = L.map("map", { zoomControl: false }).setView([42.195, -8.84], 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
   PARADAS.forEach(p => {
-    const marker = L.marker([p.lat, p.lng]).addTo(map);
-    marker.on("click", () => abrirModal(p));
-
-    const card = document.createElement("div");
-    card.className = "bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3 cursor-pointer hover:border-[#008E9B] transition";
-    card.onclick = () => abrirModal(p);
-    card.innerHTML = `
-      <img src="${p.foto}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-slate-200" />
-      <div class="flex-1 min-w-0">
-        <h3 class="text-sm font-bold text-slate-800 truncate">${p.titulo}</h3>
-        <p class="text-[11px] text-slate-500 truncate">${p.zona}</p>
-        <span class="inline-block text-[10px] font-semibold text-[#008E9B] bg-teal-50 px-2 py-0.5 rounded-full mt-1">${p.accesibilidad}</span>
-      </div>
-      <span class="text-slate-400 text-sm pr-1">›</span>
-    `;
-    listaParadasEl.appendChild(card);
+    L.marker([p.lat, p.lng]).addTo(map).bindPopup(`<strong>${p.titulo}</strong><br>${p.zona}`);
   });
 
-  // 2. MODAL DE PARADA + 4 MODOS + AUDIO DE AMBIENTE
-  let paradaActual = null;
-  let audioCtx = null;
-  let noiseNode = null;
-  let isPlayingAmbiente = false;
-
-  function abrirModal(p) {
-    paradaActual = p;
-    detenerAmbiente();
-    const imgEl = document.getElementById("modal-img");
-    imgEl.src = p.foto;
-    imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
-
-    document.getElementById("modal-titulo").textContent = p.titulo;
-    document.getElementById("modal-zona").textContent = p.zona;
-    document.getElementById("modal-acc").textContent = p.accesibilidad;
-    document.getElementById("modal-desc").textContent = p.desc;
-    document.getElementById("modal-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
-
-    cambiarModoParada('historia');
-
-    const modal = document.getElementById("modal-parada");
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  }
-
-  function cerrarModal() {
-    detenerAmbiente();
-    const modal = document.getElementById("modal-parada");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  function cambiarModoParada(modo) {
-    detenerAmbiente();
-    document.querySelectorAll('.modo-btn').forEach(b => {
-      b.classList.remove('bg-[#008E9B]', 'text-white', 'border-[#008E9B]');
-      b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
-    });
-    const activeBtn = document.getElementById('btn-modo-' + modo);
-    activeBtn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
-    activeBtn.classList.add('bg-[#008E9B]', 'text-white', 'border-[#008E9B]');
-
-    const cont = document.getElementById('modal-modo-contenido');
-    const p = paradaActual;
-
-    if (modo === 'historia') {
-      cont.innerHTML = `
-        <p class="font-bold text-[#0F4C5C]">📜 ${p.audioTitulo}</p>
-        <p class="leading-relaxed">${p.historia}</p>
-        <p class="text-[11px] text-teal-800 bg-white/80 p-2 rounded-lg border border-teal-100">
-          🎙️ <em>Audio explicativo listo para conectar el archivo .mp3 cuando Julieta grabe el relato en la costa.</em>
-        </p>
-      `;
-    } else if (modo === 'biologia') {
-      cont.innerHTML = `
-        <p class="font-bold text-[#0F4C5C]">🌿 Biodiversidad y Conservación</p>
-        <p class="leading-relaxed">${p.biologia}</p>
-        <a href="https://www.inaturalist.org/observations" target="_blank" rel="noopener"
-           class="inline-block bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-[11px]">
-          🔍 Registrar especie en iNaturalist
-        </a>
-      `;
-    } else if (modo === 'senti') {
-      cont.innerHTML = `
-        <p class="font-bold text-[#0F4C5C]">🌊 Ambiente natural del lugar</p>
-        <p class="leading-relaxed">Cerrá los ojos un minuto y escuchá el sonido del viento y la ría sin distracciones.</p>
-        <button onclick="toggleAmbiente()" id="btn-ambiente"
-                class="bg-[#008E9B] text-white font-semibold px-4 py-2 rounded-lg text-xs">
-          ▶ Escuchar sonido ambiente
-        </button>
-      `;
-    } else if (modo === 'juga') {
-      cont.innerHTML = `
-        <p class="font-bold text-[#0F4C5C]">🎲 Minireto en el lugar</p>
-        <p class="leading-relaxed">${p.reto}</p>
-        <button onclick="this.textContent='✅ ¡Reto completado!'; this.classList.replace('bg-amber-600','bg-emerald-700')"
-                class="bg-amber-600 text-white font-semibold px-4 py-2 rounded-lg text-xs">
-          Marcar reto cumplido
-        </button>
-      `;
-    }
-  }
-
-  function toggleAmbiente() {
-    const btn = document.getElementById('btn-ambiente');
-    if (isPlayingAmbiente) {
-      detenerAmbiente();
-      if (btn) btn.textContent = '▶ Escuchar sonido ambiente';
-    } else {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const bufferSize = audioCtx.sampleRate * 2;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        noiseNode = audioCtx.createBufferSource();
-        noiseNode.buffer = buffer;
-        noiseNode.loop = true;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 380;
-        const gain = audioCtx.createGain();
-        gain.gain.value = 0.08;
-        noiseNode.connect(filter).connect(gain).connect(audioCtx.destination);
-        noiseNode.start();
-        isPlayingAmbiente = true;
-        if (btn) btn.textContent = '⏸ Pausar sonido ambiente';
-      } catch (e) {}
-    }
-  }
-
-  function detenerAmbiente() {
-    if (noiseNode) {
-      try { noiseNode.stop(); } catch (e) {}
-      noiseNode = null;
-    }
-    isPlayingAmbiente = false;
-  }
-
-  // 3. FILTRO "ARMA TU EXPERIENCIA"
-  function filtrarRutas() {
-    const t = document.getElementById("filtro-tiempo").value;
-    const m = document.getElementById("filtro-movilidad").value;
-    const i = document.getElementById("filtro-interes").value;
-
-    const filtradas = RUTAS.filter(r =>
-      (t === "todos" || r.tiempo === t) &&
-      (m === "todos" || r.movilidad === m) &&
-      (i === "todos" || r.interes === i)
-    );
-
-    const cont = document.getElementById("resultados-rutas");
-    if (filtradas.length === 0) {
-      cont.innerHTML = `<div class="bg-white p-4 rounded-xl text-center text-xs text-slate-500 border border-slate-100">No hay una ruta exacta con esa combinación. Probá ampliando uno de los filtros.</div>`;
-      return;
-    }
-
-    cont.innerHTML = filtradas.map(r => `
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <span class="text-[10px] font-bold uppercase tracking-wide text-[#008E9B] bg-teal-50 px-2 py-0.5 rounded-full">${r.paradas}</span>
-        <h3 class="text-sm font-bold text-slate-900 mt-2">${r.titulo}</h3>
-        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${r.detalle}</p>
+  document.getElementById("lista-paradas").innerHTML = PARADAS.map(p => `
+    <div class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${p.foto}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+      <div>
+        <h4 class="font-display font-extrabold text-sm lg:text-base" style="color:var(--fronda-purple);">${p.titulo}</h4>
+        <p class="text-[11px] font-semibold" style="color:var(--fronda-teal);">${p.zona}</p>
+        <p class="text-[11px] opacity-75 leading-snug mt-0.5">${p.detalle}</p>
       </div>
-    `).join("");
-  }
+    </div>`).join("");
 
-  // 4. BITÁCORA POLAROID
+  document.getElementById("grid-fauna").innerHTML = FAUNA.map(f => `
+    <div class="bg-white rounded-2xl overflow-hidden border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${f.foto}" class="w-full h-32 object-cover" />
+      <div class="p-2.5">
+        <div class="font-display font-extrabold text-xs" style="color:var(--fronda-purple);">${f.nombre}</div>
+        <div class="text-[10px] font-bold opacity-65">${f.tag}</div>
+      </div>
+    </div>`).join("");
+
   function renderBitacora() {
-    const grid = document.getElementById("grid-bitacora");
-    grid.innerHTML = FOTOS_BITACORA.map((f, idx) => `
-      <div class="polaroid ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
-        <img src="${f.src}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-32 object-cover rounded-sm bg-slate-100" />
-        <p class="text-[11px] font-medium text-slate-700 text-center mt-2">${f.texto}</p>
-      </div>
-    `).join("");
+    document.getElementById("grid-bitacora").innerHTML = BITACORA.map((f, i) => `
+      <div class="polaroid ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
+        <img src="${f.src}" class="w-full h-40 object-cover rounded-sm" />
+        <p class="text-[11px] font-bold text-center mt-2.5" style="color:var(--fronda-purple);">${f.texto}</p>
+      </div>`).join("");
   }
 
-  function agregarFotoBitacora(event) {
-    const file = event.target.files[0];
+  function agregarFotoBitacora(ev) {
+    const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = e => {
-      FOTOS_BITACORA.unshift({ src: e.target.result, texto: "Nuevo recuerdo en Vigo" });
+      BITACORA.unshift({ src: e.target.result, texto: "Nuevo recuerdo" });
       renderBitacora();
     };
     reader.readAsDataURL(file);
   }
 
-  // 5. FEEDBACK COMUNIDAD
-  function enviarFeedback() {
-    const txt = document.getElementById("feedback-texto");
-    if (!txt.value.trim()) return;
-    txt.value = "";
-    document.getElementById("feedback-ok").classList.remove("hidden");
+  function descargarDiploma() {
+    const txt = "DIPLOMA FRONDA EXPANSIVA\nGracias por sumarte al cuidado de las Rías Baixas.\nFecha: " + new Date().toLocaleDateString("es-ES");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+    a.download = "diploma-fronda.txt";
+    a.click();
   }
 
-  // 6. NAVEGACIÓN INFERIOR
-  function cambiarTab(tabId, btnEl) {
-    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
-    document.getElementById("tab-" + tabId).classList.add("active");
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=42.2406&longitude=-8.7207&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FMadrid")
+    .then(r => r.json())
+    .then(d => {
+      const c = d.current;
+      const llueve = c.precipitation > 0 || [51,53,55,61,63,65,80,81,82,95].includes(c.weather_code);
+      document.getElementById("clima-home").textContent = `Vigo hoy: ${Math.round(c.temperature_2m)}°C · ${llueve ? "Lluvia (llevá capa)" : "Buen día para salir"}`;
+    })
+    .catch(() => { document.getElementById("clima-home").textContent = "Ría de Vigo · Clima no disponible"; });
 
-    document.querySelectorAll(".nav-btn").forEach(b => {
-      b.classList.remove("text-[#008E9B]", "font-bold");
-      b.classList.add("text-slate-400", "font-medium");
-    });
-    btnEl.classList.remove("text-slate-400", "font-medium");
-    btnEl.classList.add("text-[#008E9B]", "font-bold");
-
-    if (tabId === "mapa") {
-      setTimeout(() => map.invalidateSize(), 150);
-    }
-  }
-
-  filtrarRutas();
+  renderCalendario();
   renderBitacora();
 
   window.addEventListener("load", () => {

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fronda Expansiva · Rías Baixas</title>
-  <link rel="apple-touch-icon" href="logo fronda 4-02.png" />
-  <link rel="icon" type="image/png" href="logo fronda 4-02.png" />
+  <link rel="apple-touch-icon" href="FRONDAexpansiva.png" />
+  <link rel="icon" type="image/png" href="logo-fronda-sin-fondo.png" />
 
   <!-- Google Fonts: Bricolage Grotesque + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
       --fronda-purple-dark: #250033;
       --fronda-magenta: #E5007F;
       --fronda-magenta-dark: #B80066;
-      --fronda-teal: #006B70;
+      --fronda-teal: #008E9B;
       --fronda-aqua: #05C2C7;
       --fronda-lime: #CCFF02;
       --fronda-paper: #F3EFE6;
@@ -108,7 +108,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -191,16 +191,6 @@
       }
     }
 
-    .polaroid {
-      background: #fff;
-      padding: 10px 10px 22px 10px;
-      border-radius: 6px;
-      box-shadow: 0 10px 24px rgba(63, 2, 87, 0.14);
-      break-inside: avoid;
-      transition: transform 0.2s ease;
-    }
-    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
-
     /* Footer móvil */
     .footer-nav {
       background: var(--fronda-purple);
@@ -220,32 +210,19 @@
       font-weight: 800;
     }
 
-    .bitacora-hero {
-      background:
-        linear-gradient(135deg, rgba(63, 2, 87, 0.76) 0%, rgba(0, 107, 112, 0.60) 100%),
-        url('Diario-vigo.jpeg') center/cover no-repeat;
-    }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .no-print { display: none !important; }
-      body, .app-shell { background: var(--fronda-paper); }
-      .tab-content { padding-bottom: 0; }
-    }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
 
-  <!-- CABECERA DE ESCRITORIO -->
-  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30 no-print"
+  <!-- CABECERA DE ESCRITORIO (3 secciones: Inicio, Calendario, Ecoguía) -->
+  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30"
           style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
-    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left">
-      <img src="logo fronda 4-02.png" alt="Fronda" class="w-10 h-10 object-contain bg-white rounded-full p-1 drop-shadow" />
+    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left cursor-pointer">
+      <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-10 h-10 object-contain drop-shadow" />
       <div class="leading-none">
         <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
         <span class="font-display font-semibold text-xs tracking-widest text-white/85 block">EXPANSIVA</span>
@@ -265,10 +242,6 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         Ecoguía
       </button>
-      <button onclick="irATab('bitacora')" id="dnav-bitacora" class="desk-nav-btn">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-        Bitácora
-      </button>
       <button onclick="irAMareas()"
               class="ml-2 text-xs font-extrabold px-3.5 py-2 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer">
         🌊 Mareas hoy
@@ -278,13 +251,13 @@
 
   <!-- 1. INICIO -->
   <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
-           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,107,112,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
+           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,142,155,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
     <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
 
       <div class="lg:col-span-7 flex flex-col justify-between gap-6">
         <div class="flex items-center justify-between lg:hidden">
           <div class="flex items-center gap-2.5">
-            <img src="logo fronda 4-02.png" alt="Fronda Expansiva" class="w-12 h-12 object-contain bg-white rounded-full p-1 drop-shadow-lg" />
+            <img src="logo-fronda-sin-fondo.png" alt="Fronda Expansiva" onerror="this.src='FRONDA.png'" class="w-12 h-12 object-contain drop-shadow-lg" />
             <div class="leading-none text-white">
               <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
               <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
@@ -318,7 +291,7 @@
       </div>
 
       <div class="lg:col-span-5 space-y-3 w-full max-w-md lg:ml-auto">
-        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px]">
+        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px] cursor-pointer">
           <span class="flex items-center gap-3.5">
             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Calendario de actividades
@@ -326,7 +299,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
 
-        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
           <span class="flex items-center gap-3.5">
             <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
             Ecoguía y fauna
@@ -334,10 +307,10 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
 
-        <button onclick="irATab('bitacora')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px]">
+        <button onclick="irAMareas()" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
           <span class="flex items-center gap-3.5">
-            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            Bitácora
+            <span class="text-xl leading-none">🌊</span>
+            Tabla de mareas · Vigo
           </span>
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
@@ -345,14 +318,15 @@
     </div>
   </section>
 
-  <!-- 2. CALENDARIO (Ejes Aprender, Explorar, Cuidar, Celebrar + Actividades enero 2027 + Ría) -->
+  <!-- 2. CALENDARIO (Ejes Aprender, Explorar, Cuidar, Celebrar + Actividades enero 2027) -->
   <section id="tab-calendario" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
+        <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Calendario</h2>
       </div>
       <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Enero 2027 · Galicia</span>
@@ -373,12 +347,12 @@
 
       <!-- Filtros por eje del Design System Fronda -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0"
+        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer"
                 style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
-        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">📚 Aprender</button>
-        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🧭 Explorar</button>
-        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🌊 Cuidar</button>
-        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0">🎉 Celebrar</button>
+        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">📚 Aprender</button>
+        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🧭 Explorar</button>
+        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🌊 Cuidar</button>
+        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">🎉 Celebrar</button>
       </div>
 
       <div id="vista-cal-mes" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -407,14 +381,15 @@
     </div>
   </section>
 
-  <!-- 3. ECOGUÍA (Reemplaza Revista: Mapa OpenStreetMap + Paradas + Sorpréndeme + Video Aldán + Fauna) -->
+  <!-- 3. ECOGUÍA (Mapa OpenStreetMap + Paradas + Sorpréndeme + Video Aldán + Fauna) -->
   <section id="tab-ecoguia" class="tab-content">
     <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
             style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
       <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="p-1 text-white/90">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
+        <img src="logo-fronda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
         <h2 class="text-xl font-extrabold">Ecoguía</h2>
       </div>
       <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
@@ -465,56 +440,6 @@
     </div>
   </section>
 
-  <!-- 4. BITÁCORA -->
-  <section id="tab-bitacora" class="tab-content">
-    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20 no-print"
-            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
-      <div class="flex items-center gap-2">
-        <button onclick="irATab('inicio')" class="p-1 text-white/90">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <h2 class="text-xl font-extrabold">Bitácora</h2>
-      </div>
-      <button onclick="window.print()" class="text-[11px] font-extrabold px-3 py-1 rounded-full"
-              style="background:var(--fronda-lime); color:var(--fronda-purple);">Imprimir</button>
-    </header>
-
-    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
-      <div class="bitacora-hero rounded-3xl p-6 lg:p-10 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div class="max-w-xl space-y-2">
-          <span class="brush-lime px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider">Mi diario de viaje</span>
-          <h2 class="text-2xl lg:text-4xl font-extrabold leading-tight">Cargá tus fotos e imprimí tu bitácora</h2>
-          <p class="text-xs lg:text-sm text-white/90">Guardá tus recuerdos del recorrido por la Ría de Vigo y llevate tu constancia de participación.</p>
-        </div>
-        <div class="no-print flex flex-wrap gap-2.5 shrink-0">
-          <label class="btn-magenta inline-flex items-center justify-center gap-2 text-xs lg:text-sm px-5 py-3 cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            Agregar foto
-            <input type="file" accept="image/*" class="hidden" onchange="agregarFotoBitacora(event)" />
-          </label>
-          <button onclick="window.print()" class="hidden lg:inline-flex items-center gap-2 text-xs lg:text-sm font-extrabold px-5 py-3 rounded-full cursor-pointer"
-                  style="background:var(--fronda-lime); color:var(--fronda-purple);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Imprimir bitácora
-          </button>
-        </div>
-      </div>
-
-      <div id="grid-bitacora" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"></div>
-
-      <div class="no-print bg-white rounded-3xl p-5 border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="box-shadow: var(--card-shadow);">
-        <div>
-          <h3 class="text-base font-extrabold" style="color:var(--fronda-purple);">Recuerdo / Diploma Fronda</h3>
-          <p class="text-xs opacity-75 mt-0.5">Descargá tu constancia de participación de la salida o limpieza marina.</p>
-        </div>
-        <button onclick="descargarDiploma()" class="px-6 py-3 rounded-2xl text-xs font-extrabold text-white shrink-0 cursor-pointer"
-                style="background:var(--fronda-teal);">
-          Descargar diploma
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- MODAL: DETALLE DE ACTIVIDAD / PARADA -->
   <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
     <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
@@ -540,9 +465,14 @@
         <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
           <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
         </div>
+        <button onclick="irAMareas()"
+                class="w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2 cursor-pointer"
+                style="border-color:var(--fronda-teal); color:var(--fronda-teal);">
+          🌊 Ir directo a la placa de mareas
+        </button>
         <a id="me-enlace-externo" href="#" target="_blank" rel="noopener"
            class="hidden w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2"
-           style="border-color:var(--fronda-teal); color:var(--fronda-teal);">
+           style="border-color:var(--fronda-purple); color:var(--fronda-purple);">
           Ver información oficial ↗
         </a>
         <button id="me-btn-inscribir" onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
@@ -576,23 +506,19 @@
     </div>
   </div>
 
-  <!-- FOOTER MÓVIL (Sin Revista -> Ecoguía) -->
-  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40 no-print">
-    <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[10px] gap-0.5">
+  <!-- FOOTER MÓVIL (3 secciones: Inicio, Calendario, Ecoguía) -->
+  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40">
+    <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[11px] gap-0.5">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       Inicio
     </button>
-    <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+    <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[11px] gap-0.5">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       Calendario
     </button>
-    <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
+    <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[11px] gap-0.5">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       Ecoguía
-    </button>
-    <button onclick="irATab('bitacora')" id="nav-bitacora" class="nav-btn flex flex-col items-center text-[10px] gap-0.5">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-      Bitácora
     </button>
   </nav>
 
@@ -724,13 +650,6 @@
     { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "camaron-.jpeg" },
     { nombre: "Lapas en roca", tag: "Moluscos", foto: "Baiona-07.jpeg" },
     { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
-  ];
-
-  const BITACORA = [
-    { src: "Facho-30.jpeg", texto: "Castro en Facho de Donón" },
-    { src: "facho-13.jpeg", texto: "Piedra y musgo" },
-    { src: "Facho-20.jpeg", texto: "Cazoletas en la roca" },
-    { src: "Baiona-04.jpeg", texto: "Fuerza del Atlántico" }
   ];
 
   let diaSeleccionado = 4;
@@ -956,35 +875,6 @@
       </div>
     </div>`).join("");
 
-  function renderBitacora() {
-    document.getElementById("grid-bitacora").innerHTML = BITACORA.map((f, i) => `
-      <div class="polaroid ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
-        <img src="${f.src}" class="w-full h-40 object-cover object-top rounded-sm" />
-        <p class="text-[11px] font-bold text-center mt-2.5" style="color:var(--fronda-purple);">${f.texto}</p>
-      </div>`).join("");
-  }
-
-  function agregarFotoBitacora(ev) {
-    const file = ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      BITACORA.unshift({ src: e.target.result, texto: "Nuevo recuerdo" });
-      renderBitacora();
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function descargarDiploma() {
-    const txt = "DIPLOMA FRONDA EXPANSIVA
-Gracias por sumarte al cuidado de las Rías Baixas.
-Fecha: " + new Date().toLocaleDateString("es-ES");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
-    a.download = "diploma-fronda.txt";
-    a.click();
-  }
-
   fetch("https://api.open-meteo.com/v1/forecast?latitude=42.2406&longitude=-8.7207&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FMadrid")
     .then(r => r.json())
     .then(d => {
@@ -995,7 +885,6 @@ Fecha: " + new Date().toLocaleDateString("es-ES");
     .catch(() => { document.getElementById("clima-home").textContent = "Ría de Vigo · Clima no disponible"; });
 
   renderCalendario();
-  renderBitacora();
 
   window.addEventListener("load", () => {
     setTimeout(() => map.invalidateSize(), 300);

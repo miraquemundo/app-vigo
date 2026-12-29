@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fronda Expansiva · Rías Baixas</title>
+  <link rel="apple-touch-icon" href="FRONDAexpansiva.png" />
+  <link rel="icon" type="image/png" href="logo-frenda-sin-fondo.png" />
+
+  <!-- Google Fonts: Bricolage Grotesque + Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    :root {
+      --fronda-purple: #3F0257;
+      --fronda-purple-dark: #250033;
+      --fronda-magenta: #E5007F;
+      --fronda-magenta-dark: #B80066;
+      --fronda-teal: #008E9B;
+      --fronda-aqua: #05C2C7;
+      --fronda-lime: #CCFF02;
+      --fronda-paper: #F3EFE6;
+      --fronda-cream: #FBEFE3;
+      --fronda-ink: #211827;
+      --fronda-white: #FFFFFF;
+
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --glow-magenta: 0 8px 22px rgba(229, 0, 127, 0.34);
+      --card-shadow: 0 8px 24px rgba(63, 2, 87, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--fronda-paper);
+      color: var(--fronda-ink);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--fronda-paper);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Pincelada Lima ácido */
+    .brush-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border-radius: 10px 22px 9px 18px;
+      display: inline-block;
+      transform: rotate(-1.3deg);
+      box-shadow: 0 4px 12px rgba(63, 2, 87, 0.14);
+    }
+    .brush-lime.alt {
+      transform: rotate(0.8deg);
+      border-radius: 18px 10px 16px 8px;
+    }
+
+    /* Botón principal Magenta pincelada */
+    .btn-magenta {
+      background: var(--fronda-magenta);
+      color: var(--fronda-white);
+      font-weight: 800;
+      border-radius: 18px 26px 14px 22px;
+      border: 1.5px solid rgba(255, 194, 226, 0.78);
+      box-shadow: 0 0 18px rgba(229, 0, 127, 0.42), 0 8px 22px rgba(63, 2, 87, 0.22);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-magenta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    /* Botones orgánicos del Inicio */
+    .btn-home-nav {
+      background: rgba(243, 239, 230, 0.96);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      border-radius: 22px 26px 18px 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(63, 2, 87, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-home-nav:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.26); }
+    .btn-home-nav.primary-lime {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      border: 2px solid var(--fronda-purple);
+      box-shadow: 0 6px 0 var(--fronda-purple), 0 12px 24px rgba(37, 0, 51, 0.28);
+    }
+    .btn-home-nav.primary-lime:hover {
+      box-shadow: 0 4px 0 var(--fronda-purple), 0 14px 28px rgba(37, 0, 51, 0.34);
+    }
+
+    /* Pills de navegación escritorio */
+    .desk-nav-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .desk-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .desk-nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+    }
+
+    /* Selector Mes / Semana / Lista */
+    .view-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fronda-purple);
+      background: #fff;
+      border: 1.5px solid rgba(63, 2, 87, 0.14);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .view-pill.active {
+      background: var(--fronda-magenta);
+      color: #fff;
+      border: 1.5px solid rgba(255, 194, 226, 0.85);
+      box-shadow: 0 0 14px rgba(229, 0, 127, 0.45), var(--glow-magenta);
+    }
+
+    /* Chips de categoría */
+    .chip-aprender { background: #B56BFF; color: #250033; }
+    .chip-explorar { background: #FF7A1A; color: #250033; }
+    .chip-cuidar { background: #05C2C7; color: #250033; }
+    .chip-celebrar { background: #FFC400; color: #250033; }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cal-day:hover { background: rgba(63, 2, 87, 0.06); }
+    .cal-day.selected {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      outline: 2px solid var(--fronda-purple);
+      outline-offset: -2px;
+      box-shadow: 0 0 0 3px rgba(204, 255, 2, 0.35), 0 6px 14px rgba(63, 2, 87, 0.22);
+    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 999px; }
+
+    .tab-content {
+      display: none;
+      padding-bottom: 92px;
+    }
+    .tab-content.active { display: block; }
+    @media (min-width: 1024px) {
+      .tab-content { padding-bottom: 48px; }
+    }
+
+    #map {
+      height: 44vh;
+      width: 100%;
+      z-index: 1;
+    }
+    @media (min-width: 1024px) {
+      #map {
+        height: calc(100dvh - 110px);
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+      }
+    }
+
+    /* Footer móvil */
+    .footer-nav {
+      background: var(--fronda-purple);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 28px rgba(63, 2, 87, 0.24);
+    }
+    .nav-btn {
+      color: rgba(255, 255, 255, 0.78);
+      padding: 7px 14px;
+      border-radius: 16px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--fronda-lime);
+      color: var(--fronda-purple);
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(204, 255, 2, 0.45);
+    }
+
+    #modal-mareas > div,
+    #modal-evento > div,
+    #modal-confirmacion > div {
+      border: 1.5px solid rgba(63, 2, 87, 0.14);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- CABECERA DE ESCRITORIO (sin botón de mareas arriba) -->
+  <header class="hidden lg:flex items-center justify-between px-8 py-3.5 sticky top-0 z-30"
+          style="background: linear-gradient(90deg, var(--fronda-purple) 0%, #4e0768 60%, var(--fronda-teal) 100%); box-shadow: 0 6px 20px rgba(63,2,87,0.18);">
+    <button onclick="irATab('inicio')" class="flex items-center gap-3 text-left cursor-pointer">
+      <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-10 h-10 object-contain drop-shadow" />
+      <div class="leading-none">
+        <span class="font-display font-extrabold text-white text-lg tracking-tight block">FRONDA</span>
+        <span class="font-display font-semibold text-xs tracking-widest text-white/85 block">EXPANSIVA</span>
+      </div>
+    </button>
+
+    <nav class="flex items-center gap-2">
+      <button onclick="irATab('inicio')" id="dnav-inicio" class="desk-nav-btn active">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </button>
+      <button onclick="irATab('calendario')" id="dnav-calendario" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendario
+      </button>
+      <button onclick="irATab('ecoguia')" id="dnav-ecoguia" class="desk-nav-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        Ecoguía
+      </button>
+    </nav>
+  </header>
+
+  <!-- 1. INICIO (un solo botón de mareas abajo) -->
+  <section id="tab-inicio" class="tab-content active relative min-h-[100dvh] lg:min-h-[calc(100dvh-68px)]"
+           style="background: linear-gradient(160deg, rgba(63,2,87,0.72) 0%, rgba(0,142,155,0.50) 52%, rgba(63,2,87,0.88) 100%), url('Baiona-01.jpeg') center/cover no-repeat;">
+    <div class="max-w-6xl mx-auto px-5 lg:px-10 py-6 lg:py-16 flex flex-col lg:grid lg:grid-cols-12 lg:items-center justify-between min-h-[90dvh] lg:min-h-[calc(100dvh-140px)] gap-8">
+
+      <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+        <div class="flex items-center justify-between lg:hidden">
+          <div class="flex items-center gap-2.5">
+            <img src="logo-frenda-sin-fondo.png" alt="Fronda Expansiva" onerror="this.src='FRONDA.png'" class="w-12 h-12 object-contain drop-shadow-lg" />
+            <div class="leading-none text-white">
+              <span class="font-display font-extrabold text-xl tracking-tight block">FRONDA</span>
+              <span class="font-display font-semibold text-xs tracking-widest text-white/90 block">EXPANSIVA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 my-4 lg:my-0">
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            EXPLORA, PARTICIPA
+          </div><br/>
+          <div class="brush-lime alt px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            Y CONECTA CON LA
+          </div><br/>
+          <div class="brush-lime px-4 py-1.5 text-3xl lg:text-5xl font-display font-extrabold leading-tight">
+            RÍA DE VIGO
+          </div>
+          <div class="pt-3 flex flex-wrap items-center gap-2.5">
+            <div id="clima-home" class="inline-flex items-center gap-2 text-xs lg:text-sm font-bold text-white bg-black/35 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
+              Cargando clima en Vigo...
+            </div>
+            <span class="hidden lg:inline-flex items-center text-xs font-bold px-3 py-1.5 rounded-full text-[#3F0257]" style="background:var(--fronda-lime);">
+              Libre y gratis
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-3 w-full max-w-md lg:ml-auto">
+        <button onclick="irATab('calendario')" class="btn-home-nav primary-lime w-full px-5 py-4 flex items-center justify-between text-[15px] cursor-pointer">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Calendario de actividades
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="irATab('ecoguia')" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Ecoguía y fauna
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button onclick="abrirMareas()" class="btn-home-nav w-full px-5 py-3.5 flex items-center justify-between text-[15px] cursor-pointer">
+          <span class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background: var(--fronda-purple); color: var(--fronda-lime);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            </span>
+            Mareas · Ría de Vigo
+          </span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CALENDARIO -->
+  <section id="tab-calendario" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
+        <h2 class="text-xl font-extrabold">Calendario</h2>
+      </div>
+      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Enero 2027</span>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-4 lg:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Calendario de actividades</h2>
+          <p class="hidden lg:block text-sm opacity-75">Aprender, Explorar, Cuidar y Celebrar en la Ría de Vigo y Galicia.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="view-pill" id="pill-mes" onclick="cambiarVistaCal('mes')">Mes</button>
+          <button class="view-pill active" id="pill-semana" onclick="cambiarVistaCal('semana')">Semana</button>
+          <button class="view-pill" id="pill-lista" onclick="cambiarVistaCal('lista')">Lista</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="filtrarCal('todos', this)" class="cal-filter text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer"
+                style="background:var(--fronda-lime); color:var(--fronda-purple);">Todos</button>
+        <button onclick="filtrarCal('aprender', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Aprender</button>
+        <button onclick="filtrarCal('explorar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Explorar</button>
+        <button onclick="filtrarCal('cuidar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Cuidar</button>
+        <button onclick="filtrarCal('celebrar', this)" class="cal-filter text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-black/10 shrink-0 cursor-pointer">Celebrar</button>
+      </div>
+
+      <div id="vista-cal-mes" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 lg:p-6 border border-black/10" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-display font-extrabold text-lg" style="color:var(--fronda-purple);">Enero 2027</span>
+            <span class="text-xs font-semibold opacity-60">Galicia · Rías Baixas</span>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold opacity-55 mb-2">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="grid grid-cols-7 gap-y-1 text-center" id="cal-grid"></div>
+        </div>
+        <div class="lg:col-span-6">
+          <h3 class="text-base font-extrabold mb-3" style="color:var(--fronda-purple);" id="cal-dia-titulo">Eventos del 4 de enero</h3>
+          <div id="cal-eventos-dia" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="vista-cal-semana" class="space-y-3 max-w-3xl">
+        <p class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Semana del 4 al 10 de enero de 2027</p>
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" id="cal-semana-lista" style="box-shadow: var(--card-shadow);"></div>
+      </div>
+
+      <div id="vista-cal-lista" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- 3. ECOGUÍA -->
+  <section id="tab-ecoguia" class="tab-content">
+    <header class="lg:hidden px-4 py-3.5 text-white flex items-center justify-between sticky top-0 z-20"
+            style="background: linear-gradient(135deg, var(--fronda-purple) 0%, var(--fronda-teal) 100%);">
+      <div class="flex items-center gap-2">
+        <button onclick="irATab('inicio')" class="p-1 text-white/90 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img src="logo-frenda-sin-fondo.png" alt="Fronda" onerror="this.src='FRONDA.png'" class="w-7 h-7 object-contain" />
+        <h2 class="text-xl font-extrabold">Ecoguía</h2>
+      </div>
+      <span class="text-[11px] font-bold opacity-90">Vigo · Baiona · Cangas</span>
+    </header>
+
+    <div class="max-w-7xl mx-auto lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-6 xl:col-span-7 lg:order-2 lg:sticky lg:top-24">
+        <div id="map"></div>
+      </div>
+
+      <div class="lg:col-span-6 xl:col-span-5 lg:order-1 p-4 lg:p-0 space-y-6">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="hidden lg:block text-3xl font-extrabold" style="color:var(--fronda-purple);">Ecoguía y fauna</h2>
+              <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Rutas y paradas en la Ría</h3>
+            </div>
+            <button onclick="sorprendeme()"
+                    class="text-xs font-extrabold px-3.5 py-2 rounded-full cursor-pointer shadow"
+                    style="background:var(--fronda-lime); color:var(--fronda-purple);">
+              Sorpréndeme
+            </button>
+          </div>
+          <div id="lista-paradas" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-black/10 space-y-3" style="box-shadow: var(--card-shadow);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase" style="background:#FFD6EC; color:var(--fronda-purple);">Limpieza submarina</span>
+              <h3 class="font-display font-extrabold text-base mt-1" style="color:var(--fronda-purple);">Puerto de Aldán · Cangas</h3>
+            </div>
+          </div>
+          <p class="text-xs opacity-75 leading-relaxed">Resumen de la jornada de limpieza junto a Buceo Rías Baixas: redes, nasas, plásticos y concientización marina.</p>
+          <div class="rounded-2xl overflow-hidden bg-black flex justify-center">
+            <video src="aldan.mp4" controls playsinline preload="metadata" poster="Baiona-04.jpeg" class="w-full max-h-[420px] object-contain"></video>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-extrabold text-base" style="color:var(--fronda-purple);">Flora y fauna probable</h3>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--fronda-lime); color:var(--fronda-purple);">Fotos reales</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3" id="grid-fauna"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET / MODAL: MAREAS DE VIGO -->
+  <div id="modal-mareas" class="fixed inset-0 bg-[#250033]/75 z-50 hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarMareas()">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background: var(--fronda-cream);">
+      <div class="px-5 py-4 text-white flex items-center justify-between" style="background: var(--fronda-purple);">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--fronda-lime); color: var(--fronda-purple);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </span>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#D8FB02]">Ría de Vigo · Referencia</p>
+            <h3 class="text-lg font-extrabold leading-tight">Estado de mareas</h3>
+          </div>
+        </div>
+        <button onclick="cerrarMareas()" class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="rounded-2xl p-4" style="background: var(--fronda-lime); color: var(--fronda-purple);">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider">Ventana intermareal</p>
+          <p class="text-2xl font-extrabold font-display mt-0.5">Bajamar · 15:55 h</p>
+          <p class="text-xs font-bold mt-1 opacity-85">Ideal para pozas y rocas en Baiona · Pleamar 09:40 h (3,4 m)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-white rounded-2xl p-3.5 border border-[#D9A6FF]">
+            <p class="font-bold opacity-65">Coeficiente</p>
+            <p class="text-lg font-extrabold font-display mt-0.5" style="color: var(--fronda-purple);">72 · Moderado</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-[#D9A6FF]">
+            <p class="font-bold opacity-65">Recomendación</p>
+            <p class="text-sm font-extrabold mt-1" style="color: var(--fronda-teal);">Calzado adherente</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p class="font-extrabold" style="color: var(--fronda-purple);">Tramos del día (referencia)</p>
+          <div class="flex justify-between"><span>Pleamar</span><span class="font-bold">09:40 · 3,4 m</span></div>
+          <div class="flex justify-between"><span>Bajamar</span><span class="font-bold">15:55 · 0,8 m</span></div>
+          <div class="flex justify-between"><span>Pleamar nocturna</span><span class="font-bold">22:10 · 3,2 m</span></div>
+        </div>
+
+        <div class="space-y-2">
+          <a href="https://tablademareas.com/es/pontevedra/vigo#tabla-mareas" target="_blank" rel="noopener"
+             class="btn-magenta w-full py-3 text-xs flex items-center justify-center gap-2">
+            Abrir tabla completa externa ↗
+          </a>
+          <button onclick="cerrarMareas()" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2 cursor-pointer"
+                  style="border-color: var(--fronda-purple); color: var(--fronda-purple);">
+            Volver a Fronda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE DE ACTIVIDAD / PARADA -->
+  <div id="modal-evento" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="relative h-56 shrink-0">
+        <img id="me-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="cerrarModalEvento()"
+                class="absolute top-3 left-3 bg-white text-[#3F0257] w-10 h-10 rounded-full flex items-center justify-center shadow-lg cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <div>
+          <h3 id="me-titulo" class="text-2xl font-extrabold leading-tight" style="color:var(--fronda-purple);"></h3>
+          <div id="me-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs space-y-1.5">
+          <p><strong>Fecha:</strong> <span id="me-fecha"></span></p>
+          <p><strong>Horario:</strong> <span id="me-hora"></span></p>
+          <p><strong>Lugar:</strong> <span id="me-lugar"></span></p>
+          <p><strong>Acceso:</strong> <span id="me-acceso"></span></p>
+        </div>
+        <p id="me-desc" class="text-xs leading-relaxed opacity-85"></p>
+        <div id="me-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black">
+          <video id="me-video" src="" controls playsinline preload="metadata" class="w-full max-h-[300px] object-contain"></video>
+        </div>
+        <button onclick="cerrarModalEvento(); abrirMareas();"
+                class="w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2 cursor-pointer"
+                style="border-color:var(--fronda-teal); color:var(--fronda-teal);">
+          Consultar mareas de la Ría
+        </button>
+        <a id="me-enlace-externo" href="#" target="_blank" rel="noopener"
+           class="hidden w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold text-center border-2"
+           style="border-color:var(--fronda-purple); color:var(--fronda-purple);">
+          Ver información oficial ↗
+        </a>
+        <button id="me-btn-inscribir" onclick="confirmarInscripcion()" class="btn-magenta w-full py-3.5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+          Inscribirme
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMACIÓN -->
+  <div id="modal-confirmacion" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-[400px] rounded-3xl p-6 text-center space-y-4 shadow-2xl" style="background:var(--fronda-paper);">
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow"
+           style="background:var(--fronda-lime); color:var(--fronda-purple);">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <h3 class="text-2xl font-extrabold" style="color:var(--fronda-purple);">¡Te sumaste!</h3>
+        <p class="text-xs opacity-75 mt-1">Tu inscripción quedó registrada para:</p>
+      </div>
+      <div class="bg-white rounded-2xl p-3.5 border border-black/10 text-xs text-left space-y-1">
+        <p class="font-extrabold text-sm" style="color:var(--fronda-purple);" id="mc-titulo"></p>
+        <p id="mc-meta" class="opacity-75"></p>
+      </div>
+      <div class="space-y-2">
+        <button onclick="cerrarConfirmacion(); irATab('calendario')" class="btn-magenta w-full py-3 text-xs cursor-pointer">Ver en el calendario</button>
+        <button onclick="cerrarConfirmacion(); irATab('ecoguia')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border-2 cursor-pointer"
+                style="border-color:var(--fronda-purple); color:var(--fronda-purple);">Explorar otras actividades</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER MÓVIL (3 secciones: Inicio, Calendario, Ecoguía) -->
+  <nav class="footer-nav lg:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center py-2 px-2 z-40">
+    <button onclick="irATab('inicio')" id="nav-inicio" class="nav-btn active flex flex-col items-center text-[11px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Inicio
+    </button>
+    <button onclick="irATab('calendario')" id="nav-calendario" class="nav-btn flex flex-col items-center text-[11px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
+    </button>
+    <button onclick="irATab('ecoguia')" id="nav-ecoguia" class="nav-btn flex flex-col items-center text-[11px] gap-0.5">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      Ecoguía
+    </button>
+  </nav>
+
+</div>
+
+<script>
+  const MAREAS_URL = "https://tablademareas.com/es/pontevedra/vigo#tabla-mareas";
+
+  function abrirMareas() {
+    const m = document.getElementById("modal-mareas");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function cerrarMareas() {
+    const m = document.getElementById("modal-mareas");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  const EVENTOS = [
+    {
+      id: 1, dia: 2, fecha: "Sábado 2 de enero de 2027", hora: "11:30 – 12:15",
+      eje: "aprender",
+      chips: ["Visita", "Familiar · Desde 5 años", "5 €"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Descubrindo o noso acuario",
+      lugar: "Museo do Mar de Galicia · Vigo",
+      acceso: "Visita guiada · Tel. 986 247 750",
+      foto: "Baiona-01.jpeg",
+      url: "https://amovida.gal/events/descubrindo-o-noso-acuario/",
+      desc: "Visita guiada para conocer los peces, crustáceos y moluscos que viven en el acuario del museo."
+    },
+    {
+      id: 2, dia: 3, fecha: "Domingo 3 de enero de 2027", hora: "Desde las 17:00",
+      eje: "celebrar",
+      chips: ["Celebrar", "Familiar", "Senda Nova"],
+      colorDot: "#FFC400",
+      bgSemana: "#FFF1B8",
+      titulo: "Llegada del Apalpador a Carreira",
+      lugar: "Local social de Carreira · Zas",
+      acceso: "Encuentro comunitario y apagado de luces",
+      foto: "Facho-30.jpeg",
+      url: "https://www.sendanova.org/noticias/carreira-apaga-a-luz-no-nadal-para-recibir-ao-apalpador",
+      desc: "El carbonero del Courel baja a la aldea: visita guiada, talleres sobre huellas, rastros y árboles, y apagado de luces al anochecer."
+    },
+    {
+      id: 3, dia: 4, fecha: "Lunes 4 de enero de 2027", hora: "11:00 – 11:45",
+      eje: "aprender",
+      chips: ["Taller", "Infantil · 6 a 12 años", "Gratis"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Detectives de la playa",
+      lugar: "Centro de Visitantes Illas Atlánticas · Vigo",
+      acceso: "Inscripción obligatoria (12 plazas)",
+      foto: "Baiona-22.jpeg",
+      url: "https://forms.gle/3L7xTSo9CVFyT4ui9",
+      desc: "Detectives por un día para interpretar las huellas que dejan las mareas en la playa."
+    },
+    {
+      id: 4, dia: 4, fecha: "Lunes 4 de enero de 2027", hora: "12:00 – 13:30",
+      eje: "aprender",
+      chips: ["Charla", "Todos los públicos", "Gratis"],
+      colorDot: "#B56BFF",
+      bgSemana: "#EAD9FF",
+      titulo: "Tesoros con concha",
+      lugar: "Centro de Visitantes Illas Atlánticas · Vigo",
+      acceso: "Acceso libre hasta completar aforo",
+      foto: "Baiona-07.jpeg",
+      url: "https://www.vigopeques.com/talleres-gratuitos-escape-room-y-cuentacuentos-en-el-centro-de-visitantes-de-las-illas-atlanticas-de-vigo/",
+      desc: "Documental y coloquio sobre los moluscos del Parque Nacional, con presentación del molusco del año."
+    },
+    {
+      id: 5, dia: 10, fecha: "Domingo 10 de enero de 2027", hora: "10:00 – 12:00",
+      eje: "cuidar",
+      chips: ["Salida y Limpieza", "ADEGA", "Plazas limitadas"],
+      colorDot: "#05C2C7",
+      bgSemana: "#C9F6F7",
+      titulo: "Roteiro interpretativo e limpeza na Praia do Con",
+      lugar: "Monumento á Balea Anduriña · Moaña",
+      acceso: "Recorrido costero y limpieza de residuos",
+      foto: "Baiona-04.jpeg",
+      video: "aldan.mp4",
+      url: "http://i.gal/roteiroPraiaCon",
+      desc: "Recorrido por las playas de Moaña para conocer geología y biodiversidad, seguido de limpieza de residuos en el litoral."
+    },
+    {
+      id: 6, dia: 15, fecha: "Domingo 15 de marzo (histórico)", hora: "10:00 – 13:00",
+      eje: "explorar",
+      chips: ["Salida guiada", "Fauna marina", "Gratis"],
+      colorDot: "#FF7A1A",
+      bgSemana: "#FFE2CC",
+      titulo: "Exploración intermareal en Baiona",
+      lugar: "Praia dos Cristales · Baiona",
+      acceso: "Rocas en bajamar con calzado adecuado",
+      foto: "Baiona-24.jpeg",
+      url: MAREAS_URL,
+      desc: "Exploración intermareal entre erizos, algas, lapas y microfauna de las Rías Baixas."
+    }
+  ];
+
+  const PARADAS = [
+    {
+      titulo: "Facho de Donón",
+      zona: "Cangas · Castro y mirador",
+      lat: 42.2750, lng: -8.8675,
+      foto: "Facho-30.jpeg",
+      detalle: "Estructuras circulares de piedra y vistas panorámicas a toda la ría."
+    },
+    {
+      titulo: "Puerto de Aldán",
+      zona: "Cangas · Limpieza submarina",
+      lat: 42.2818, lng: -8.8178,
+      foto: "Baiona-04.jpeg",
+      detalle: "Jornada de limpieza submarina junto a Buceo Rías Baixas."
+    },
+    {
+      titulo: "Praia dos Cristales / Cabo",
+      zona: "Baiona · Costa atlántica",
+      lat: 42.1155, lng: -8.8878,
+      foto: "Baiona-01.jpeg",
+      detalle: "Zona rocosa, faro en el horizonte y pozas intermareales en bajamar."
+    },
+    {
+      titulo: "Poza rocosa e intermareal",
+      zona: "Baiona · Oleaje y biodiversidad",
+      lat: 42.1200, lng: -8.8600,
+      foto: "Baiona-04.jpeg",
+      detalle: "Revisá el estado de mareas antes de acercarte a las rocas."
+    }
+  ];
+
+  const FAUNA = [
+    { nombre: "Erizos de mar", tag: "Intermareal", foto: "Baiona-22.jpeg" },
+    { nombre: "Algas azules", tag: "Flora marina", foto: "Baiona-33.jpeg" },
+    { nombre: "Camarón y ermitaño", tag: "Microfauna", foto: "camaron-.jpeg" },
+    { nombre: "Lapas en roca", tag: "Moluscos", foto: "Baiona-07.jpeg" },
+    { nombre: "Grieta rocosa", tag: "Macro costa", foto: "Baiona-24.jpeg" }
+  ];
+
+  let diaSeleccionado = 4;
+  let filtroActual = "todos";
+  let eventoActivo = null;
+
+  function irATab(tabId) {
+    document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    document.querySelectorAll(".nav-btn, .desk-nav-btn").forEach(b => b.classList.remove("active"));
+    const navBtn = document.getElementById("nav-" + tabId);
+    const dnavBtn = document.getElementById("dnav-" + tabId);
+    if (navBtn) navBtn.classList.add("active");
+    if (dnavBtn) dnavBtn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (tabId === "ecoguia") setTimeout(() => map.invalidateSize(), 200);
+  }
+
+  function cambiarVistaCal(vista) {
+    ["mes", "semana", "lista"].forEach(v => {
+      const el = document.getElementById("vista-cal-" + v);
+      if (v === "mes") {
+        el.classList.toggle("hidden", v !== vista);
+        el.classList.toggle("grid", v === vista);
+      } else {
+        el.classList.toggle("hidden", v !== vista);
+      }
+      document.getElementById("pill-" + v).classList.toggle("active", v === vista);
+    });
+  }
+
+  function filtrarCal(eje, btn) {
+    filtroActual = eje;
+    document.querySelectorAll(".cal-filter").forEach(b => {
+      b.style.background = "#fff";
+      b.style.color = "var(--fronda-ink)";
+      b.classList.add("border", "border-black/10");
+    });
+    btn.style.background = "var(--fronda-lime)";
+    btn.style.color = "var(--fronda-purple)";
+    btn.classList.remove("border", "border-black/10");
+    renderCalendario();
+  }
+
+  function renderCalendario() {
+    const grid = document.getElementById("cal-grid");
+    grid.innerHTML = "";
+    for (let i = 0; i < 4; i++) grid.innerHTML += `<div></div>`;
+    for (let d = 1; d <= 31; d++) {
+      const evs = EVENTOS.filter(e => e.dia === d && (filtroActual === "todos" || e.eje === filtroActual));
+      const dots = evs.map(e => `<span class="cal-dot" style="background:${e.colorDot}"></span>`).join("");
+      const btn = document.createElement("button");
+      btn.className = "cal-day" + (d === diaSeleccionado ? " selected" : "");
+      btn.innerHTML = `<span>${d}</span><div class="cal-dots">${dots}</div>`;
+      btn.onclick = () => { diaSeleccionado = d; renderCalendario(); };
+      grid.appendChild(btn);
+    }
+
+    const evsDia = EVENTOS.filter(e => e.dia === diaSeleccionado && (filtroActual === "todos" || e.eje === filtroActual));
+    document.getElementById("cal-dia-titulo").textContent = `Eventos del ${diaSeleccionado} de enero (${evsDia.length})`;
+    document.getElementById("cal-eventos-dia").innerHTML = evsDia.length
+      ? evsDia.map(tarjetaEventoHTML).join("")
+      : `<div class="bg-white rounded-2xl p-5 text-xs opacity-70 text-center border border-black/10">Sin actividades para este día. Probá el 2, 3, 4 o 10.</div>`;
+
+    const filtrados = EVENTOS.filter(e => filtroActual === "todos" || e.eje === filtroActual);
+    document.getElementById("cal-semana-lista").innerHTML = filtrados.map(e => `
+      <div onclick="abrirEvento(${e.id})" class="rounded-2xl p-4 cursor-pointer border border-black/5 hover:brightness-95 transition" style="background:${e.bgSemana};">
+        <div class="text-[11px] font-bold uppercase opacity-75">${e.fecha} · ${e.hora}</div>
+        <div class="font-display font-extrabold text-base mt-0.5" style="color:var(--fronda-purple);">${e.titulo}</div>
+      </div>`).join("");
+
+    document.getElementById("vista-cal-lista").innerHTML = filtrados.map(tarjetaEventoHTML).join("");
+  }
+
+  function claseEje(eje) {
+    if (eje === "aprender") return "chip-aprender";
+    if (eje === "explorar") return "chip-explorar";
+    if (eje === "cuidar") return "chip-cuidar";
+    return "chip-celebrar";
+  }
+
+  function tarjetaEventoHTML(e) {
+    return `
+      <article onclick="abrirEvento(${e.id})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+        <img src="${e.foto}" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl object-cover shrink-0" />
+        <div class="flex-1 min-w-0">
+          <h4 class="font-display font-extrabold text-sm lg:text-base leading-tight truncate" style="color:var(--fronda-purple);">${e.titulo}</h4>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--fronda-teal);">${e.hora}</p>
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${claseEje(e.eje)}">${e.chips[0]}</span>
+          </div>
+        </div>
+        <svg class="w-5 h-5 shrink-0 mr-1" style="color:var(--fronda-magenta);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </article>`;
+  }
+
+  function abrirEvento(id) {
+    const e = EVENTOS.find(x => x.id === id);
+    if (!e) return;
+    eventoActivo = e;
+    document.getElementById("me-img").src = e.foto;
+    document.getElementById("me-titulo").textContent = e.titulo;
+    document.getElementById("me-fecha").textContent = e.fecha;
+    document.getElementById("me-hora").textContent = e.hora;
+    document.getElementById("me-lugar").textContent = e.lugar;
+    document.getElementById("me-acceso").textContent = e.acceso;
+    document.getElementById("me-desc").textContent = e.desc;
+
+    const vWrap = document.getElementById("me-video-wrap");
+    const vEl = document.getElementById("me-video");
+    if (e.video) {
+      vEl.src = e.video;
+      vWrap.classList.remove("hidden");
+    } else {
+      vEl.pause();
+      vEl.src = "";
+      vWrap.classList.add("hidden");
+    }
+
+    const linkEl = document.getElementById("me-enlace-externo");
+    if (e.url) {
+      linkEl.href = e.url;
+      linkEl.classList.remove("hidden");
+    } else {
+      linkEl.classList.add("hidden");
+    }
+
+    document.getElementById("me-chips").innerHTML = e.chips.map((c, i) => `
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full ${i === 0 ? claseEje(e.eje) : ''}"
+            style="${i === 0 ? '' : `background:${i === 1 ? '#BFF5EA' : '#EEFF9E'}; color:var(--fronda-purple);`}">${c}</span>`).join("");
+
+    const m = document.getElementById("modal-evento");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function abrirParadaModal(idx) {
+    const p = PARADAS[idx];
+    if (!p) return;
+    eventoActivo = {
+      titulo: p.titulo,
+      fecha: "Ría de Vigo · Acceso libre",
+      hora: "Consultar mareas",
+      lugar: p.zona,
+      url: MAREAS_URL
+    };
+    document.getElementById("me-img").src = p.foto;
+    document.getElementById("me-titulo").textContent = p.titulo;
+    document.getElementById("me-fecha").textContent = "Ría de Vigo · Todo el año";
+    document.getElementById("me-hora").textContent = "Sujeto a mareas y oleaje";
+    document.getElementById("me-lugar").textContent = p.zona;
+    document.getElementById("me-acceso").textContent = "Verificá mareas antes de bajar a rocas";
+    document.getElementById("me-desc").textContent = p.detalle;
+    document.getElementById("me-video-wrap").classList.add("hidden");
+
+    const linkEl = document.getElementById("me-enlace-externo");
+    linkEl.href = MAREAS_URL;
+    linkEl.textContent = "Ver tabla externa ↗";
+    linkEl.classList.remove("hidden");
+
+    document.getElementById("me-chips").innerHTML = `
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full chip-explorar">Ecoguía</span>
+      <span class="text-[10px] font-extrabold px-3 py-1 rounded-full" style="background:#BFF5EA; color:var(--fronda-purple);">Rías Baixas</span>
+    `;
+
+    const m = document.getElementById("modal-evento");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+
+  function sorprendeme() {
+    const idx = Math.floor(Math.random() * PARADAS.length);
+    abrirParadaModal(idx);
+  }
+
+  function cerrarModalEvento() {
+    const vEl = document.getElementById("me-video");
+    if (vEl) vEl.pause();
+    const m = document.getElementById("modal-evento");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
+
+  function confirmarInscripcion() {
+    cerrarModalEvento();
+    if (!eventoActivo) return;
+    document.getElementById("mc-titulo").textContent = eventoActivo.titulo;
+    document.getElementById("mc-meta").textContent = `${eventoActivo.fecha} · ${eventoActivo.hora} · ${eventoActivo.lugar}`;
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.remove("hidden");
+    mc.classList.add("flex");
+  }
+
+  function cerrarConfirmacion() {
+    const mc = document.getElementById("modal-confirmacion");
+    mc.classList.add("hidden");
+    mc.classList.remove("flex");
+  }
+
+  const map = L.map("map", { zoomControl: false }).setView([42.195, -8.84], 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+  PARADAS.forEach((p, idx) => {
+    const marker = L.marker([p.lat, p.lng]).addTo(map).bindPopup(`<strong>${p.titulo}</strong><br>${p.zona}`);
+    marker.on("click", () => abrirParadaModal(idx));
+  });
+
+  document.getElementById("lista-paradas").innerHTML = PARADAS.map((p, idx) => `
+    <div onclick="abrirParadaModal(${idx})" class="bg-white rounded-2xl p-3 flex items-center gap-3.5 border border-black/10 cursor-pointer hover:border-[#E5007F]/40 transition" style="box-shadow: var(--card-shadow);">
+      <img src="${p.foto}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+      <div>
+        <h4 class="font-display font-extrabold text-sm lg:text-base" style="color:var(--fronda-purple);">${p.titulo}</h4>
+        <p class="text-[11px] font-semibold" style="color:var(--fronda-teal);">${p.zona}</p>
+        <p class="text-[11px] opacity-75 leading-snug mt-0.5">${p.detalle}</p>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("grid-fauna").innerHTML = FAUNA.map(f => `
+    <div class="bg-white rounded-2xl overflow-hidden border border-black/10" style="box-shadow: var(--card-shadow);">
+      <img src="${f.foto}" class="w-full h-32 object-cover" />
+      <div class="p-2.5">
+        <div class="font-display font-extrabold text-xs" style="color:var(--fronda-purple);">${f.nombre}</div>
+        <div class="text-[10px] font-bold opacity-65">${f.tag}</div>
+      </div>
+    </div>`).join("");
+
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=42.2406&longitude=-8.7207&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FMadrid")
+    .then(r => r.json())
+    .then(d => {
+      const c = d.current;
+      const llueve = c.precipitation > 0 || [51,53,55,61,63,65,80,81,82,95].includes(c.weather_code);
+      document.getElementById("clima-home").textContent = `Vigo hoy: ${Math.round(c.temperature_2m)}°C · ${llueve ? "Lluvia (llevá capa)" : "Buen día para salir"}`;
+    })
+    .catch(() => { document.getElementById("clima-home").textContent = "Ría de Vigo · Clima no disponible"; });
+
+  renderCalendario();
+
+  window.addEventListener("load", () => {
+    setTimeout(() => map.invalidateSize(), 300);
+  });
+</script>
+
+</body>
+</html>
